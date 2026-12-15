@@ -56,7 +56,7 @@ enum KeyTemplates {
     /// ⌃key → ⌘key, the core of "Windows shortcuts on a Mac".
     private static func ctrlAsCommand(_ key: UInt16, _ pl: String, _ en: String, shift: Bool = false) -> KeyRule {
         let extra: KeyModifiers = shift ? .shift : []
-        return remap(KeyCombo(key, [.control].union(extra)), KeyCombo(key, [.command].union(extra)), pl, en)
+        return remap(KeyCombo(key, extra.union(.control)), KeyCombo(key, extra.union(.command)), pl, en)
     }
 
     /// Home/End, ⌃←/→ and ⌃⌫ behave as on Windows.

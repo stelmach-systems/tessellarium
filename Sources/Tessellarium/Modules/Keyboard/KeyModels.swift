@@ -88,7 +88,7 @@ enum PhysicalModifier: CaseIterable, Hashable {
         }
     }
 
-    var key: ModifierKey {
+    var key: RemapModifierKey {
         switch self {
         case .leftControl, .rightControl: return .control
         case .leftOption, .rightOption: return .option
@@ -109,7 +109,7 @@ enum PhysicalModifier: CaseIterable, Hashable {
         self = m
     }
 
-    static func of(_ key: ModifierKey, left: Bool) -> PhysicalModifier {
+    static func of(_ key: RemapModifierKey, left: Bool) -> PhysicalModifier {
         switch key {
         case .control: return left ? .leftControl : .rightControl
         case .option: return left ? .leftOption : .rightOption
@@ -120,7 +120,7 @@ enum PhysicalModifier: CaseIterable, Hashable {
 }
 
 /// A modifier regardless of side.
-enum ModifierKey: String, Codable, CaseIterable, Identifiable {
+enum RemapModifierKey: String, Codable, CaseIterable, Identifiable {
     case control, option, shift, command
 
     var id: String { rawValue }
@@ -214,9 +214,9 @@ enum KeyRuleKind: Codable, Hashable {
     /// A key or shortcut becomes another one. `to == nil` switches the key off.
     case remap(from: KeyCombo, to: KeyCombo?)
     /// A modifier pressed and released on its own sends a shortcut (e.g. Win → Spotlight).
-    case modifierTap(ModifierKey, to: KeyCombo)
+    case modifierTap(RemapModifierKey, to: KeyCombo)
     /// Two modifier keys trade places everywhere (e.g. ⌃ ↔ ⌘).
-    case swap(ModifierKey, ModifierKey, side: ModifierSide)
+    case swap(RemapModifierKey, RemapModifierKey, side: ModifierSide)
 }
 
 struct KeyRule: Codable, Hashable, Identifiable {

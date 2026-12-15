@@ -483,9 +483,9 @@ struct RuleEditorView: View {
     @State private var from: KeyCombo?
     @State private var to: KeyCombo?
     @State private var disableKey = false
-    @State private var tapKey: ModifierKey = .command
-    @State private var swapA: ModifierKey = .control
-    @State private var swapB: ModifierKey = .command
+    @State private var tapKey: RemapModifierKey = .command
+    @State private var swapA: RemapModifierKey = .control
+    @State private var swapB: RemapModifierKey = .command
     @State private var side: ModifierSide = .both
     @State private var hold = false
     @State private var title = ""
@@ -567,7 +567,7 @@ struct RuleEditorView: View {
     private var tapFields: some View {
         VStack(alignment: .leading, spacing: 12) {
             Picker(L("Gdy sam naciśniesz i puścisz", "When you press and release alone"), selection: $tapKey) {
-                ForEach(ModifierKey.allCases) { Text($0.title).tag($0) }
+                ForEach(RemapModifierKey.allCases) { Text($0.title).tag($0) }
             }
             HStack(spacing: 10) {
                 comboRow(title: L("Wyślij", "Send"), combo: to, which: .to)
@@ -589,12 +589,12 @@ struct RuleEditorView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Picker("", selection: $swapA) {
-                    ForEach(ModifierKey.allCases) { Text($0.title).tag($0) }
+                    ForEach(RemapModifierKey.allCases) { Text($0.title).tag($0) }
                 }
                 .labelsHidden()
                 Image(systemName: "arrow.left.arrow.right")
                 Picker("", selection: $swapB) {
-                    ForEach(ModifierKey.allCases) { Text($0.title).tag($0) }
+                    ForEach(RemapModifierKey.allCases) { Text($0.title).tag($0) }
                 }
                 .labelsHidden()
             }

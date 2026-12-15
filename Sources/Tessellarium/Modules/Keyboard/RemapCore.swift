@@ -9,7 +9,7 @@ struct CompiledRules: Equatable {
     }
 
     var remaps: [KeyCombo: Output] = [:]
-    var taps: [ModifierKey: KeyCombo] = [:]
+    var taps: [RemapModifierKey: KeyCombo] = [:]
     /// Which physical modifier acts as which. Only keys that change are listed.
     var swaps: [PhysicalModifier: PhysicalModifier] = [:]
 
@@ -104,7 +104,7 @@ struct RemapCore {
     private var held: [UInt16: KeyCombo?] = [:]
     /// Output modifiers kept down while the input modifiers are held (app switcher).
     private var latch: (source: KeyModifiers, output: KeyModifiers)?
-    private var tapCandidate: (key: ModifierKey, time: TimeInterval)?
+    private var tapCandidate: (key: RemapModifierKey, time: TimeInterval)?
 
     init(rules: CompiledRules = CompiledRules()) {
         self.rules = rules
@@ -234,7 +234,7 @@ struct RemapCore {
     func swapFlags(_ flags: UInt64) -> UInt64 {
         guard !rules.swaps.isEmpty else { return flags }
         var pressed: [PhysicalModifier] = []
-        for key in ModifierKey.allCases where flags & key.genericBit != 0 {
+        for key in RemapModifierKey.allCases where flags & key.genericBit != 0 {
             let sides = [PhysicalModifier.of(key, left: true), PhysicalModifier.of(key, left: false)]
                 .filter { flags & $0.deviceBit != 0 }
             pressed += sides.isEmpty ? [PhysicalModifier.of(key, left: true)] : sides
@@ -253,7 +253,7 @@ struct RemapCore {
         combo.modifiers.eventFlags | KeyCodes.intrinsicFlags(for: combo.keyCode)
     }
 
-    private static let order: [ModifierKey] = [.command, .control, .option, .shift]
+    private static let order: [RemapModifierKey] = [.command, .control, .option, .shift]
 
     private func modifierPresses(_ mods: KeyModifiers) -> [SyntheticKey] {
         var current: KeyModifiers = []
