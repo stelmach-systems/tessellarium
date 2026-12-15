@@ -9,6 +9,7 @@ struct AppSettings: Codable {
     var zones = ZonesSettings()
     var keyboard = KeyboardSettings()
     var mouse = MouseSettings()
+    var onTop = OnTopSettings()
 
     init() {}
 
@@ -21,6 +22,7 @@ struct AppSettings: Codable {
         zones = (try? c.decodeIfPresent(ZonesSettings.self, forKey: .zones)) ?? ZonesSettings()
         keyboard = (try? c.decodeIfPresent(KeyboardSettings.self, forKey: .keyboard)) ?? KeyboardSettings()
         mouse = (try? c.decodeIfPresent(MouseSettings.self, forKey: .mouse)) ?? MouseSettings()
+        onTop = (try? c.decodeIfPresent(OnTopSettings.self, forKey: .onTop)) ?? OnTopSettings()
     }
 }
 
