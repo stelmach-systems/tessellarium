@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Tessellarium: custom window zones for macOS" width="100%">
+<img src="docs/assets/banner.svg" alt="Tessellarium: free PowerToys-style tools for macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
-**Free PowerToys-style tools for macOS. Zones splits any monitor, especially a 49" ultrawide, into your own layout and snaps windows with one drag or shortcut. Keyboard Manager brings Windows shortcuts to the Mac, and Mouse Utilities helps you find the pointer and show your clicks.**
+**Free PowerToys-style tools for macOS: window zones for big and ultrawide monitors, Windows shortcuts on the Mac, mouse helpers and windows that stay on top.**
 
 Free & open source · native Swift · menu bar app · no tracking
 
@@ -12,7 +12,7 @@ Free & open source · native Swift · menu bar app · no tracking
 
 [For everyone](#for-everyone) · [For developers](#for-developers) · [FAQ](#faq)
 
-**New in 1.2.0:** 🖱️ Mouse Utilities: find my mouse, click highlighter and crosshairs. Ctrl + any letter now works as Cmd in the Windows → Mac template, and shortcuts can be shown with Mac or Windows key names. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Changelog](CHANGELOG.md)
+**New in 1.3.0:** 📌 Always On Top: keep any window above the others with Ctrl + Option + T, or float a live preview of it over everything, even full-screen apps, with Ctrl + Option + Shift + T. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -22,24 +22,51 @@ Free & open source · native Swift · menu bar app · no tracking
 
 ### What is Tessellarium?
 
+Tessellarium is a free, open-source menu bar app that brings **PowerToys-style tools to the Mac**. Instead of a separate app for every small fix, you get one app with several tools (modules) and switch on only the ones you need: arrange windows into zones, use Windows keyboard shortcuts, find the mouse pointer and keep a window on top.
+
+<img src="docs/assets/suite.svg" alt="Tessellarium modules: Zones, Keyboard Manager, Mouse Utilities and Always On Top, with PowerRename and Workspaces coming next" width="100%">
+
+| | Module | What it does | Try it |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | Split any monitor, especially an ultrawide, into your own zones and snap windows into them. | Hold **Shift** while dragging a window |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Remap keys and shortcuts. The **Windows → Mac** template makes Ctrl+C, Ctrl+V, Alt+Tab and Home/End work as on a PC. | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Find the pointer on a big screen, highlight your clicks, show crosshairs. | Press **Ctrl** twice |
+| 📌 | **[Always On Top](#always-on-top)** | Keep a window above the others, or float a live picture-in-picture preview of it. | Click a window, then **Ctrl + Option + T** |
+| 🔜 | *Coming next* | **PowerRename** (rename many files at once) and **Workspaces** (open a set of apps, each in its place). | — |
+
+### One app, many tools
+
+- 🧰 **Pick your tools.** Every module can be switched on or off in Settings, and they all live under one menu bar icon.
+- 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
+- 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
+- 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
+
+### Install
+
+> Requirements: macOS 14 Sonoma or newer (Apple silicon or Intel).
+
+Download the latest `Tessellarium-x.y.z.zip` from [Releases](https://github.com/stelmach-systems/tessellarium/releases), unzip it and drag **Tessellarium.app** into Applications. The app is signed but not notarized by Apple, so the first time right-click it and choose **Open** (or go to System Settings → Privacy & Security → **Open Anyway**). Prefer to build it yourself? It takes two minutes:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+On first launch, allow **Accessibility** access: *System Settings → Privacy & Security → Accessibility → Tessellarium*. macOS requires this for any app that moves other apps' windows.
+
+### Zones
+
 macOS can put a window on the left or right half of the screen. On a big or ultrawide monitor that is not enough: you want three, four or five areas, a wide one in the middle and narrow ones on the sides. Tessellarium lets you draw those areas (**zones**) once and then drop windows into them instantly.
 
-Tessellarium is a suite: every tool is a module you can switch on or off. **Zones** arranges windows, **Keyboard Manager** changes what keys and shortcuts do (for example so that Ctrl+C copies the way it does on Windows), and **Mouse Utilities** (new in 1.2) helps you find the pointer and show your clicks. More modules are on the way.
-
 <img src="docs/assets/how-it-works.svg" alt="Hold Shift while dragging a window: glass zones appear and the window snaps into the highlighted zone" width="100%">
-
-### What you can do
 
 - 🪟 **Snap by dragging.** Hold **⇧ Shift** while dragging a window by its title bar. Zones appear; release over one and the window fills it.
 - 🧩 **Span several zones.** Also hold **⌘ Command** and sweep across zones, or drop the window in the gap between two zones.
 - ⌨️ **Snap with the keyboard.** Move, stretch and fill windows without touching the mouse.
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
-- ⌨️ **Keyboard Manager.** Remap any key or shortcut, everywhere or per app. Ready templates: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab, Alt+F4, Win key for Spotlight), Ctrl ↔ ⌘ swap, PC keyboard on a Mac and developer text navigation. Terminals and virtual machines keep the Mac layout.
-- 🖱️ **Mouse Utilities.** Find the pointer on a big screen (press Ctrl twice), show a coloured ring on every click and draw crosshairs through the pointer. Handy for presentations and screen recordings.
-- 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
-- 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
-- 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
 
 <img src="docs/assets/layouts.svg" alt="Built-in layout templates: focus center, three columns, center with split sides, four columns, grid" width="100%">
 
@@ -76,24 +103,23 @@ Three small helpers for big and multiple monitors, presentations and screen reco
 
 Find my mouse is on from the start (press Ctrl twice); the highlighter and crosshairs start switched off. The effects let clicks pass through, exist only while they are shown and need no permission beyond Accessibility.
 
+### Always On Top
+
+Keep a window in view while you work in others: a video call, a chat, notes, a build log or a video. macOS has no public way for an app to pin another app's window, so Tessellarium offers two modes.
+
+| Mode | What it does | Shortcut |
+|---|---|---|
+| 📌 **On top** | The real window stays fully usable. Whenever another window comes forward, Tessellarium brings the pinned one back on top (it can be covered for a split second). A coloured frame marks it. | Click the window, then **Ctrl + Option + T** (PC keyboard: Ctrl + Alt + T). The same shortcut unpins it. |
+| 🖼️ **Live preview** | A floating, view-only live copy of the window (picture in picture) above everything, even full-screen apps. Starts in the top-right corner; drag to move, resize with a fixed shape, close button on hover, double-click to jump to the original. | Click the window, then **Ctrl + Option + Shift + T** (PC keyboard: Ctrl + Alt + Shift + T). |
+
+- You can pin several windows. They are listed in the menu bar menu with an unpin button, and closed windows drop off by themselves. Pressing the other shortcut on a pinned window switches its mode.
+- Nothing is raised while you hold a mouse button, so dragging and selecting are never interrupted.
+- *Settings → Always On Top*: frame on or off, its colour (violet by default) and width, preview opacity, shortcuts on or off.
+- **Live preview** needs the **Screen Recording** permission, asked the first time you use it: *System Settings → Privacy & Security → Screen & System Audio Recording → Tessellarium*. **On top** needs only Accessibility.
+
 ### Updates
 
 Once a day Tessellarium asks GitHub Releases, anonymously, whether a newer version exists. When one does, a dot appears on the menu bar icon, the menu shows what changed with **Download** and **Skip this version**, and you get one macOS notification per version. Nothing downloads or installs by itself: **Download** opens the release page, and you replace the app in Applications. Your settings and layouts stay. Turn the daily check or the notification off, or click **Check now**, in *Settings → General → Updates*.
-
-### Install
-
-> Requirements: macOS 14 Sonoma or newer (Apple silicon or Intel).
-
-Download the latest `Tessellarium-x.y.z.zip` from [Releases](https://github.com/stelmach-systems/tessellarium/releases), unzip it and drag **Tessellarium.app** into Applications. The app is signed but not notarized by Apple, so the first time right-click it and choose **Open** (or go to System Settings → Privacy & Security → **Open Anyway**). Prefer to build it yourself? It takes two minutes:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-On first launch, allow **Accessibility** access: *System Settings → Privacy & Security → Accessibility → Tessellarium*. macOS requires this for any app that moves other apps' windows.
 
 ### Keyboard shortcuts
 
@@ -123,6 +149,8 @@ Inside the app you choose how shortcuts are written: *Settings → General → S
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Find my mouse (Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Turn the click highlighter on / off |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Turn the crosshairs on / off |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Pin / unpin the clicked window on top (Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Live preview of the window, above everything |
 
 The drag keys can be changed in *Settings → Zones*.
 
@@ -132,7 +160,7 @@ The drag keys can be changed in *Settings → Zones*.
 
 ### Architecture
 
-<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones, Keyboard Manager and Mouse Utilities modules" width="100%">
+<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones, Keyboard Manager, Mouse Utilities and Always On Top modules" width="100%">
 
 Tessellarium is a native **Swift 5.9, SwiftUI + AppKit** menu bar app built as a Swift Package. It is designed as a suite: every tool is a **module** that plugs into a shared core (settings, permissions, hotkeys, UI kit).
 
@@ -147,8 +175,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **How Keyboard Manager works**
@@ -158,6 +188,10 @@ An active `CGEventTap` at the HID level runs on its own thread, so a busy main t
 **How Mouse Utilities works**
 
 `NSEvent` monitors watch the mouse and modifier keys only while a tool needs them. The pure, unit-tested `MouseLogic` spots a double Ctrl press and a mouse shake and computes the crosshair lines. Each effect is a borderless, click-through `NSPanel` (`ignoresMouseEvents`) per screen that exists only while it is visible, so nothing is drawn when the tools are idle.
+
+**How Always On Top works**
+
+macOS gives apps no public API to change another app's window level. **On top** therefore re-raises the real window with `AXRaise` whenever another app is activated or a window comes forward, plus a 1-second safety check, and pauses while a mouse button is down. The frame is a click-through `NSPanel` kept just above the window. **Live preview** streams the single window with ScreenCaptureKit (`SCStream`, 30 fps) into a borderless floating panel that joins every Space, full-screen ones included. Pins are matched by `CGWindowID`, so closed windows are removed automatically.
 
 **How Zones works**
 
@@ -205,7 +239,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 87 unit and performance tests |
+| Tests | 93 unit and performance tests |
 
 ### Privacy & security
 
@@ -214,6 +248,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Accessibility access is used only to read and set window position and size.
 - Keyboard Manager needs **Input Monitoring** to see key presses. It changes them as they pass and never stores, logs or sends what you type.
 - Mouse Utilities needs no extra permission. Its effects let clicks pass through, are shown only on your screen and record nothing.
+- Always On Top: the live preview uses Screen Recording only to show the one window you chose, on your screen. Nothing is saved or sent. The **On top** mode needs only Accessibility.
 
 ### Contributing
 
@@ -264,6 +299,12 @@ Turn on the click highlighter with Ctrl + Option + Shift + H or in the menu. Eve
 
 **Can the app show shortcuts with Windows key names?**  
 Yes. In *Settings → General → Show keys as* choose Windows names (Ctrl, Alt, Win), Mac names (Ctrl, Option, Cmd) or Mac symbols (⌃ ⌥ ⌘).
+
+**How do I keep a window always on top on a Mac?**  
+Click the window and press Ctrl + Option + T (Ctrl + Alt + T on a PC keyboard). Always On Top brings it back above other windows whenever something covers it and marks it with a coloured frame. Press the same shortcut to unpin.
+
+**Can I get picture in picture for any window on macOS?**  
+Yes. Press Ctrl + Option + Shift + T on a window to float a live preview of it above everything, even full-screen apps. It is view-only; double-click it to go to the original. It needs the Screen Recording permission.
 
 ---
 
