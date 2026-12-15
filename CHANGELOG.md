@@ -2,6 +2,20 @@
 
 All notable changes to Tessellarium are listed here. Versions follow [Semantic Versioning](https://semver.org/). Downloads are on the [Releases](https://github.com/stelmach-systems/tessellarium/releases) page.
 
+## 1.4.0
+
+### Added
+
+- **PowerRename**, a new module for renaming many files at once with a preview before anything changes.
+  - Three ways to open it: select files in Finder and press Ctrl + Option + R (PC keyboard: Ctrl + Alt + R); right-click in Finder → Services (or Quick Actions) → **Rename with Tessellarium**; or the menu bar menu → **Rename files…** and drag files in.
+  - Search and replace as plain text or with regular expressions and groups ($1, $2); match case and all occurrences switches.
+  - Numbering with `{n}` in the replacement (e.g. `Photo {n}`), with start, step and digits (001, 002…).
+  - Apply to name only, extension only, or both; letter case: lowercase, UPPERCASE, Title Case, Sentence case; rename files, folders or both.
+  - Live preview of every new name. Names that would clash or that macOS doesn't accept (empty, containing / or :, too long) are marked and skipped, so nothing is overwritten.
+  - Safe two-phase rename through temporary names, so swaps (a → b, b → a) and case-only changes (photo.JPG → photo.jpg) work; on failure the item is moved back. **Undo** restores the last rename.
+  - Reading the Finder selection asks once for the Automation permission for Finder.
+- 105 unit and performance tests (was 93).
+
 ## 1.3.0 (2026-12-15)
 
 ### Added

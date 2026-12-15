@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename" width="100%">
 
 # Tessellarium
 
-**PowerToys 스타일의 무료 macOS 도구: 큰 모니터와 울트라와이드를 위한 창 영역, Mac에서 쓰는 Windows 단축키, 마우스 도우미, 항상 위에 있는 창.**
+**PowerToys 스타일의 무료 macOS 도구: 큰 모니터와 울트라와이드를 위한 창 영역, Mac에서 쓰는 Windows 단축키, 마우스 도우미, 항상 위에 있는 창, 파일 일괄 이름 바꾸기.**
 
 무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
 
@@ -12,7 +12,7 @@
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
 
-**1.3.0 새 기능:** 📌 Always On Top: Ctrl + Option + T로 어떤 창이든 다른 창 위에 두고, Ctrl + Option + Shift + T로 전체 화면 앱을 포함한 모든 것 위에 라이브 미리 보기를 띄웁니다. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [변경 기록](../../CHANGELOG.md)
+**1.4.0 새 기능:** ✏️ PowerRename: 찾아 바꾸기, 정규 표현식, 번호 매기기, 실시간 미리 보기로 여러 파일의 이름을 한 번에 바꿉니다. Finder에서 파일을 선택하고 Ctrl + Option + R을 누르세요. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [변경 기록](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@
 
 ### Tessellarium란?
 
-Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 둘 수 있습니다.
+Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 두고, 여러 파일의 이름을 한 번에 바꿀 수 있습니다.
 
-<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top. 다음은 PowerRename과 Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename. 다음은 Workspaces" width="100%">
 
 | | 모듈 | 하는 일 | 사용해 보기 |
 |---|---|---|---|
@@ -32,7 +32,8 @@ Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무�
 | ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 키와 단축키를 다시 지정합니다. **Windows → Mac** 템플릿으로 Ctrl+C, Ctrl+V, Alt+Tab, Home/End가 PC처럼 동작합니다. | *Settings → Keyboard Manager → Add* |
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 큰 화면에서 포인터를 찾고, 클릭을 강조하고, 십자선을 보여 줍니다. | **Ctrl** 두 번 누르기 |
 | 📌 | **[Always On Top](#always-on-top)** | 창을 다른 창 위에 두거나 PIP 라이브 미리 보기를 띄웁니다. | 창을 클릭하고 **Ctrl + Option + T** |
-| 🔜 | *곧 출시* | **PowerRename**(여러 파일 한꺼번에 이름 바꾸기)과 **Workspaces**(앱 묶음을 각자 자리에 열기). | — |
+| ✏️ | **[PowerRename](#powerrename)** | 여러 파일의 이름을 한 번에 바꿉니다: 찾아 바꾸기, 정규 표현식, 번호 매기기, 대소문자, 실시간 미리 보기와 실행 취소. | Finder에서 파일을 선택한 뒤 **Ctrl + Option + R** |
+| 🔜 | *곧 출시* | **Workspaces**(앱 묶음을 각자 자리에 열기). | — |
 
 ### 앱 하나, 여러 도구
 
@@ -117,6 +118,27 @@ Find my mouse는 처음부터 켜져 있습니다(Ctrl 두 번). 클릭 강조�
 - *Settings → Always On Top*: 테두리 켜기/끄기, 색(기본 보라색)과 두께, 미리 보기 불투명도, 단축키 켜기/끄기.
 - **Live preview**에는 **화면 기록** 권한이 필요하며 처음 사용할 때 요청됩니다: *시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹음 → Tessellarium*. **On top**은 손쉬운 사용 권한만 있으면 됩니다.
 
+### PowerRename
+
+여행 사진, 청구서, 내보낸 파일처럼 수십, 수백 개의 파일 이름을 한 번에 바꾸고, 바뀌기 전에 새 이름을 모두 확인하세요.
+
+**시작하는 세 가지 방법**
+
+1. Finder에서 파일을 선택하고 **Ctrl + Option + R**(PC 키보드: Ctrl + Alt + R)을 누릅니다. 처음에는 Tessellarium이 Finder를 제어해도 되는지 macOS가 묻습니다(선택된 파일만 읽습니다).
+2. Finder에서 오른쪽 클릭 → **서비스**(또는 **빠른 동작**) → **Rename with Tessellarium**.
+3. Tessellarium 메뉴 → **Rename files…**를 고른 뒤 파일을 창으로 끌어오거나 **Add files…**를 클릭합니다.
+
+| 옵션 | 하는 일 |
+|---|---|
+| **Search for / Replace with** | 기본은 일반 텍스트입니다. **Regular expressions**를 켜면 패턴과 그룹(`$1`, `$2`)을 쓸 수 있습니다. **Match case**와 **All occurrences**는 스위치입니다. |
+| **{n}** | *Replace with*에 `{n}`을 넣으면(예: `사진 {n}`) 파일에 번호가 붙습니다. 시작 값, 간격, 자릿수(001, 002…)를 고를 수 있습니다. |
+| **Apply to** | Name only, Extension only 또는 Name and extension. |
+| **Case** | Unchanged, lowercase, UPPERCASE, Title Case 또는 Sentence case. |
+| **Files / Folders** | 파일, 폴더 또는 둘 다의 이름을 바꿀지 고릅니다. |
+
+- **실시간 미리 보기.** 각 행에 현재 이름과 새 이름이 표시됩니다. 겹치거나 macOS가 허용하지 않는 이름은 표시되고 건너뛰므로 아무것도 덮어쓰지 않습니다.
+- **안전한 이름 바꾸기와 실행 취소.** 각 파일은 먼저 임시 이름을 거쳐 최종 이름이 되므로 맞바꾸기(a → b, b → a)와 대소문자만 바꾸기(photo.JPG → photo.jpg)도 됩니다. **Undo**로 마지막 이름 바꾸기를 되돌립니다.
+
 ### 업데이트
 
 Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 있는지 묻습니다. 새 버전이 있으면 메뉴 막대 아이콘에 점이 표시되고, 메뉴에 변경 사항과 **Download**, **Skip this version** 버튼이 나타나며, 버전마다 macOS 알림이 한 번 옵니다. 자동으로 내려받거나 설치하지 않습니다. **Download**를 누르면 릴리스 페이지가 열리고, 응용 프로그램 폴더의 앱을 직접 교체하면 됩니다. 설정과 레이아웃은 그대로 유지됩니다. 매일 확인과 알림을 끄거나 **Check now**로 직접 확인하려면 *Settings → General → Updates*로 가세요.
@@ -151,6 +173,7 @@ Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 십자선 켜기 / 끄기 |
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 클릭한 창을 맨 위에 고정 / 해제(Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 모든 것 위에 창 라이브 미리 보기 |
+| ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | Finder에서 선택한 파일 이름 바꾸기(PowerRename) |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -160,7 +183,7 @@ Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 
 
 ### 아키텍처
 
-<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities, Always On Top 모듈과 향후 모듈" width="100%">
+<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename 모듈과 향후 모듈" width="100%">
 
 Tessellarium는 **Swift 5.9, SwiftUI, AppKit**으로 만든 네이티브 메뉴 막대 앱이며 Swift Package로 빌드됩니다. 도구 모음으로 설계되어, 각 도구는 공통 코어(설정, 권한, 단축키, UI 키트)에 연결되는 **모듈**입니다.
 
@@ -177,8 +200,10 @@ Sources/Tessellarium
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
 ├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
 │                   click-through overlays, settings
-└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
-                    LivePreview (ScreenCaptureKit), settings
+├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+│                   LivePreview (ScreenCaptureKit), settings
+└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+                    rename window, Finder Service
 ```
 
 **Keyboard Manager의 동작 방식**
@@ -192,6 +217,10 @@ HID 수준의 활성 `CGEventTap`이 별도 스레드에서 실행되므로 메�
 **Always On Top의 동작 방식**
 
 macOS는 다른 앱 창의 레벨을 바꾸는 공개 API를 제공하지 않습니다. 그래서 **On top**은 다른 앱이 활성화되거나 다른 창이 앞으로 올 때마다 `AXRaise`로 실제 창을 다시 올리고, 1초마다 안전 확인을 하며, 마우스 버튼이 눌려 있는 동안에는 멈춥니다. 테두리는 창 바로 위에 놓인, 클릭을 통과시키는 `NSPanel`입니다. **Live preview**는 그 창 하나를 ScreenCaptureKit(`SCStream`, 30 fps)으로 전체 화면을 포함한 모든 Space에 나타나는 테두리 없는 플로팅 패널에 보냅니다. 고정은 `CGWindowID`로 구분하므로 닫힌 창은 자동으로 빠집니다.
+
+**PowerRename 작동 방식**
+
+단위 테스트를 거친 순수 로직 `RenameEngine`이 새 이름을 각각 계산하고(찾아 바꾸기 또는 `NSRegularExpression`, `{n}` 카운터, 대소문자, 이름과 확장자 분리) 폴더별로 충돌을 확인합니다. 적용은 두 단계입니다. 각 항목은 먼저 숨겨진 임시 이름으로, 그다음 최종 이름으로 바뀌며, 가장 깊은 경로부터 처리하므로 폴더 이름을 바꿔도 그 안의 경로가 깨지지 않습니다. 실패하면 원래 이름으로 되돌립니다. Finder 선택은 작은 Apple Event(자동화 권한)로 가져오고, 서비스는 `Info.plist`(`NSServices`)에 선언되어 있습니다.
 
 **Zones의 동작 방식**
 
@@ -239,7 +268,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
 | 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
 | 앱 코드의 누수(`leaks --atExit`) | 0 |
-| 테스트 | 단위 및 성능 테스트 71개 |
+| 테스트 | 단위 및 성능 테스트 105개 |
 
 ### 개인정보 보호 및 보안
 
@@ -249,6 +278,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Keyboard Manager는 키 입력을 보기 위해 **입력 모니터링** 권한이 필요합니다. 키를 지나가는 순간에 바꿀 뿐이며, 입력한 내용을 저장하거나 기록하거나 전송하지 않습니다.
 - Mouse Utilities는 추가 권한이 필요 없습니다. 효과는 클릭을 통과시키고, 내 화면에만 보이며, 아무것도 기록하지 않습니다.
 - Always On Top: 라이브 미리 보기는 선택한 창 하나를 내 화면에 보여 주기 위해서만 화면 기록 권한을 사용합니다. 아무것도 저장하거나 전송하지 않습니다. **On top** 모드는 손쉬운 사용 권한만 필요합니다.
+- PowerRename은 직접 추가한 파일만 이름을 바꾸고, 바꾸기 전에 새 이름을 모두 보여 줍니다. Finder 선택을 읽기 위해 Finder에 대한 **자동화** 권한을 한 번 요청합니다(*시스템 설정 → 개인정보 보호 및 보안 → 자동화*).
 
 ### 기여하기
 
@@ -305,6 +335,12 @@ Ctrl + Option + Shift + H나 메뉴에서 클릭 강조를 켜세요. 클릭할 
 
 **macOS에서 아무 창이나 PIP로 볼 수 있나요?**  
 네. 창에서 Ctrl + Option + Shift + T를 누르면 라이브 미리 보기가 전체 화면 앱을 포함한 모든 것 위에 떠 있습니다. 보기 전용이며, 이중 클릭하면 원래 창으로 이동합니다. 화면 기록 권한이 필요합니다.
+
+**Mac에서 여러 파일의 이름을 한 번에 바꾸려면?**  
+Finder에서 파일을 선택하고 Ctrl + Option + R(PC 키보드: Ctrl + Alt + R)을 누르세요. PowerRename이 그 파일들로 열리면 찾을 내용과 바꿀 내용을 입력하고, 미리 보기를 확인한 뒤 **Rename**을 클릭합니다. **Undo**로 이전 이름을 되돌릴 수 있습니다.
+
+**정규 표현식과 번호 매기기를 지원하는 macOS용 PowerRename이 있나요?**  
+네. Tessellarium의 PowerRename은 그룹($1, $2)이 있는 정규 표현식, 시작 값·간격·자릿수를 고르는 `{n}` 번호 매기기, 대소문자 변환, 이름만 또는 확장자만 바꾸기를 지원하며, 충돌을 건너뛰는 실시간 미리 보기를 제공합니다.
 
 ---
 
