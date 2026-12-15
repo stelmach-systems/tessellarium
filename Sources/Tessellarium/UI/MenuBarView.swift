@@ -5,10 +5,15 @@ struct MenuBarView: View {
     @ObservedObject var registry: ModuleRegistry
     @ObservedObject var store: SettingsStore
     @ObservedObject private var permissions = Permissions.shared
+    @ObservedObject private var updates = UpdateChecker.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
+
+            if let update = updates.available {
+                UpdateCard(update: update)
+            }
 
             if !permissions.isTrusted {
                 PermissionCard()
@@ -104,6 +109,44 @@ struct PermissionCard: View {
                     .buttonStyle(GlassButtonStyle(prominent: true))
                 Button(L("Otwórz Ustawienia", "Open Settings")) { Permissions.shared.openSystemSettings() }
                     .buttonStyle(GlassButtonStyle())
+            }
+        }
+        .glassCard(padding: 12)
+    }
+}
+
+/// Shown at the top of the menu when a newer release exists on GitHub.
+struct UpdateCard: View {
+    let update: AvailableUpdate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(L("Dostępna wersja \(update.version)", "Version \(update.version) is available"),
+                  systemImage: "arrow.down.circle.fill")
+                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .foregroundStyle(Theme.accentColors[0])
+            Text(L("Masz \(UpdateChecker.currentVersion). Nowa wersja czeka na GitHubie.",
+                   "You have \(UpdateChecker.currentVersion). The new version is waiting on GitHub."))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if !update.notes.isEmpty {
+                Text(update.notes)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(4)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack {
+                Button(L("Pobierz", "Download")) {
+                    UpdateChecker.shared.openReleasePage()
+                    AppActions.closePopover()
+                }
+                .buttonStyle(GlassButtonStyle(prominent: true))
+                Button(L("Pomiń tę wersję", "Skip this version")) {
+                    UpdateChecker.shared.skipAvailableVersion()
+                }
+                .buttonStyle(GlassButtonStyle())
             }
         }
         .glassCard(padding: 12)

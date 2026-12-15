@@ -31,8 +31,9 @@ macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니�
 - ⌨️ **키보드로 조작.** 마우스 없이 창을 이동하고, 늘리고, 화면을 채울 수 있습니다.
 - 🎨 **나만의 레이아웃.** 열, 행, 그리드, 넓은 집중 영역 또는 완전히 자유로운 캔버스. 존을 이동하고 크기를 조절하면 가장자리가 서로 붙습니다.
 - 🖥️ **모니터마다 다른 레이아웃.** 울트라와이드는 세 열, 노트북 화면은 두 칸. 메뉴 막대에서 한 번의 클릭으로 전환하세요.
-- 🔒 **개인정보 보호.** 오프라인으로 동작하고 아무것도 수집하지 않으며, 설정은 로컬 파일 하나에 저장합니다.
+- 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
 - 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
+- 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
 
 <img src="../../docs/assets/layouts.svg" alt="기본 템플릿: 가운데 집중, 세 열, 가운데와 분할된 양옆, 네 열, 그리드" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh`는 안정적인 로컬 서명 ID가 있으면 그것으로 서명하므로 다시 빌드해도 손쉬운 사용 권한이 유지됩니다. 없으면 애드혹 서명을 합니다. `SIGN_IDENTITY`로 지정할 수 있습니다. `--bench`는 드래그 처리를 6 000번 실행하고 JSON을 출력합니다.
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
 | 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
 | 앱 코드의 누수(`leaks --atExit`) | 0 |
-| 테스트 | 단위 및 성능 테스트 31개 |
+| 테스트 | 단위 및 성능 테스트 40개 |
 
 ### 개인정보 보호 및 보안
 
-- 네트워크 접근, 분석, 원격 측정이 없습니다.
+- 분석과 원격 측정이 없습니다. 네트워크 연결은 새 버전 확인을 위한 하루 한 번의 익명 GitHub Releases 요청뿐이며, 설정에서 끌 수 있습니다.
 - 설정 파일: `~/Library/Application Support/Tessellarium/settings.json`.
 - 손쉬운 사용 권한은 창의 위치와 크기를 읽고 설정하는 데만 사용됩니다.
 
@@ -163,7 +165,7 @@ Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift�
 네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
 
 **데이터를 수집하나요?**  
-아니요. 완전히 오프라인으로 동작합니다.
+아니요. 최신 버전 번호를 묻는 하루 한 번의 익명 GitHub 요청만 보내며, 이것도 끌 수 있습니다.
 
 ---
 

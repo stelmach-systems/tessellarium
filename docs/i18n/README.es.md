@@ -31,8 +31,9 @@ macOS puede colocar una ventana en la mitad izquierda o derecha de la pantalla. 
 - ⌨️ **Con el teclado.** Mueve, estira y maximiza ventanas sin tocar el ratón.
 - 🎨 **Tus propios diseños.** Columnas, filas, cuadrículas, un área de enfoque ancha o un lienzo totalmente libre. Mueve y redimensiona zonas; los bordes se imantan entre sí.
 - 🖥️ **Un diseño por monitor.** El ultrapanorámico tiene tres columnas y la pantalla del portátil dos mitades. Cambia desde la barra de menús con un clic.
-- 🔒 **Privado.** Funciona sin conexión, no recopila nada y guarda los ajustes en un único archivo local.
+- 🔒 **Privado.** No recopila nada, no necesita cuenta y guarda los ajustes en un único archivo local.
 - 🌍 **Interfaz en inglés y polaco**, según el idioma de macOS (se puede cambiar en Ajustes).
+- 🔔 **Avisos de actualización.** Una vez al día la app consulta GitHub Releases; cuando sale una versión nueva recibes una notificación de macOS y un aviso en el menú. No se instala nada por sí solo y puedes desactivarlo en Ajustes.
 
 <img src="../../docs/assets/layouts.svg" alt="Plantillas incluidas: enfoque central, tres columnas, centro con laterales divididos, cuatro columnas, cuadrícula" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh` firma con una identidad local estable si existe, para que el permiso de Accesibilidad sobreviva a las recompilaciones; si no, firma ad hoc. Elige una con `SIGN_IDENTITY`. `--bench` pasa 6 000 eventos de arrastre e imprime JSON.
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | Gestión completa de un evento | 0,003–0,03 ms |
 | Redibujado de la capa al cambiar el resaltado | ≈ 1 ms |
 | Fugas en el código de la app (`leaks --atExit`) | 0 |
-| Pruebas | 31 pruebas unitarias y de rendimiento |
+| Pruebas | 40 pruebas unitarias y de rendimiento |
 
 ### Privacidad y seguridad
 
-- Sin acceso a la red, sin analíticas, sin telemetría.
+- Sin analíticas ni telemetría. La única conexión es una consulta diaria, anónima y opcional a GitHub Releases (se desactiva en Ajustes).
 - Ajustes en `~/Library/Application Support/Tessellarium/settings.json`.
 - La Accesibilidad solo se usa para leer y cambiar la posición y el tamaño de las ventanas.
 
@@ -163,7 +165,7 @@ Son herramientas excelentes, centradas sobre todo en posiciones predefinidas com
 Sí. Cada pantalla tiene su propio diseño, y ⌃⌥←/→ lleva la ventana al siguiente monitor después de la última zona.
 
 **¿Recopila datos?**  
-No. Funciona completamente sin conexión.
+No. Solo envía una petición diaria y anónima a GitHub para conocer la última versión, y puedes desactivarla.
 
 ---
 

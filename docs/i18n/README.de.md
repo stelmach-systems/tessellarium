@@ -31,8 +31,9 @@ macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf ei
 - ⌨️ **Per Tastatur.** Fenster verschieben, strecken und maximieren, ohne die Maus zu berühren.
 - 🎨 **Eigene Layouts.** Spalten, Zeilen, Raster, ein breiter Fokusbereich oder eine völlig freie Leinwand. Zonen verschieben und skalieren; Kanten rasten aneinander ein.
 - 🖥️ **Ein Layout pro Monitor.** Der Ultrawide bekommt drei Spalten, der Laptop zwei Hälften. Umschalten mit einem Klick in der Menüleiste.
-- 🔒 **Privat.** Funktioniert offline, sammelt nichts, speichert die Einstellungen in einer lokalen Datei.
+- 🔒 **Privat.** Sammelt nichts, braucht kein Konto, speichert die Einstellungen in einer lokalen Datei.
 - 🌍 **Oberfläche auf Englisch und Polnisch**, passend zur macOS-Sprache (in den Einstellungen änderbar).
+- 🔔 **Update-Hinweise.** Einmal am Tag prüft die App die GitHub-Releases; gibt es eine neue Version, erscheinen eine macOS-Mitteilung und ein Hinweis im Menü. Nichts wird automatisch installiert, und in den Einstellungen lässt es sich abschalten.
 
 <img src="../../docs/assets/layouts.svg" alt="Integrierte Vorlagen: Fokus Mitte, drei Spalten, Mitte mit geteilten Seiten, vier Spalten, Raster" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh` signiert mit einer festen lokalen Identität, falls vorhanden, damit die Bedienungshilfen-Berechtigung Neubauten übersteht; sonst ad-hoc. Mit `SIGN_IDENTITY` wählst du eine Identität. `--bench` schickt 6 000 Ziehereignisse durch und gibt JSON aus.
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | Gesamte Verarbeitung pro Ereignis | 0,003–0,03 ms |
 | Neuzeichnen des Overlays bei Wechsel der Hervorhebung | ≈ 1 ms |
 | Lecks im App-Code (`leaks --atExit`) | 0 |
-| Tests | 31 Unit- und Performance-Tests |
+| Tests | 40 Unit- und Performance-Tests |
 
 ### Datenschutz & Sicherheit
 
-- Kein Netzwerkzugriff, keine Analyse, keine Telemetrie.
+- Keine Analyse, keine Telemetrie. Einzige Netzwerkverbindung ist eine optionale, anonyme tägliche Abfrage der GitHub-Releases (in den Einstellungen abschaltbar).
 - Einstellungen: `~/Library/Application Support/Tessellarium/settings.json`.
 - Die Bedienungshilfen werden nur genutzt, um Position und Größe von Fenstern zu lesen und zu setzen.
 
@@ -163,7 +165,7 @@ Das sind tolle Werkzeuge, die vor allem auf feste Positionen wie Hälften und Dr
 Ja. Jeder Monitor hat sein eigenes Layout, und ⌃⌥←/→ schiebt ein Fenster nach der letzten Zone auf den nächsten Monitor.
 
 **Sammelt es Daten?**  
-Nein. Es funktioniert komplett offline.
+Nein. Es sendet nur eine anonyme tägliche Anfrage an GitHub nach der neuesten Versionsnummer, und die lässt sich abschalten.
 
 ---
 

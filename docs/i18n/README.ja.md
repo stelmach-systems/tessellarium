@@ -31,8 +31,9 @@ macOS はウインドウを画面の左半分か右半分に置くことがで�
 - ⌨️ **キーボードで操作。** マウスに触れずにウインドウの移動・拡張・最大化ができます。
 - 🎨 **自由なレイアウト。** 列、行、グリッド、広いフォーカスエリア、完全に自由なキャンバス。ゾーンの移動とサイズ変更ができ、端同士が吸着します。
 - 🖥️ **モニタごとに別レイアウト。** ウルトラワイドは 3 列、ノートの画面は 2 分割。メニューバーからワンクリックで切り替え。
-- 🔒 **プライバシー重視。** オフラインで動作し、何も収集せず、設定はローカルのファイル 1 つに保存します。
+- 🔒 **プライバシー重視。** 何も収集せず、アカウントも不要で、設定はローカルのファイル 1 つに保存します。
 - 🌍 **英語とポーランド語のインターフェイス**。macOS の言語に合わせて切り替わります(設定で変更可能)。
+- 🔔 **アップデート通知**。1 日 1 回 GitHub Releases を確認し、新しいバージョンが出ると macOS の通知とメニュー内のバナーでお知らせします。自動でインストールされることはなく、設定でオフにできます。
 
 <img src="../../docs/assets/layouts.svg" alt="内蔵テンプレート: 中央フォーカス、3 列、中央+分割サイド、4 列、グリッド" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh` は安定したローカル署名 ID があればそれで署名するため、再ビルドしてもアクセシビリティ権限が保たれます。なければアドホック署名になります。`SIGN_IDENTITY` で指定できます。`--bench` はドラッグ処理を 6 000 回実行して JSON を出力します。
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | 1 イベントの処理全体 | 0.003〜0.03 ms |
 | ハイライト変更時のオーバーレイ再描画 | 約 1 ms |
 | アプリコードのリーク(`leaks --atExit`) | 0 |
-| テスト | ユニットテストとパフォーマンステスト 31 件 |
+| テスト | ユニットテストとパフォーマンステスト 40 件 |
 
 ### プライバシーとセキュリティ
 
-- ネットワークアクセス、解析、テレメトリは一切ありません。
+- 解析やテレメトリはありません。ネットワーク通信は、新しいバージョンを確認するための 1 日 1 回の匿名リクエスト(GitHub Releases)だけで、設定でオフにできます。
 - 設定ファイル: `~/Library/Application Support/Tessellarium/settings.json`。
 - アクセシビリティはウインドウの位置とサイズの読み書きにのみ使用します。
 
@@ -163,7 +165,7 @@ Tessellarium をインストールしてアクセシビリティを許可し、�
 はい。ディスプレイごとにレイアウトを持ち、⌃⌥←/→ で最後のゾーンの次は隣のモニタへ移動します。
 
 **データを収集しますか?**  
-いいえ。完全にオフラインで動作します。
+いいえ。送信するのは最新バージョン番号を GitHub に尋ねる 1 日 1 回の匿名リクエストだけで、オフにもできます。
 
 ---
 

@@ -39,7 +39,7 @@ struct SettingsView: View {
                 sidebarItem(id: module.id, title: module.name, symbol: module.symbol, colors: Theme.accentColors)
             }
             Spacer()
-            sidebarItem(id: "about", title: "O aplikacji", symbol: "info.circle.fill",
+            sidebarItem(id: "about", title: L("O aplikacji", "About"), symbol: "info.circle.fill",
                         colors: [Color(red: 0.2, green: 0.75, blue: 0.6), Color(red: 0.1, green: 0.55, blue: 0.75)])
         }
         .padding(.top, 44)
@@ -125,6 +125,8 @@ struct GeneralSettingsView: View {
             }
             .glassCard()
 
+            UpdateSettingsSection(store: store)
+
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(text: L("Moduły", "Modules"))
                 ForEach(registry.modules.indices, id: \.self) { index in
@@ -161,6 +163,73 @@ struct GeneralSettingsView: View {
             }
         } catch {
             launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
+    }
+}
+
+struct UpdateSettingsSection: View {
+    @ObservedObject var store: SettingsStore
+    @ObservedObject private var updates = UpdateChecker.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            SectionTitle(text: L("Aktualizacje", "Updates"))
+            SettingRow(title: L("Sprawdzaj automatycznie", "Check automatically"),
+                       subtitle: L("Raz dziennie pyta GitHub o najnowszą wersję. Nic nie instaluje samo.",
+                                   "Asks GitHub for the latest version once a day. Never installs anything by itself.")) {
+                Toggle("", isOn: $store.settings.updates.automaticChecks)
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+            }
+            SettingRow(title: L("Powiadomienie macOS", "macOS notification"),
+                       subtitle: L("Jedno powiadomienie na każdą nową wersję.", "One notification for each new version.")) {
+                Toggle("", isOn: $store.settings.updates.notify)
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+            }
+            HStack(spacing: 10) {
+                Button {
+                    Task { await updates.check(userInitiated: true) }
+                } label: {
+                    Label(L("Sprawdź teraz", "Check now"), systemImage: "arrow.triangle.2.circlepath")
+                }
+                .buttonStyle(GlassButtonStyle())
+                .disabled(updates.state == .checking)
+
+                if updates.state == .checking {
+                    ProgressView().controlSize(.small)
+                }
+                Text(statusText)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if let update = updates.available {
+                    Button(L("Pobierz \(update.version)", "Download \(update.version)")) {
+                        updates.openReleasePage()
+                    }
+                    .buttonStyle(GlassButtonStyle(prominent: true))
+                }
+            }
+            .padding(.top, 4)
+        }
+        .glassCard()
+    }
+
+    private var statusText: String {
+        if let update = updates.available {
+            return L("Dostępna wersja \(update.version)", "Version \(update.version) is available")
+        }
+        switch updates.state {
+        case .checking: return L("Sprawdzam…", "Checking…")
+        case .upToDate: return L("Masz najnowszą wersję (\(UpdateChecker.currentVersion)).", "You're up to date (\(UpdateChecker.currentVersion)).")
+        case .noReleases: return L("Na GitHubie nie ma jeszcze wydań.", "No releases on GitHub yet.")
+        case .failed(let message): return message
+        case .idle:
+            guard let last = store.settings.updates.lastCheck else {
+                return L("Wersja \(UpdateChecker.currentVersion)", "Version \(UpdateChecker.currentVersion)")
+            }
+            let when = last.formatted(date: .abbreviated, time: .shortened)
+            return L("Ostatnio sprawdzono: \(when)", "Last checked: \(when)")
         }
     }
 }

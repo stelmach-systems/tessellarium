@@ -6,7 +6,12 @@ import SwiftUI
 enum BrandImages {
     /// Menu bar icon: an isometric cube (one tile of a tumbling-blocks tessellation).
     /// A template image, so macOS tints it for light/dark menu bars.
-    static let menuBarIcon: NSImage = {
+    static let menuBarIcon: NSImage = makeCube(badge: false)
+
+    /// The same cube with a dot in the corner: a new version is available.
+    static let menuBarIconWithBadge: NSImage = makeCube(badge: true)
+
+    private static func makeCube(badge: Bool) -> NSImage {
         let size = NSSize(width: 18, height: 18)
         let image = NSImage(size: size, flipped: true) { rect in
             let c = CGPoint(x: rect.midX, y: rect.midY)
@@ -32,12 +37,21 @@ enum BrandImages {
             outline.lineJoinStyle = .round
             NSColor.black.setStroke()
             outline.stroke()
+
+            if badge {
+                // Punch a gap around the dot so it reads clearly against the cube.
+                let gap = NSBezierPath(ovalIn: CGRect(x: rect.maxX - 8.5, y: rect.minY - 0.5, width: 9, height: 9))
+                NSGraphicsContext.current?.compositingOperation = .clear
+                gap.fill()
+                NSGraphicsContext.current?.compositingOperation = .sourceOver
+                NSBezierPath(ovalIn: CGRect(x: rect.maxX - 7, y: rect.minY + 1, width: 6, height: 6)).fill()
+            }
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = "Tessellarium"
+        image.accessibilityDescription = badge ? L("Tessellarium – dostępna aktualizacja", "Tessellarium – update available") : "Tessellarium"
         return image
-    }()
+    }
 }
 
 /// The real app icon (from AppIcon.icns), with a gradient fallback when run outside the bundle.

@@ -4,6 +4,7 @@ import Foundation
 struct AppSettings: Codable {
     var enabledModules: [String: Bool] = [:]
     var language: AppLanguage = .system
+    var updates = UpdateSettings()
     var zones = ZonesSettings()
 
     init() {}
@@ -12,6 +13,7 @@ struct AppSettings: Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         enabledModules = try c.decodeIfPresent([String: Bool].self, forKey: .enabledModules) ?? [:]
         language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? .system
+        updates = (try? c.decodeIfPresent(UpdateSettings.self, forKey: .updates)) ?? UpdateSettings()
         zones = (try? c.decodeIfPresent(ZonesSettings.self, forKey: .zones)) ?? ZonesSettings()
     }
 }
@@ -30,12 +32,17 @@ final class SettingsStore: ObservableObject {
     let fileURL: URL
     private var saveTask: Task<Void, Never>?
 
-    init() {
+    convenience init() {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
         let dir = base.appendingPathComponent("Tessellarium", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        fileURL = dir.appendingPathComponent("settings.json")
+        self.init(fileURL: dir.appendingPathComponent("settings.json"))
+    }
+
+    /// A store backed by any file (tests use a temporary one).
+    init(fileURL: URL) {
+        self.fileURL = fileURL
 
         if let data = try? Data(contentsOf: fileURL),
            let decoded = try? JSONDecoder().decode(AppSettings.self, from: data) {

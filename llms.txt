@@ -7,7 +7,7 @@ Key facts:
 - Snap by dragging: hold Shift while dragging a window; hold Shift+Command to span several zones; dropping in the gap between two zones spans both.
 - Shortcuts: Control+Option+Left/Right move between zones (and monitors), Control+Option+Shift+Left/Right extend over the next zone, Control+Option+1..9 snap to zone N, Control+Option+Return fill screen, Control+Option+E open the layout editor.
 - Layout editor: templates (columns, rows, grid, focus center, center with sides, free canvas), drag/resize zones with edge snapping, spacing, one layout per monitor.
-- Privacy: fully offline, no telemetry; needs only the Accessibility permission to move windows.
+- Privacy: no telemetry or analytics; the only network call is an optional, anonymous daily check of GitHub Releases for a new version. Needs only the Accessibility permission to move windows.
 - Architecture: modular suite; each tool implements the `TessellariumModule` protocol and registers in a ModuleRegistry. Zones uses a listen-only CGEventTap and the Accessibility API (AXUIElement).
 - Build: `scripts/build-app.sh --install --run`; tests: `swift test`; benchmark: `Tessellarium --bench`.
 

@@ -31,8 +31,9 @@ macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器�
 - ⌨️ **键盘操作。** 不碰鼠标即可移动、拉伸和最大化窗口。
 - 🎨 **自定义布局。** 列、行、网格、宽大的专注区,或完全自由的画布。可以移动和调整区域大小,边缘会相互吸附。
 - 🖥️ **每台显示器一个布局。** 带鱼屏用三列,笔记本屏幕用左右两半。在菜单栏一键切换。
-- 🔒 **注重隐私。** 离线运行,不收集任何数据,设置保存在一个本地文件中。
+- 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
 - 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
+- 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
 
 <img src="../../docs/assets/layouts.svg" alt="内置模板:居中专注、三列、中间加分割两侧、四列、网格" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 如果存在稳定的本地签名身份,`build-app.sh` 会用它签名,这样重新构建后辅助功能权限仍然有效;否则使用临时(ad hoc)签名。可通过 `SIGN_IDENTITY` 指定。`--bench` 会运行 6 000 次拖动事件并输出 JSON。
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 31 个单元测试和性能测试 |
+| 测试 | 40 个单元测试和性能测试 |
 
 ### 隐私与安全
 
-- 不联网,无分析,无遥测。
+- 无分析,无遥测。唯一的网络请求是每天一次的匿名 GitHub Releases 新版本检查(可在设置中关闭)。
 - 设置文件:`~/Library/Application Support/Tessellarium/settings.json`。
 - 辅助功能权限仅用于读取和设置窗口的位置与大小。
 
@@ -163,7 +165,7 @@ scripts/build-app.sh release
 支持。每台显示器有自己的布局,⌃⌥←/→ 在最后一个区域之后会把窗口移到下一台显示器。
 
 **会收集数据吗?**  
-不会。完全离线运行。
+不会。它只会每天匿名向 GitHub 查询一次最新版本号,而且可以关闭。
 
 ---
 

@@ -31,8 +31,9 @@ macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub 
 - ⌨️ **Klawiatura.** Przenoś, rozciągaj i powiększaj okna bez dotykania myszy.
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
-- 🔒 **Prywatność.** Działa offline, niczego nie zbiera, ustawienia trzyma w jednym lokalnym pliku.
+- 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
 - 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
+- 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
 
 <img src="../../docs/assets/layouts.svg" alt="Wbudowane szablony: fokus w centrum, trzy kolumny, centrum z bokami, cztery kolumny, siatka" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh` podpisuje aplikację stałą lokalną tożsamością, jeśli taka istnieje, dzięki czemu uprawnienie Dostępności przetrwa przebudowy; w przeciwnym razie podpisuje ad-hoc. Tożsamość wybierzesz zmienną `SIGN_IDENTITY`. `--bench` przepuszcza 6 000 zdarzeń przeciągania i wypisuje JSON.
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 31 testów jednostkowych i wydajnościowych |
+| Testy | 40 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 
-- Brak dostępu do sieci, analityki i telemetrii.
+- Brak analityki i telemetrii. Jedyne połączenie sieciowe to opcjonalne, anonimowe codzienne sprawdzenie wydań na GitHubie (do wyłączenia w Ustawieniach).
 - Ustawienia: `~/Library/Application Support/Tessellarium/settings.json`.
 - Dostępność służy wyłącznie do odczytu i zmiany pozycji oraz rozmiaru okien.
 
@@ -163,7 +165,7 @@ To świetne narzędzia, zbudowane głównie wokół gotowych pozycji, takich jak
 Tak. Każdy monitor ma własny układ, a ⌃⌥←/→ po ostatniej strefie przenosi okno na kolejny monitor.
 
 **Czy zbiera jakieś dane?**  
-Nie. Działa całkowicie offline.
+Nie. Jedyne, co wysyła, to anonimowe codzienne zapytanie do GitHuba o numer najnowszej wersji, i można je wyłączyć.
 
 ---
 

@@ -27,6 +27,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             return
         }
 
+        let updates = UpdateChecker.shared
+        updates.onAvailabilityChange = { [weak self] update in
+            self?.statusItem?.button?.image = update == nil ? BrandImages.menuBarIcon : BrandImages.menuBarIconWithBadge
+        }
+        updates.start()
+
         if !Permissions.shared.isTrusted {
             openSettings()
             Permissions.shared.request()

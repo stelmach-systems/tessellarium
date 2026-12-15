@@ -31,8 +31,9 @@ macOS can put a window on the left or right half of the screen. On a big or ultr
 - ⌨️ **Snap with the keyboard.** Move, stretch and fill windows without touching the mouse.
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
-- 🔒 **Private by design.** Works offline, collects nothing, keeps settings in one local file.
+- 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
 - 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
+- 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
 
 <img src="docs/assets/layouts.svg" alt="Built-in layout templates: focus center, three columns, center with split sides, four columns, grid" width="100%">
 
@@ -80,7 +81,7 @@ Sources/Tessellarium
 ├── App/            AppDelegate, status item, popover, windows
 ├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
-│                   ScreenGeometry, Benchmark
+│                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
 └── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
                     overlay, layout editor, settings
@@ -117,6 +118,7 @@ swift build
 swift test
 scripts/build-app.sh release
 ./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ```
 
 `build-app.sh` signs with a stable local identity when one exists, so the Accessibility permission survives rebuilds; otherwise it signs ad-hoc. Set `SIGN_IDENTITY` to choose one. `--bench` runs the drag path 6 000 times and prints JSON.
@@ -131,11 +133,11 @@ scripts/build-app.sh release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 31 unit and performance tests |
+| Tests | 40 unit and performance tests |
 
 ### Privacy & security
 
-- No network access, no analytics, no telemetry.
+- No analytics, no telemetry. The only network call is an optional, anonymous daily check of GitHub Releases for a new version (switch it off in Settings).
 - Settings live in `~/Library/Application Support/Tessellarium/settings.json`.
 - Accessibility access is used only to read and set window position and size.
 
@@ -163,7 +165,7 @@ Those are great tools built mostly around preset positions such as halves and th
 Yes. Each display has its own layout, and ⌃⌥←/→ moves a window to the next monitor after the last zone.
 
 **Does it collect any data?**  
-No. It works fully offline.
+No. The only thing it sends is an anonymous daily request to GitHub asking for the latest version number, and you can turn that off.
 
 ---
 

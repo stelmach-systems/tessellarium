@@ -31,6 +31,8 @@
     <true/>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>TSUpdateRepository</key>
+    <string>stelmach-systems/tessellarium</string>
     <key>NSAccessibilityUsageDescription</key>
     <string>Tessellarium needs Accessibility access to move and resize windows into zones.</string>
 </dict>
