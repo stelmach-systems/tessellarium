@@ -1,4 +1,7 @@
 import AppKit
+import os
+
+let dragLog = Logger(subsystem: "io.github.stelmach-systems.Tessellarium", category: "drag")
 
 /// Watches the mouse system-wide (listen-only event tap) and reports when the user
 /// drags a window by its title bar. Needs the Accessibility permission.
@@ -37,12 +40,16 @@ final class DragMonitor {
             eventsOfInterest: mask,
             callback: dragTapCallback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ) else { return false }
+        ) else {
+            dragLog.error("Event tap could not be created (trusted: \(AXIsProcessTrusted(), privacy: .public))")
+            return false
+        }
         let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
         CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         CGEvent.tapEnable(tap: tap, enable: true)
         self.tap = tap
         self.source = source
+        dragLog.info("Event tap started")
         return true
     }
 
@@ -71,6 +78,7 @@ final class DragMonitor {
     fileprivate func handle(type: CGEventType, event: CGEvent) {
         switch type {
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
+            dragLog.notice("Event tap was disabled by the system (\(type.rawValue, privacy: .public)); re-enabling")
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
 
         case .leftMouseDown:
@@ -86,6 +94,8 @@ final class DragMonitor {
                 if let w = AX.window(at: start), AX.pid(w) != getpid() {
                     window = w
                     initialFrame = AX.frame(of: w)
+                } else {
+                    dragLog.debug("No window found under the mouse at drag start")
                 }
             }
             guard let w = window else { return }
@@ -98,6 +108,7 @@ final class DragMonitor {
                 }
                 if abs(f.minX - f0.minX) > 1 || abs(f.minY - f0.minY) > 1 {
                     isMovingWindow = true
+                    dragLog.debug("Window drag began (pid \(AX.pid(w), privacy: .public))")
                 } else {
                     stillEvents += 1
                     if stillEvents > 20 { window = nil } // e.g. selecting text

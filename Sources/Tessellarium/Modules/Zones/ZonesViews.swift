@@ -34,6 +34,14 @@ struct ZonesMenuSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if Permissions.shared.isTrusted && !module.isTrackingDrags {
+                Label(L("Przeciąganie z ⇧ jeszcze nie działa. Wyłącz i włącz moduł albo uruchom aplikację ponownie.",
+                        "Dragging with ⇧ is not active yet. Turn the module off and on, or restart the app."),
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(Color.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             ForEach(NSScreen.screens, id: \.stableID) { screen in
                 let active = module.layout(for: screen)
                 VStack(alignment: .leading, spacing: 6) {

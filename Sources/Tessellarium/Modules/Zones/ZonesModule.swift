@@ -14,6 +14,9 @@ final class ZonesModule: TessellariumModule {
 
     private let store: SettingsStore
     private let dragMonitor = DragMonitor()
+    private var tapRetry: Task<Void, Never>?
+    /// True while window drags are being watched (shown in the menu when it is not).
+    private(set) var isTrackingDrags = false
     private let overlay = ZoneOverlayController()
     private var spanAnchor: CGPoint?
     private var pendingTarget: CGRect?
@@ -41,16 +44,42 @@ final class ZonesModule: TessellariumModule {
             .sink { [weak self] trusted in
                 guard let self, self.isRunning else { return }
                 if trusted {
-                    self.dragMonitor.start()
+                    self.startDragMonitorWithRetry()
                 } else {
+                    self.tapRetry?.cancel()
                     self.dragMonitor.stop()
+                    self.isTrackingDrags = false
                 }
             }
         registerHotkeys()
     }
 
+    /// Right after the Accessibility switch is turned on, macOS can still refuse the event tap
+    /// for a moment. Keep trying for a minute instead of giving up after the first attempt.
+    private func startDragMonitorWithRetry() {
+        tapRetry?.cancel()
+        if dragMonitor.start() {
+            isTrackingDrags = true
+            return
+        }
+        isTrackingDrags = false
+        tapRetry = Task { @MainActor [weak self] in
+            for attempt in 1...30 {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                guard let self, !Task.isCancelled, self.isRunning, Permissions.shared.isTrusted else { return }
+                if self.dragMonitor.start() {
+                    dragLog.info("Event tap started after \(attempt, privacy: .public) retries")
+                    self.isTrackingDrags = true
+                    return
+                }
+            }
+        }
+    }
+
     func stop() {
         isRunning = false
+        tapRetry?.cancel()
+        isTrackingDrags = false
         permissionSubscription = nil
         dragMonitor.stop()
         overlay.hide()
