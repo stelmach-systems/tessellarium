@@ -264,21 +264,14 @@ final class KeyboardRemapTests: XCTestCase {
         var old = KeyTemplates.windowsToMac.makeGroup()
         old.rules.removeAll { if case .shortcutModifier = $0.kind { return true }; return false }
         old.templateRevision = nil
-        var groups = [old, KeyTemplates.pcKeyboard.makeGroup()]
+        let pc = KeyTemplates.pcKeyboard.makeGroup()
+        var groups = [old, pc]
         XCTAssertTrue(KeyTemplates.upgrade(&groups))
         XCTAssertEqual(groups[0].templateRevision, 2)
         XCTAssertTrue(groups[0].rules.contains { if case .shortcutModifier = $0.kind { return true }; return false })
-        XCTAssertEqual(groups[1], KeyTemplates.pcKeyboard.makeGroup().withID(groups[1].id))
+        XCTAssertEqual(groups[1], pc, "other templates stay untouched")
         // Once upgraded, a rule the user deleted is not added back.
         groups[0].rules.removeFirst()
         XCTAssertFalse(KeyTemplates.upgrade(&groups))
-    }
-}
-
-private extension KeyRuleGroup {
-    func withID(_ id: UUID) -> KeyRuleGroup {
-        var copy = self
-        copy.id = id
-        return copy
     }
 }
