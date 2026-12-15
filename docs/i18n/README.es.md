@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Herramientas gratuitas al estilo de PowerToys para macOS. Zones divide cualquier monitor, sobre todo uno ultrapanorámico de 49", en tu propio diseño y coloca las ventanas con un arrastre o un atajo. Keyboard Manager lleva los atajos de Windows al Mac y Mouse Utilities te ayuda a encontrar el puntero y mostrar tus clics.**
+**Herramientas gratuitas al estilo de PowerToys para macOS: zonas de ventanas para monitores grandes y ultrapanorámicos, atajos de Windows en el Mac, ayudas para el ratón y ventanas siempre encima.**
 
 Gratis y de código abierto · Swift nativo · app de barra de menús · sin rastreo
 
@@ -12,7 +12,7 @@ Gratis y de código abierto · Swift nativo · app de barra de menús · sin ras
 
 [Para todos](#para-todos) · [Para desarrolladores](#para-desarrolladores) · [FAQ](#faq)
 
-**Novedad en 1.2.0:** 🖱️ Mouse Utilities: encontrar el ratón, resaltado de clics y cruz de referencia. En la plantilla Windows → Mac, Ctrl + cualquier letra funciona ahora como Cmd, y los atajos pueden mostrarse con nombres de teclas de Mac o de Windows. [Notas de la versión](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Registro de cambios](../../CHANGELOG.md)
+**Novedad en 1.3.0:** 📌 Always On Top: mantén cualquier ventana sobre las demás con Ctrl + Option + T o haz flotar una vista previa en vivo sobre todo, incluso apps a pantalla completa, con Ctrl + Option + Shift + T. [Notas de la versión](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Registro de cambios](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Gratis y de código abierto · Swift nativo · app de barra de menús · sin ras
 
 macOS puede colocar una ventana en la mitad izquierda o derecha de la pantalla. En un monitor grande o ultrapanorámico eso no basta: quieres tres, cuatro o cinco áreas, una ancha en el centro y otras estrechas a los lados. Tessellarium te deja dibujar esas áreas (**zonas**) una vez y luego soltar ventanas en ellas al instante.
 
-Tessellarium es una colección: cada herramienta es un módulo que puedes activar o desactivar. **Zones** organiza las ventanas, **Keyboard Manager** cambia lo que hacen las teclas y los atajos (por ejemplo, para que Ctrl+C copie como en Windows) y **Mouse Utilities** (nuevo en 1.2) te ayuda a encontrar el puntero y mostrar tus clics. Vienen más módulos.
+Tessellarium es una colección: cada herramienta es un módulo que puedes activar o desactivar. **Zones** organiza las ventanas, **Keyboard Manager** cambia lo que hacen las teclas y los atajos (por ejemplo, para que Ctrl+C copie como en Windows), **Mouse Utilities** te ayuda a encontrar el puntero y mostrar tus clics, y **Always On Top** (nuevo en 1.3) mantiene a la vista la ventana que elijas. Vienen más módulos.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Mantén Shift mientras arrastras una ventana: aparecen zonas de cristal y la ventana se ajusta a la zona resaltada" width="100%">
 
@@ -37,6 +37,7 @@ Tessellarium es una colección: cada herramienta es un módulo que puedes activa
 - 🖥️ **Un diseño por monitor.** El ultrapanorámico tiene tres columnas y la pantalla del portátil dos mitades. Cambia desde la barra de menús con un clic.
 - ⌨️ **Keyboard Manager.** Reasigna cualquier tecla o atajo, en todas partes o solo en apps concretas. Plantillas listas: **Windows → Mac** (Ctrl+C/V/X/Z, Inicio/Fin, Ctrl+flechas, Alt+Tab, Alt+F4, tecla Win para Spotlight), intercambio Ctrl ↔ ⌘, teclado de PC en un Mac y navegación de texto para desarrolladores. Los terminales y las máquinas virtuales conservan la distribución de Mac.
 - 🖱️ **Mouse Utilities.** Encuentra el puntero en una pantalla grande (pulsa Ctrl dos veces), muestra un anillo de color en cada clic y traza una cruz que pasa por el puntero. Útil en presentaciones y grabaciones de pantalla.
+- 📌 **Always On Top.** Fija cualquier ventana sobre las demás (Ctrl + Option + T) o haz flotar una vista previa en vivo, tipo imagen en imagen, sobre todo (Ctrl + Option + Shift + T).
 - 🔒 **Privado.** No recopila nada, no necesita cuenta y guarda los ajustes en un único archivo local.
 - 🌍 **Interfaz en inglés y polaco**, según el idioma de macOS (se puede cambiar en Ajustes).
 - 🔔 **Avisos de actualización.** Una vez al día la app consulta GitHub Releases; cuando sale una versión nueva recibes una notificación de macOS y un aviso en el menú. No se instala nada por sí solo y puedes desactivarlo en Ajustes.
@@ -75,6 +76,20 @@ Tres pequeñas ayudas para monitores grandes o múltiples, presentaciones y grab
 | ➕ **Crosshairs** | Líneas que cruzan todas las pantallas y se juntan en el puntero. Color, grosor, opacidad y hueco alrededor del puntero ajustables. | **Ctrl + Option + Shift + P** (teclado de PC: Ctrl + Alt + Mayús + P) lo activa y desactiva. |
 
 Find my mouse funciona desde el principio (Ctrl dos veces); el resaltado y la cruz empiezan desactivados. Los efectos dejan pasar los clics, solo existen mientras se ven y no necesitan más permiso que Accesibilidad.
+
+### Always On Top
+
+Mantén una ventana a la vista mientras trabajas en otras: una videollamada, un chat, notas, un registro de compilación o un vídeo. macOS no ofrece a las apps una forma pública de fijar la ventana de otra app, así que Tessellarium tiene dos modos.
+
+| Modo | Qué hace | Atajo |
+|---|---|---|
+| 📌 **On top** | La ventana real sigue siendo totalmente usable. Cada vez que otra ventana pasa al frente, Tessellarium vuelve a subir la fijada (puede quedar tapada una fracción de segundo). Un marco de color la señala. | Haz clic en la ventana y pulsa **Ctrl + Option + T** (teclado de PC: Ctrl + Alt + T). El mismo atajo la suelta. |
+| 🖼️ **Live preview** | Una copia en vivo y flotante de la ventana, solo para ver (imagen en imagen), sobre todo, incluso apps a pantalla completa. Aparece arriba a la derecha; arrástrala para moverla, cambia su tamaño con proporción fija, botón de cerrar al pasar el ratón, doble clic para ir a la original. | Haz clic en la ventana y pulsa **Ctrl + Option + Shift + T** (teclado de PC: Ctrl + Alt + Mayús + T). |
+
+- Puedes fijar varias ventanas. Aparecen en el menú de la barra de menús con un botón para soltarlas, y las ventanas cerradas desaparecen solas. El otro atajo sobre una ventana fijada cambia su modo.
+- Mientras mantienes pulsado un botón del ratón no se sube nada, así que arrastrar y seleccionar nunca se interrumpe.
+- *Settings → Always On Top*: marco sí o no, su color (violeta por defecto) y grosor, opacidad de la vista previa, atajos sí o no.
+- **Live preview** necesita el permiso de **Grabación de pantalla**, que se pide la primera vez: *Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla y audio del sistema → Tessellarium*. **On top** solo necesita Accesibilidad.
 
 ### Actualizaciones
 
@@ -123,6 +138,8 @@ En la app eliges cómo se escriben los atajos: *Settings → General → Show ke
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Encontrar el ratón (Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Activar / desactivar el resaltado de clics |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Activar / desactivar la cruz |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Fijar / soltar encima la ventana pulsada (Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Vista previa en vivo de la ventana sobre todo |
 
 Las teclas de arrastre se cambian en *Ajustes → Zones*.
 
@@ -132,7 +149,7 @@ Las teclas de arrastre se cambian en *Ajustes → Zones*.
 
 ### Arquitectura
 
-<img src="../../docs/assets/modules.svg" alt="Arquitectura: app de barra de menús, registro de módulos con servicios compartidos, módulos Zones, Keyboard Manager y Mouse Utilities, y módulos futuros" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Arquitectura: app de barra de menús, registro de módulos con servicios compartidos, módulos Zones, Keyboard Manager, Mouse Utilities y Always On Top, y módulos futuros" width="100%">
 
 Tessellarium es una app nativa de barra de menús en **Swift 5.9, SwiftUI y AppKit**, creada como Swift Package. Está pensada como una suite: cada herramienta es un **módulo** que se conecta a un núcleo común (ajustes, permisos, atajos, kit de interfaz).
 
@@ -147,8 +164,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Cómo funciona Keyboard Manager**
@@ -158,6 +177,10 @@ Un `CGEventTap` activo a nivel HID funciona en su propio hilo, así que un hilo 
 **Cómo funciona Mouse Utilities**
 
 Los monitores de `NSEvent` vigilan el ratón y las teclas modificadoras solo mientras una herramienta los necesita. `MouseLogic`, lógica pura con pruebas unitarias, detecta la doble pulsación de Ctrl y la sacudida del ratón y calcula las líneas de la cruz. Cada efecto es un `NSPanel` sin bordes que deja pasar los clics (`ignoresMouseEvents`), uno por pantalla, y solo existe mientras se ve, así que en reposo no se dibuja nada.
+
+**Cómo funciona Always On Top**
+
+macOS no da a las apps una API pública para cambiar el nivel de las ventanas de otras apps. Por eso **On top** vuelve a subir la ventana real con `AXRaise` cada vez que se activa otra app o una ventana pasa al frente, con una comprobación de seguridad cada segundo, y se pausa mientras hay un botón del ratón pulsado. El marco es un `NSPanel` que deja pasar los clics, justo encima de la ventana. **Live preview** transmite esa única ventana con ScreenCaptureKit (`SCStream`, 30 fps) a un panel flotante sin bordes que aparece en todos los Spaces, incluidos los de pantalla completa. Las ventanas fijadas se identifican por `CGWindowID`, así que las cerradas se quitan automáticamente.
 
 **Cómo funciona Zones**
 
@@ -205,7 +228,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Gestión completa de un evento | 0,003–0,03 ms |
 | Redibujado de la capa al cambiar el resaltado | ≈ 1 ms |
 | Fugas en el código de la app (`leaks --atExit`) | 0 |
-| Pruebas | 87 pruebas unitarias y de rendimiento |
+| Pruebas | 93 pruebas unitarias y de rendimiento |
 
 ### Privacidad y seguridad
 
@@ -214,6 +237,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - La Accesibilidad solo se usa para leer y cambiar la posición y el tamaño de las ventanas.
 - Keyboard Manager necesita **Monitorización de entrada** para ver las pulsaciones. Las cambia al vuelo y nunca guarda, registra ni envía lo que escribes.
 - Mouse Utilities no necesita permisos adicionales. Sus efectos dejan pasar los clics, solo se ven en tu pantalla y no graban nada.
+- Always On Top: la vista previa en vivo usa Grabación de pantalla solo para mostrar en tu pantalla la ventana que elegiste. No se guarda ni se envía nada. El modo **On top** solo necesita Accesibilidad.
 
 ### Contribuir
 
@@ -264,6 +288,12 @@ Activa el resaltado de clics con Ctrl + Option + Shift + H o desde el menú. Cad
 
 **¿Puede la app mostrar los atajos con nombres de teclas de Windows?**  
 Sí. En *Settings → General → Show keys as* elige nombres de Windows (Ctrl, Alt, Win), nombres de Mac (Ctrl, Option, Cmd) o símbolos de Mac (⌃ ⌥ ⌘).
+
+**¿Cómo mantengo una ventana siempre encima en un Mac?**  
+Haz clic en la ventana y pulsa Ctrl + Option + T (teclado de PC: Ctrl + Alt + T). Always On Top la vuelve a subir sobre las demás cuando algo la tapa y la marca con un marco de color. El mismo atajo la suelta.
+
+**¿Puedo tener imagen en imagen de cualquier ventana en macOS?**  
+Sí. Pulsa Ctrl + Option + Shift + T sobre una ventana y una vista previa en vivo flotará sobre todo, incluso sobre apps a pantalla completa. Es solo para ver; con doble clic vas a la original. Necesita el permiso de Grabación de pantalla.
 
 ---
 

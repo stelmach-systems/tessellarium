@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**PowerToys スタイルの macOS 向け無料ツール。Zones は 49 インチのウルトラワイドをはじめどんなモニターも自分のレイアウトに分割し、ドラッグやショートカット一つでウインドウを配置します。Keyboard Manager は Windows のショートカットを Mac に持ち込み、Mouse Utilities はポインタを見つけたりクリックを見せたりします。**
+**PowerToys スタイルの macOS 向け無料ツール: 大型・ウルトラワイドモニター用のウインドウゾーン、Mac で使える Windows ショートカット、マウス補助、常に最前面のウインドウ。**
 
 無料・オープンソース · ネイティブ Swift · メニューバーアプリ · トラッキングなし
 
@@ -12,7 +12,7 @@
 
 [すべての人へ](#すべての人へ) · [開発者向け](#開発者向け) · [FAQ](#faq)
 
-**1.2.0 の新機能:** 🖱️ Mouse Utilities: マウスを探す、クリックのハイライト、十字線。Windows → Mac テンプレートでは Ctrl + 任意の文字が Cmd として動くようになり、ショートカットを Mac または Windows のキー名で表示できます。 [リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [変更履歴](../../CHANGELOG.md)
+**1.3.0 の新機能:** 📌 Always On Top: Ctrl + Option + T でどのウインドウも他のウインドウより前面に保ち、Ctrl + Option + Shift + T でフルスクリーンアプリも含むすべての上にライブプレビューを浮かべられます。 [リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [変更履歴](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 macOS はウインドウを画面の左半分か右半分に置くことができます。しかし大型モニタやウルトラワイドではそれでは足りません。中央に広いエリア、両側に細いエリアなど、3〜5 個の領域が欲しくなります。Tessellarium なら、その領域(**ゾーン**)を一度描くだけで、あとはウインドウを瞬時に配置できます。
 
-Tessellarium はツールの集まりです。各ツールはオン・オフできるモジュールです。**Zones** はウインドウを並べ、**Keyboard Manager** はキーやショートカットの動作を変え(たとえば Ctrl+C を Windows と同じコピーに)、**Mouse Utilities**(1.2 の新機能)はポインタを見つけたりクリックを見せたりします。今後もモジュールを追加していきます。
+Tessellarium はツールの集まりです。各ツールはオン・オフできるモジュールです。**Zones** はウインドウを並べ、**Keyboard Manager** はキーやショートカットの動作を変え(たとえば Ctrl+C を Windows と同じコピーに)、**Mouse Utilities** はポインタを見つけたりクリックを見せたりし、**Always On Top**(1.3 の新機能)は選んだウインドウを常に見える状態に保ちます。今後もモジュールを追加していきます。
 
 <img src="../../docs/assets/how-it-works.svg" alt="Shift を押しながらウインドウをドラッグするとガラス風のゾーンが表示され、ハイライトされたゾーンにスナップします" width="100%">
 
@@ -37,6 +37,7 @@ Tessellarium はツールの集まりです。各ツールはオン・オフで�
 - 🖥️ **モニタごとに別レイアウト。** ウルトラワイドは 3 列、ノートの画面は 2 分割。メニューバーからワンクリックで切り替え。
 - ⌨️ **Keyboard Manager。** 任意のキーやショートカットを、全体またはアプリごとに割り当て直せます。テンプレート: **Windows → Mac**(Ctrl+C/V/X/Z、Home/End、Ctrl+矢印、Alt+Tab、Alt+F4、Win キーで Spotlight)、Ctrl ↔ ⌘ の入れ替え、Mac で PC キーボード、開発者向けテキスト移動。ターミナルと仮想マシンでは Mac の配列のままです。
 - 🖱️ **Mouse Utilities。** 大画面でポインタを見つける(Ctrl を 2 回)、クリックごとに色付きのリングを表示、ポインタを通る十字線を表示。プレゼンや画面収録に便利です。
+- 📌 **Always On Top。** どのウインドウも他より前面に固定(Ctrl + Option + T)、またはピクチャ・イン・ピクチャのライブプレビューをすべての上に表示(Ctrl + Option + Shift + T)。
 - 🔒 **プライバシー重視。** 何も収集せず、アカウントも不要で、設定はローカルのファイル 1 つに保存します。
 - 🌍 **英語とポーランド語のインターフェイス**。macOS の言語に合わせて切り替わります(設定で変更可能)。
 - 🔔 **アップデート通知**。1 日 1 回 GitHub Releases を確認し、新しいバージョンが出ると macOS の通知とメニュー内のバナーでお知らせします。自動でインストールされることはなく、設定でオフにできます。
@@ -75,6 +76,20 @@ Keyboard Manager は、すべてのアプリまたは選んだアプリだけで
 | ➕ **Crosshairs** | すべての画面を横切り、ポインタで交わる線。色、太さ、不透明度、ポインタ周りの隙間を調整できます。 | **Ctrl + Option + Shift + P**(PC キーボード: Ctrl + Alt + Shift + P)でオン・オフ。 |
 
 Find my mouse は最初から有効です(Ctrl を 2 回)。ハイライトと十字線は最初はオフです。エフェクトはクリックを通し、表示中だけ存在し、アクセシビリティ以外の権限は不要です。
+
+### Always On Top
+
+ほかのウインドウで作業している間も、ビデオ通話、チャット、メモ、ビルドログ、動画などのウインドウを見える状態に保ちます。macOS には他のアプリのウインドウを固定する公開された方法がないため、Tessellarium には 2 つのモードがあります。
+
+| モード | 内容 | ショートカット |
+|---|---|---|
+| 📌 **On top** | 実際のウインドウはそのまま操作できます。他のウインドウが前面に来るたびに、Tessellarium が固定したウインドウを再び最前面に戻します(一瞬だけ隠れることがあります)。色付きの枠で示されます。 | ウインドウをクリックして **Ctrl + Option + T**(PC キーボード: Ctrl + Alt + T)。同じショートカットで解除します。 |
+| 🖼️ **Live preview** | ウインドウの表示専用ライブコピー(ピクチャ・イン・ピクチャ)を、フルスクリーンアプリも含むすべての上に浮かべます。右上に表示され、ドラッグで移動、縦横比を保ってサイズ変更、ポインタを乗せると閉じるボタン、ダブルクリックで元のウインドウへ移動します。 | ウインドウをクリックして **Ctrl + Option + Shift + T**(PC キーボード: Ctrl + Alt + Shift + T)。 |
+
+- 複数のウインドウを固定できます。メニューバーのメニューに解除ボタン付きで一覧表示され、閉じたウインドウは自動で消えます。固定中のウインドウでもう一方のショートカットを押すとモードが切り替わります。
+- マウスボタンを押している間は前面に戻さないので、ドラッグや選択が途切れることはありません。
+- *Settings → Always On Top*: 枠のオン・オフ、色(既定は紫)と太さ、プレビューの不透明度、ショートカットのオン・オフ。
+- **Live preview** には **画面収録** の権限が必要で、初回使用時に求められます: *システム設定 → プライバシーとセキュリティ → 画面収録とシステムオーディオ録音 → Tessellarium*。**On top** はアクセシビリティだけで動きます。
 
 ### アップデート
 
@@ -123,6 +138,8 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | マウスを探す(Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | クリックのハイライトをオン / オフ |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 十字線をオン / オフ |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | クリックしたウインドウを最前面に固定 / 解除(Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | ウインドウのライブプレビューをすべての上に表示 |
 
 ドラッグ用のキーは *設定 → Zones* で変更できます。
 
@@ -132,7 +149,7 @@ scripts/build-app.sh --install --run
 
 ### アーキテクチャ
 
-<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones・Keyboard Manager・Mouse Utilities モジュールと今後のモジュール" width="100%">
+<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones・Keyboard Manager・Mouse Utilities・Always On Top モジュールと今後のモジュール" width="100%">
 
 Tessellarium は **Swift 5.9、SwiftUI と AppKit** で書かれたネイティブのメニューバーアプリで、Swift Package としてビルドされます。ツール群として設計されており、各ツールは共通コア(設定、権限、ショートカット、UI キット)に接続する **モジュール** です。
 
@@ -147,8 +164,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Keyboard Manager の仕組み**
@@ -158,6 +177,10 @@ HID レベルのアクティブな `CGEventTap` が専用スレッドで動く�
 **Mouse Utilities の仕組み**
 
 `NSEvent` モニタは、ツールが必要とするときだけマウスと修飾キーを監視します。ユニットテスト付きの純粋なロジック `MouseLogic` が Ctrl の 2 回押しとマウスの振りを検出し、十字線の線を計算します。各エフェクトは画面ごとの枠なしでクリックを通す `NSPanel`(`ignoresMouseEvents`)で、表示中だけ存在するため、待機中は何も描画しません。
+
+**Always On Top の仕組み**
+
+macOS には他のアプリのウインドウレベルを変える公開 API がありません。そこで **On top** は、別のアプリがアクティブになったり別のウインドウが前面に来たりするたびに `AXRaise` で実際のウインドウを再び前面に出し、さらに 1 秒ごとに安全確認を行い、マウスボタンが押されている間は停止します。枠はウインドウのすぐ上に置かれたクリックを通す `NSPanel` です。**Live preview** はその 1 つのウインドウを ScreenCaptureKit(`SCStream`、30 fps)で、フルスクリーンを含むすべての操作スペースに表示される枠なしのフローティングパネルへ送ります。固定は `CGWindowID` で識別するため、閉じたウインドウは自動で外れます。
 
 **Zones の仕組み**
 
@@ -205,7 +228,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 1 イベントの処理全体 | 0.003〜0.03 ms |
 | ハイライト変更時のオーバーレイ再描画 | 約 1 ms |
 | アプリコードのリーク(`leaks --atExit`) | 0 |
-| テスト | ユニットテストとパフォーマンステスト 87 件 |
+| テスト | ユニットテストとパフォーマンステスト 93 件 |
 
 ### プライバシーとセキュリティ
 
@@ -214,6 +237,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - アクセシビリティはウインドウの位置とサイズの読み書きにのみ使用します。
 - Keyboard Manager はキー入力を見るために **入力監視** を必要とします。キーはその場で書き換えるだけで、入力内容を保存・記録・送信することはありません。
 - Mouse Utilities に追加の権限は不要です。エフェクトはクリックを通し、あなたの画面にだけ表示され、何も記録しません。
+- Always On Top: ライブプレビューは、選んだ 1 つのウインドウをあなたの画面に表示するためだけに画面収録を使います。保存も送信もしません。**On top** モードはアクセシビリティだけで動きます。
 
 ### コントリビュート
 
@@ -264,6 +288,12 @@ Ctrl + Option + Shift + H またはメニューからクリックのハイライ
 
 **ショートカットを Windows のキー名で表示できますか?**  
 はい。*Settings → General → Show keys as* で Windows の名前(Ctrl、Alt、Win)、Mac の名前(Ctrl、Option、Cmd)、Mac の記号(⌃ ⌥ ⌘)から選べます。
+
+**Mac でウインドウを常に最前面に表示するには?**  
+ウインドウをクリックして Ctrl + Option + T(PC キーボード: Ctrl + Alt + T)を押します。Always On Top は何かに隠れるたびにウインドウを他より前面に戻し、色付きの枠で示します。同じショートカットで解除します。
+
+**macOS で任意のウインドウをピクチャ・イン・ピクチャにできますか?**  
+はい。ウインドウ上で Ctrl + Option + Shift + T を押すと、フルスクリーンアプリも含むすべての上にライブプレビューが浮かびます。表示専用で、ダブルクリックすると元のウインドウに移動します。画面収録の権限が必要です。
 
 ---
 

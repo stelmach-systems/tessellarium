@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Des outils gratuits dans l'esprit de PowerToys pour macOS. Zones découpe n'importe quel écran, surtout un ultra-large de 49", selon votre propre disposition et y place les fenêtres d'un glissement ou d'un raccourci. Keyboard Manager apporte les raccourcis Windows sur Mac, et Mouse Utilities aide à retrouver le pointeur et à montrer vos clics.**
+**Des outils gratuits dans l'esprit de PowerToys pour macOS : zones de fenêtres pour grands écrans et ultra-larges, raccourcis Windows sur Mac, aides pour la souris et fenêtres toujours au premier plan.**
 
 Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
@@ -12,7 +12,7 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 [Pour tous](#pour-tous) · [Pour les développeurs](#pour-les-développeurs) · [FAQ](#faq)
 
-**Nouveau dans 1.2.0 :** 🖱️ Mouse Utilities : retrouver la souris, surlignage des clics et réticule. Dans le modèle Windows → Mac, Ctrl + n'importe quelle lettre agit désormais comme Cmd, et les raccourcis peuvent s'afficher avec les noms de touches Mac ou Windows. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Journal des modifications](../../CHANGELOG.md)
+**Nouveau dans 1.3.0 :** 📌 Always On Top : gardez n'importe quelle fenêtre au-dessus des autres avec Ctrl + Option + T, ou faites flotter un aperçu en direct par-dessus tout, même les apps en plein écran, avec Ctrl + Option + Shift + T. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Journal des modifications](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur un grand écran ou un ultra-large, ce n'est pas assez : vous voulez trois, quatre ou cinq zones, une large au centre et des étroites sur les côtés. Tessellarium vous permet de dessiner ces zones une fois, puis d'y déposer vos fenêtres instantanément.
 
-Tessellarium est une collection : chaque outil est un module que vous activez ou désactivez. **Zones** range les fenêtres, **Keyboard Manager** change ce que font les touches et les raccourcis (par exemple pour que Ctrl+C copie comme sous Windows) et **Mouse Utilities** (nouveau en 1.2) aide à retrouver le pointeur et à montrer vos clics. D'autres modules arrivent.
+Tessellarium est une collection : chaque outil est un module que vous activez ou désactivez. **Zones** range les fenêtres, **Keyboard Manager** change ce que font les touches et les raccourcis (par exemple pour que Ctrl+C copie comme sous Windows), **Mouse Utilities** aide à retrouver le pointeur et à montrer vos clics, et **Always On Top** (nouveau en 1.3) garde en vue la fenêtre de votre choix. D'autres modules arrivent.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Maintenez Maj en faisant glisser une fenêtre : des zones en verre apparaissent et la fenêtre s'ancre dans la zone en surbrillance" width="100%">
 
@@ -37,6 +37,7 @@ Tessellarium est une collection : chaque outil est un module que vous activez ou
 - 🖥️ **Une disposition par écran.** L'ultra-large a trois colonnes, l'écran du portable deux moitiés. Changez d'un clic depuis la barre des menus.
 - ⌨️ **Keyboard Manager.** Réaffectez n'importe quelle touche ou raccourci, partout ou seulement dans certaines apps. Modèles prêts : **Windows → Mac** (Ctrl+C/V/X/Z, Début/Fin, Ctrl+flèches, Alt+Tab, Alt+F4, touche Windows pour Spotlight), échange Ctrl ↔ ⌘, clavier PC sur Mac et navigation dans le texte pour développeurs. Les terminaux et les machines virtuelles gardent la disposition Mac.
 - 🖱️ **Mouse Utilities.** Retrouvez le pointeur sur un grand écran (Ctrl deux fois), affichez un anneau coloré à chaque clic et tracez un réticule passant par le pointeur. Pratique pour les présentations et les enregistrements d'écran.
+- 📌 **Always On Top.** Épinglez n'importe quelle fenêtre au-dessus des autres (Ctrl + Option + T) ou faites flotter un aperçu en direct, en incrustation, par-dessus tout (Ctrl + Option + Shift + T).
 - 🔒 **Confidentiel.** Ne collecte rien, sans compte et garde les réglages dans un seul fichier local.
 - 🌍 **Interface en anglais et en polonais**, selon la langue de macOS (modifiable dans les Réglages).
 - 🔔 **Alertes de mise à jour.** Une fois par jour, l'app consulte les releases GitHub ; quand une nouvelle version sort, vous recevez une notification macOS et un bandeau dans le menu. Rien ne s'installe tout seul, et vous pouvez le désactiver dans les Réglages.
@@ -75,6 +76,20 @@ Trois petits outils pour les grands écrans ou les configurations multi-écrans,
 | ➕ **Crosshairs** | Des lignes sur tous les écrans qui se croisent au pointeur. Couleur, épaisseur, opacité et écart autour du pointeur réglables. | **Ctrl + Option + Shift + P** (clavier PC : Ctrl + Alt + Maj + P) l'active et le désactive. |
 
 Find my mouse fonctionne dès le départ (Ctrl deux fois) ; le surlignage et le réticule démarrent désactivés. Les effets laissent passer les clics, n'existent que lorsqu'ils sont affichés et ne demandent aucune autorisation en plus de l'Accessibilité.
+
+### Always On Top
+
+Gardez une fenêtre en vue pendant que vous travaillez ailleurs : appel vidéo, messagerie, notes, journal de compilation ou vidéo. macOS ne donne aux apps aucun moyen public d'épingler la fenêtre d'une autre app, Tessellarium propose donc deux modes.
+
+| Mode | Ce qu'il fait | Raccourci |
+|---|---|---|
+| 📌 **On top** | La vraie fenêtre reste entièrement utilisable. Dès qu'une autre fenêtre passe devant, Tessellarium remet l'épinglée au premier plan (elle peut être masquée une fraction de seconde). Un cadre coloré la signale. | Cliquez sur la fenêtre, puis **Ctrl + Option + T** (clavier PC : Ctrl + Alt + T). Le même raccourci la libère. |
+| 🖼️ **Live preview** | Une copie en direct et flottante de la fenêtre, en lecture seule (incrustation), par-dessus tout, même les apps en plein écran. Elle apparaît en haut à droite ; glissez pour la déplacer, redimensionnez-la à proportions fixes, bouton de fermeture au survol, double-clic pour aller à l'original. | Cliquez sur la fenêtre, puis **Ctrl + Option + Shift + T** (clavier PC : Ctrl + Alt + Maj + T). |
+
+- Vous pouvez épingler plusieurs fenêtres. Elles sont listées dans le menu de la barre des menus avec un bouton pour les libérer, et les fenêtres fermées disparaissent d'elles-mêmes. L'autre raccourci sur une fenêtre épinglée change son mode.
+- Rien n'est remis au premier plan tant que vous maintenez un bouton de la souris, donc glisser et sélectionner ne sont jamais interrompus.
+- *Settings → Always On Top* : cadre activé ou non, sa couleur (violet par défaut) et son épaisseur, opacité de l'aperçu, raccourcis activés ou non.
+- **Live preview** demande l'autorisation **Enregistrement de l'écran**, sollicitée à la première utilisation : *Réglages Système → Confidentialité et sécurité → Enregistrement de l'écran et de l'audio du système → Tessellarium*. **On top** n'a besoin que de l'Accessibilité.
 
 ### Mises à jour
 
@@ -123,6 +138,8 @@ Dans l'app, vous choisissez comment écrire les raccourcis : *Settings → Gener
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Retrouver la souris (Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Activer / désactiver le surlignage des clics |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Activer / désactiver le réticule |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Épingler / libérer au premier plan la fenêtre cliquée (Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Aperçu en direct de la fenêtre par-dessus tout |
 
 Les touches de glissement se changent dans *Réglages → Zones*.
 
@@ -132,7 +149,7 @@ Les touches de glissement se changent dans *Réglages → Zones*.
 
 ### Architecture
 
-<img src="../../docs/assets/modules.svg" alt="Architecture : app de barre des menus, registre de modules avec services partagés, modules Zones, Keyboard Manager et Mouse Utilities, et modules à venir" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architecture : app de barre des menus, registre de modules avec services partagés, modules Zones, Keyboard Manager, Mouse Utilities et Always On Top, et modules à venir" width="100%">
 
 Tessellarium est une app native de barre des menus en **Swift 5.9, SwiftUI et AppKit**, construite comme un Swift Package. Elle est conçue comme une suite : chaque outil est un **module** branché sur un noyau commun (réglages, autorisations, raccourcis, kit d'interface).
 
@@ -147,8 +164,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Fonctionnement de Keyboard Manager**
@@ -158,6 +177,10 @@ Un `CGEventTap` actif au niveau HID tourne sur son propre thread, si bien qu'un 
 **Fonctionnement de Mouse Utilities**
 
 Des moniteurs `NSEvent` surveillent la souris et les touches de modification uniquement quand un outil en a besoin. `MouseLogic`, une logique pure couverte par des tests unitaires, détecte le double appui sur Ctrl et la secousse de la souris et calcule les lignes du réticule. Chaque effet est un `NSPanel` sans bordure qui laisse passer les clics (`ignoresMouseEvents`), un par écran, et n'existe que pendant qu'il est visible : au repos, rien n'est dessiné.
+
+**Fonctionnement d'Always On Top**
+
+macOS ne fournit aux apps aucune API publique pour changer le niveau des fenêtres d'autres apps. **On top** remet donc la vraie fenêtre au premier plan avec `AXRaise` chaque fois qu'une autre app s'active ou qu'une fenêtre passe devant, avec une vérification de sécurité chaque seconde, et se met en pause tant qu'un bouton de la souris est enfoncé. Le cadre est un `NSPanel` qui laisse passer les clics, juste au-dessus de la fenêtre. **Live preview** diffuse cette seule fenêtre avec ScreenCaptureKit (`SCStream`, 30 i/s) dans un panneau flottant sans bordure présent sur tous les Spaces, y compris en plein écran. Les épinglages sont identifiés par `CGWindowID`, les fenêtres fermées sont donc retirées automatiquement.
 
 **Fonctionnement de Zones**
 
@@ -205,7 +228,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Traitement complet d'un événement | 0,003–0,03 ms |
 | Redessin de la surcouche au changement de surbrillance | ≈ 1 ms |
 | Fuites dans le code de l'app (`leaks --atExit`) | 0 |
-| Tests | 87 tests unitaires et de performance |
+| Tests | 93 tests unitaires et de performance |
 
 ### Confidentialité et sécurité
 
@@ -214,6 +237,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - L'Accessibilité sert uniquement à lire et régler la position et la taille des fenêtres.
 - Keyboard Manager a besoin de la **Surveillance de l'entrée** pour voir les frappes. Il les modifie au passage et n'enregistre, ne journalise ni n'envoie jamais ce que vous tapez.
 - Mouse Utilities ne demande aucune autorisation supplémentaire. Ses effets laissent passer les clics, ne s'affichent que sur votre écran et n'enregistrent rien.
+- Always On Top : l'aperçu en direct utilise l'Enregistrement de l'écran uniquement pour afficher sur votre écran la fenêtre choisie. Rien n'est enregistré ni envoyé. Le mode **On top** n'a besoin que de l'Accessibilité.
 
 ### Contribuer
 
@@ -264,6 +288,12 @@ Activez le surlignage des clics avec Ctrl + Option + Shift + H ou depuis le menu
 
 **L'app peut-elle afficher les raccourcis avec les noms de touches Windows ?**  
 Oui. Dans *Settings → General → Show keys as*, choisissez noms Windows (Ctrl, Alt, Win), noms Mac (Ctrl, Option, Cmd) ou symboles Mac (⌃ ⌥ ⌘).
+
+**Comment garder une fenêtre toujours au premier plan sur Mac ?**  
+Cliquez sur la fenêtre et appuyez sur Ctrl + Option + T (clavier PC : Ctrl + Alt + T). Always On Top la remet au-dessus des autres dès que quelque chose la recouvre et la signale par un cadre coloré. Le même raccourci la libère.
+
+**Peut-on avoir une incrustation (picture in picture) de n'importe quelle fenêtre sur macOS ?**  
+Oui. Appuyez sur Ctrl + Option + Shift + T sur une fenêtre et un aperçu en direct flottera par-dessus tout, même les apps en plein écran. Il est en lecture seule ; un double-clic mène à l'original. Il faut l'autorisation Enregistrement de l'écran.
 
 ---
 

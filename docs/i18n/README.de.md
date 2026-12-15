@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Kostenlose Tools im Stil von PowerToys für macOS. Zones teilt jeden Monitor, besonders einen 49-Zoll-Ultrawide, in dein eigenes Layout und rastet Fenster mit einem Ziehen oder Kürzel ein. Keyboard Manager bringt Windows-Kürzel auf den Mac, und Mouse Utilities hilft, den Zeiger zu finden und Klicks zu zeigen.**
+**Kostenlose Tools im Stil von PowerToys für macOS: Fensterzonen für große und Ultrawide-Monitore, Windows-Kürzel auf dem Mac, Maus-Helfer und Fenster, die immer oben bleiben.**
 
 Kostenlos & Open Source · natives Swift · Menüleisten-App · kein Tracking
 
@@ -12,7 +12,7 @@ Kostenlos & Open Source · natives Swift · Menüleisten-App · kein Tracking
 
 [Für alle](#für-alle) · [Für Entwickler](#für-entwickler) · [FAQ](#faq)
 
-**Neu in 1.2.0:** 🖱️ Mouse Utilities: Maus finden, Klick-Hervorhebung und Fadenkreuz. In der Vorlage Windows → Mac wirkt Strg + jeder Buchstabe jetzt wie Cmd, und Kürzel lassen sich mit Mac- oder Windows-Tastennamen anzeigen. [Versionshinweise](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Changelog](../../CHANGELOG.md)
+**Neu in 1.3.0:** 📌 Always On Top: Halte jedes Fenster mit Ctrl + Option + T über den anderen oder lass mit Ctrl + Option + Shift + T eine Live-Vorschau davon über allem schweben, sogar über Vollbild-Apps. [Versionshinweise](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Changelog](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Kostenlos & Open Source · natives Swift · Menüleisten-App · kein Tracking
 
 macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf einem großen oder Ultrawide-Monitor reicht das nicht: Du willst drei, vier oder fünf Bereiche, einen breiten in der Mitte und schmale an den Seiten. Mit Tessellarium zeichnest du diese Bereiche (**Zonen**) einmal und legst Fenster dann sofort hinein.
 
-Tessellarium ist eine Sammlung: Jedes Werkzeug ist ein Modul, das du ein- oder ausschaltest. **Zones** ordnet Fenster, **Keyboard Manager** ändert, was Tasten und Kürzel tun (zum Beispiel damit Strg+C wie unter Windows kopiert), und **Mouse Utilities** (neu in 1.2) hilft, den Zeiger zu finden und Klicks zu zeigen. Weitere Module sind in Arbeit.
+Tessellarium ist eine Sammlung: Jedes Werkzeug ist ein Modul, das du ein- oder ausschaltest. **Zones** ordnet Fenster, **Keyboard Manager** ändert, was Tasten und Kürzel tun (zum Beispiel damit Strg+C wie unter Windows kopiert), **Mouse Utilities** hilft, den Zeiger zu finden und Klicks zu zeigen, und **Always On Top** (neu in 1.3) hält ein gewähltes Fenster im Blick. Weitere Module sind in Arbeit.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Shift beim Ziehen eines Fensters halten: Glas-Zonen erscheinen und das Fenster rastet in der hervorgehobenen Zone ein" width="100%">
 
@@ -37,6 +37,7 @@ Tessellarium ist eine Sammlung: Jedes Werkzeug ist ein Modul, das du ein- oder a
 - 🖥️ **Ein Layout pro Monitor.** Der Ultrawide bekommt drei Spalten, der Laptop zwei Hälften. Umschalten mit einem Klick in der Menüleiste.
 - ⌨️ **Keyboard Manager.** Belege jede Taste oder jedes Kürzel neu, überall oder nur in bestimmten Apps. Fertige Vorlagen: **Windows → Mac** (Strg+C/V/X/Z, Pos1/Ende, Strg+Pfeile, Alt+Tab, Alt+F4, Win-Taste für Spotlight), Strg ↔ ⌘ tauschen, PC-Tastatur am Mac und Textnavigation für Entwickler. Terminals und virtuelle Maschinen behalten die Mac-Belegung.
 - 🖱️ **Mouse Utilities.** Den Zeiger auf großen Bildschirmen finden (zweimal Strg), bei jedem Klick einen farbigen Ring zeigen und ein Fadenkreuz durch den Zeiger legen. Praktisch für Präsentationen und Bildschirmaufnahmen.
+- 📌 **Always On Top.** Jedes Fenster über den anderen fixieren (Ctrl + Option + T) oder eine Live-Vorschau als Bild-in-Bild über allem schweben lassen (Ctrl + Option + Shift + T).
 - 🔒 **Privat.** Sammelt nichts, braucht kein Konto, speichert die Einstellungen in einer lokalen Datei.
 - 🌍 **Oberfläche auf Englisch und Polnisch**, passend zur macOS-Sprache (in den Einstellungen änderbar).
 - 🔔 **Update-Hinweise.** Einmal am Tag prüft die App die GitHub-Releases; gibt es eine neue Version, erscheinen eine macOS-Mitteilung und ein Hinweis im Menü. Nichts wird automatisch installiert, und in den Einstellungen lässt es sich abschalten.
@@ -75,6 +76,20 @@ Drei kleine Helfer für große und mehrere Monitore, Präsentationen und Bildsch
 | ➕ **Crosshairs** | Linien über alle Bildschirme, die sich am Zeiger treffen. Farbe, Stärke, Deckkraft und Abstand um den Zeiger sind einstellbar. | **Ctrl + Option + Shift + P** (PC-Tastatur: Strg + Alt + Umschalt + P) schaltet ein und aus. |
 
 Find my mouse ist von Anfang an aktiv (zweimal Strg); Hervorhebung und Fadenkreuz starten ausgeschaltet. Die Effekte lassen Klicks durch, existieren nur, solange sie sichtbar sind, und brauchen keine Berechtigung außer den Bedienungshilfen.
+
+### Always On Top
+
+Behalte ein Fenster im Blick, während du in anderen arbeitest: Videocall, Chat, Notizen, Build-Log oder ein Video. macOS bietet Apps keinen öffentlichen Weg, das Fenster einer anderen App festzupinnen, deshalb hat Tessellarium zwei Modi.
+
+| Modus | Was er tut | Kürzel |
+|---|---|---|
+| 📌 **On top** | Das echte Fenster bleibt voll bedienbar. Sobald ein anderes Fenster nach vorne kommt, holt Tessellarium das fixierte wieder nach oben (für einen Sekundenbruchteil kann es verdeckt sein). Ein farbiger Rahmen markiert es. | Fenster anklicken, dann **Ctrl + Option + T** (PC-Tastatur: Strg + Alt + T). Dasselbe Kürzel löst es wieder. |
+| 🖼️ **Live preview** | Eine schwebende Live-Kopie des Fensters zum Ansehen (Bild-in-Bild) über allem, sogar über Vollbild-Apps. Erscheint oben rechts; ziehen zum Verschieben, Größe mit festem Seitenverhältnis, Schließen-Knopf beim Überfahren, Doppelklick springt zum Original. | Fenster anklicken, dann **Ctrl + Option + Shift + T** (PC-Tastatur: Strg + Alt + Umschalt + T). |
+
+- Du kannst mehrere Fenster fixieren. Sie stehen im Menüleisten-Menü mit einem Knopf zum Lösen, geschlossene Fenster verschwinden von selbst. Das andere Kürzel auf einem fixierten Fenster wechselt den Modus.
+- Solange du eine Maustaste hältst, wird nichts nach oben geholt, Ziehen und Markieren werden also nie unterbrochen.
+- *Settings → Always On Top*: Rahmen ein oder aus, Farbe (standardmäßig Violett) und Stärke, Deckkraft der Vorschau, Kürzel ein oder aus.
+- **Live preview** braucht die Berechtigung **Bildschirmaufnahme**, die beim ersten Mal abgefragt wird: *Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- und Systemaudioaufnahme → Tessellarium*. **On top** braucht nur die Bedienungshilfen.
 
 ### Updates
 
@@ -123,6 +138,8 @@ In der App wählst du, wie Kürzel geschrieben werden: *Settings → General →
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Maus finden (Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Klick-Hervorhebung ein / aus |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Fadenkreuz ein / aus |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Angeklicktes Fenster oben fixieren / lösen (Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Live-Vorschau des Fensters über allem |
 
 Die Tasten für das Ziehen änderst du unter *Einstellungen → Zones*.
 
@@ -132,7 +149,7 @@ Die Tasten für das Ziehen änderst du unter *Einstellungen → Zones*.
 
 ### Architektur
 
-<img src="../../docs/assets/modules.svg" alt="Architektur: Menüleisten-App, Modul-Registry mit gemeinsamen Diensten, Module Zones, Keyboard Manager und Mouse Utilities sowie künftige Module" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architektur: Menüleisten-App, Modul-Registry mit gemeinsamen Diensten, Module Zones, Keyboard Manager, Mouse Utilities und Always On Top sowie künftige Module" width="100%">
 
 Tessellarium ist eine native Menüleisten-App in **Swift 5.9, SwiftUI und AppKit**, gebaut als Swift Package. Sie ist als Suite angelegt: Jedes Werkzeug ist ein **Modul**, das an einen gemeinsamen Kern (Einstellungen, Berechtigungen, Tastenkürzel, UI-Kit) andockt.
 
@@ -147,8 +164,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **So funktioniert Keyboard Manager**
@@ -158,6 +177,10 @@ Ein aktiver `CGEventTap` auf HID-Ebene läuft in einem eigenen Thread, damit ein
 **So funktioniert Mouse Utilities**
 
 `NSEvent`-Monitore beobachten Maus und Sondertasten nur, solange ein Werkzeug sie braucht. Die reine, unit-getestete `MouseLogic` erkennt doppeltes Strg und Schütteln der Maus und berechnet die Linien des Fadenkreuzes. Jeder Effekt ist ein randloses, klickdurchlässiges `NSPanel` (`ignoresMouseEvents`) pro Bildschirm, das nur existiert, solange es sichtbar ist; im Leerlauf wird nichts gezeichnet.
+
+**So funktioniert Always On Top**
+
+macOS bietet Apps keine öffentliche API, um die Ebene fremder Fenster zu ändern. **On top** hebt das echte Fenster daher per `AXRaise` wieder an, sobald eine andere App aktiv wird oder ein Fenster nach vorne kommt, dazu eine Sicherheitsprüfung pro Sekunde, und pausiert, solange eine Maustaste gedrückt ist. Der Rahmen ist ein klickdurchlässiges `NSPanel` direkt über dem Fenster. **Live preview** streamt das einzelne Fenster mit ScreenCaptureKit (`SCStream`, 30 fps) in ein randloses schwebendes Panel, das auf jedem Space erscheint, auch im Vollbild. Fixierungen werden über die `CGWindowID` zugeordnet, geschlossene Fenster fallen automatisch weg.
 
 **So funktioniert Zones**
 
@@ -205,7 +228,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Gesamte Verarbeitung pro Ereignis | 0,003–0,03 ms |
 | Neuzeichnen des Overlays bei Wechsel der Hervorhebung | ≈ 1 ms |
 | Lecks im App-Code (`leaks --atExit`) | 0 |
-| Tests | 87 Unit- und Performance-Tests |
+| Tests | 93 Unit- und Performance-Tests |
 
 ### Datenschutz & Sicherheit
 
@@ -214,6 +237,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Die Bedienungshilfen werden nur genutzt, um Position und Größe von Fenstern zu lesen und zu setzen.
 - Keyboard Manager braucht die **Eingabeüberwachung**, um Tastendrücke zu sehen. Er ändert sie im Vorbeigehen und speichert, protokolliert oder sendet nie, was du tippst.
 - Mouse Utilities braucht keine zusätzliche Berechtigung. Die Effekte lassen Klicks durch, erscheinen nur auf deinem Bildschirm und zeichnen nichts auf.
+- Always On Top: Die Live-Vorschau nutzt die Bildschirmaufnahme nur, um das eine gewählte Fenster auf deinem Bildschirm zu zeigen. Nichts wird gespeichert oder gesendet. Der Modus **On top** braucht nur die Bedienungshilfen.
 
 ### Mitwirken
 
@@ -264,6 +288,12 @@ Schalte die Klick-Hervorhebung mit Ctrl + Option + Shift + H oder im Menü ein. 
 
 **Kann die App Kürzel mit Windows-Tastennamen anzeigen?**  
 Ja. Wähle unter *Settings → General → Show keys as* Windows-Namen (Ctrl, Alt, Win), Mac-Namen (Ctrl, Option, Cmd) oder Mac-Symbole (⌃ ⌥ ⌘).
+
+**Wie halte ich ein Fenster auf dem Mac immer im Vordergrund?**  
+Klicke das Fenster an und drücke Ctrl + Option + T (PC-Tastatur: Strg + Alt + T). Always On Top holt es wieder über die anderen Fenster, sobald etwas es verdeckt, und markiert es mit einem farbigen Rahmen. Dasselbe Kürzel löst es.
+
+**Gibt es Bild-in-Bild für jedes Fenster unter macOS?**  
+Ja. Drücke auf einem Fenster Ctrl + Option + Shift + T, und eine Live-Vorschau schwebt über allem, sogar über Vollbild-Apps. Sie ist nur zum Ansehen; ein Doppelklick führt zum Original. Dafür ist die Berechtigung Bildschirmaufnahme nötig.
 
 ---
 

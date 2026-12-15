@@ -2,6 +2,16 @@
 
 All notable changes to Tessellarium are listed here. Versions follow [Semantic Versioning](https://semver.org/). Downloads are on the [Releases](https://github.com/stelmach-systems/tessellarium/releases) page.
 
+## 1.3.0
+
+### Added
+
+- **Always On Top**, a new module that keeps a chosen window in view. macOS has no public API to pin another app's window, so there are two modes:
+  - **On top** (Ctrl + Option + T on the clicked window): the real window stays fully usable; Tessellarium raises it again (Accessibility `AXRaise`) whenever another app or window comes forward, plus a 1-second safety check, and never while a mouse button is held. A click-through coloured frame marks it (violet by default; colour and width adjustable, can be turned off). The same shortcut unpins.
+  - **Live preview** (Ctrl + Option + Shift + T): a floating, view-only live copy of the window (ScreenCaptureKit, 30 fps) above everything, full-screen apps included. Movable, resizable with a fixed aspect ratio, close button on hover, double-click jumps to the original, opacity adjustable. Needs the Screen Recording permission, asked on first use.
+  - Several windows can be pinned; they are listed in the menu bar menu with unpin buttons, and closed windows drop off automatically. The other shortcut on a pinned window switches its mode.
+- 93 unit and performance tests (was 87).
+
 ## 1.2.0 (2026-12-15)
 
 ### Added
