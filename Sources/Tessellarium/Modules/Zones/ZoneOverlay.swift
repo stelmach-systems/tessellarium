@@ -17,6 +17,9 @@ final class ZoneOverlayController {
     private(set) var renderCount = 0
     private var lastLayout: ZoneLayout?
     private var lastSize: CGSize = .zero
+    /// Benchmarks and soak runs draw the overlay fully transparent, so they
+    /// measure the real rendering cost without flashing zones on the user's screen.
+    static var invisibleForTesting = false
 
     func show(on screen: NSScreen, layout: ZoneLayout, highlighted: Set<Int>, showNumbers: Bool) {
         let frame = screen.visibleFrame
@@ -35,6 +38,11 @@ final class ZoneOverlayController {
         if model.showNumbers != showNumbers { model.showNumbers = showNumbers; changed = true }
         if changed { renderCount += 1 }
 
+        if Self.invisibleForTesting {
+            panel.alphaValue = 0
+            if !panel.isVisible { panel.orderFrontRegardless() }
+            return
+        }
         if !panel.isVisible {
             panel.alphaValue = 0
             panel.orderFrontRegardless()

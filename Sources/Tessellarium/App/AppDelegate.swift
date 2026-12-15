@@ -22,9 +22,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         setupStatusItem()
 
         let args = CommandLine.arguments
+        if args.contains("--soak") || args.contains("--bench") {
+            ZoneOverlayController.invisibleForTesting = true
+        }
         if let index = args.firstIndex(of: "--soak") {
             let minutes = index + 1 < args.count ? Double(args[index + 1]) ?? 10 : 10
-            Soak.run(minutes: minutes, zones: zones, openEditor: { [weak self] in self?.openEditor() },
+            Soak.run(minutes: minutes, withWindows: args.contains("--soak-windows"), zones: zones, openEditor: { [weak self] in self?.openEditor() },
                      openSettings: { [weak self] in self?.openSettings() })
             return
         }

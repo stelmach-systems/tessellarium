@@ -7,6 +7,8 @@ import Darwin
 /// opening and closing the editor and settings windows, and update checks against a fake
 /// GitHub (no network, separate temporary settings). Every cycle samples memory and CPU time.
 /// Writes /tmp/tessellarium-soak.json and quits. Never changes the user's settings.
+/// The overlay is drawn fully transparent, and the editor/settings windows are only
+/// cycled with `--soak-windows`, so the run does not disturb whoever is using the Mac.
 @MainActor
 enum Soak {
     static func cpuSeconds() -> Double {
@@ -17,7 +19,7 @@ enum Soak {
         return user + system
     }
 
-    static func run(minutes: Double, zones: ZonesModule,
+    static func run(minutes: Double, withWindows: Bool = false, zones: ZonesModule,
                     openEditor: @escaping () -> Void, openSettings: @escaping () -> Void) {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 1_000_000_000)
@@ -49,7 +51,7 @@ enum Soak {
                 worstP99 = max(worstP99, drag["updateDragP99Ms"] ?? 0)
                 worstMax = max(worstMax, drag["updateDragMaxMs"] ?? 0)
 
-                if cycle % 3 == 0 {
+                if withWindows, cycle % 3 == 0 {
                     openEditor()
                     openSettings()
                     try? await Task.sleep(nanoseconds: 300_000_000)
