@@ -151,7 +151,7 @@ struct GeneralSettingsView: View {
                         .labelsHidden()
                     }
                 }
-                Text(L("Kolejne moduły (zmiana nazw wielu plików, obszary robocze) pojawią się tutaj.", "More modules (bulk rename, workspaces) will appear here."))
+                Text(L("Kolejne moduły (obszary robocze: zestawy aplikacji rozkładane w strefy) pojawią się tutaj.", "More modules (workspaces: app sets laid out into zones) will appear here."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
@@ -259,7 +259,7 @@ struct AboutView: View {
                     Text(L("Wersja \(version)", "Version \(version)")).foregroundStyle(.secondary)
                 }
             }
-            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Zones dzieli duże monitory na własne strefy i układa w nich okna jednym ruchem. Keyboard Manager przemapowuje klawisze i skróty, np. tak, by działały jak na Windowsie. Mouse Utilities pomaga znaleźć kursor i pokazuje kliknięcia. Always On Top przypina okno nad innymi.", "A suite of productivity tools for macOS. Zones splits large monitors into your own zones and arranges windows in them in one move. Keyboard Manager remaps keys and shortcuts, for example to work as on Windows. Mouse Utilities finds the pointer and shows your clicks. Always On Top pins a window above the others."))
+            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Zones dzieli duże monitory na własne strefy i układa w nich okna jednym ruchem. Keyboard Manager przemapowuje klawisze i skróty, np. tak, by działały jak na Windowsie. Mouse Utilities pomaga znaleźć kursor i pokazuje kliknięcia. Always On Top przypina okno nad innymi. PowerRename zmienia nazwy wielu plików naraz.", "A suite of productivity tools for macOS. Zones splits large monitors into your own zones and arranges windows in them in one move. Keyboard Manager remaps keys and shortcuts, for example to work as on Windows. Mouse Utilities finds the pointer and shows your clicks. Always On Top pins a window above the others. PowerRename renames many files at once."))
                 .fixedSize(horizontal: false, vertical: true)
                 .glassCard()
         }

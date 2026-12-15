@@ -29,6 +29,28 @@
 	<string>14.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Tessellarium asks Finder for the selected files so PowerRename can rename them.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Rename with Tessellarium</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>renameFiles</string>
+			<key>NSPortName</key>
+			<string>Tessellarium</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSAccessibilityUsageDescription</key>
 	<string>Tessellarium needs Accessibility access to move and resize windows into zones.</string>
 	<key>NSHighResolutionCapable</key>
