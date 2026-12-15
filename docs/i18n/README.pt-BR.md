@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Zonas de janelas personalizadas para macOS. Divida qualquer monitor, principalmente um ultrawide de 49", no seu próprio layout e encaixe janelas com um arraste ou um atalho.**
+**Ferramentas gratuitas no estilo PowerToys para macOS. O Zones divide qualquer monitor, principalmente um ultrawide de 49", no seu próprio layout e encaixa janelas com um arraste ou um atalho. O Keyboard Manager remapeia teclas e traz os atalhos do Windows para o Mac.**
 
 Gratuito e de código aberto · Swift nativo · app da barra de menus · sem rastreamento
 
@@ -24,6 +24,8 @@ Gratuito e de código aberto · Swift nativo · app da barra de menus · sem ras
 
 O macOS consegue colocar uma janela na metade esquerda ou direita da tela. Em um monitor grande ou ultrawide isso não basta: você quer três, quatro ou cinco áreas, uma larga no meio e outras estreitas nas laterais. Com o Tessellarium você desenha essas áreas (**zonas**) uma vez e depois solta janelas nelas na hora.
 
+Tessellarium é um conjunto: cada ferramenta é um módulo que você liga ou desliga. O **Zones** organiza as janelas e o **Keyboard Manager** (novo na 1.1) muda o que as teclas e os atalhos fazem, por exemplo para Ctrl+C copiar como no Windows. Mais módulos estão a caminho.
+
 <img src="../../docs/assets/how-it-works.svg" alt="Segure Shift ao arrastar uma janela: zonas de vidro aparecem e a janela se encaixa na zona destacada" width="100%">
 
 ### O que você pode fazer
@@ -39,6 +41,31 @@ O macOS consegue colocar uma janela na metade esquerda ou direita da tela. Em um
 - 🔔 **Avisos de atualização.** Uma vez por dia o app verifica os releases no GitHub; quando sai uma nova versão, você recebe uma notificação do macOS e um aviso no menu. Nada é instalado sozinho, e dá para desativar nos Ajustes.
 
 <img src="../../docs/assets/layouts.svg" alt="Modelos incluídos: foco central, três colunas, centro com laterais divididas, quatro colunas, grade" width="100%">
+
+### Keyboard Manager
+
+O Keyboard Manager muda o que as teclas e os atalhos fazem, em todos os apps ou só nos que você escolher. Ele foi feito para quem alterna entre Windows e Mac todos os dias, ou usa um teclado de PC com o Mac.
+
+**Comece em três passos**
+
+1. Abra *Settings → Keyboard Manager* e clique em **Add** ao lado de um modelo, por exemplo **Windows → Mac**.
+2. Permita o **Monitoramento de Entrada**: *Ajustes do Sistema → Privacidade e Segurança → Monitoramento de Entrada → Tessellarium*. O módulo tenta de novo sozinho assim que o acesso for liberado.
+3. Pronto. Ctrl+C copia, Home vai para o início da linha, Alt+Tab troca de app.
+
+| Modelo | O que faz |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W funcionam como ⌘, Home/End e Ctrl+Home/End como no PC, Ctrl+←/→ pula por palavra, Ctrl+Backspace apaga uma palavra, Alt+Tab troca de app, Alt+F4 fecha a janela, a tecla Win sozinha abre o Spotlight, Print Screen e Win+Shift+S tiram capturas de tela. Terminais e máquinas virtuais mantêm o layout do Mac. |
+| **Swap ⌃ and ⌘** | Control e Command trocam de lugar em todo lugar, inclusive nos cliques. O jeito mais simples de fazer o Ctrl funcionar como no PC. |
+| **PC keyboard on a Mac** | Alt e Win da esquerda trocam de lugar, então ⌘ fica ao lado da barra de espaço como num teclado de Mac. O Alt direito (AltGr) continua igual, então acentos e ç saem como antes. |
+| **Developer: text navigation** | Só a navegação no texto no estilo PC: Home/End, Ctrl+Home/End, Ctrl+setas e Ctrl+Backspace. Os atalhos com ⌘ continuam como no Mac. |
+
+- **Seus próprios remapeamentos.** Clique em **Custom remap**, grave a tecla ou o atalho que você pressiona e depois o que deve ser enviado, ou desative a tecla. Um modificador também pode fazer algo quando pressionado sozinho (⌘ sozinho abre o Spotlight), e os modificadores podem ser trocados só de um lado do teclado.
+- **Exceções por app.** Cada grupo de regras tem as listas *Off in* e *Only in*. Grupos mais acima na lista têm prioridade.
+- **Bom saber.** Em campos de senha o macOS ativa a entrada segura e esconde o teclado de todos os apps, então os remapeamentos pausam ali. Caps Lock, fn/🌐 e Touch ID não podem ser remapeados. As regras valem para as teclas que você pressiona fisicamente.
+
+### Atualizações
+
+Uma vez por dia o Tessellarium pergunta ao GitHub Releases, de forma anônima, se existe uma versão mais nova. Quando existe, aparece um ponto no ícone da barra de menus, o menu mostra o que mudou com **Download** e **Skip this version**, e você recebe uma notificação do macOS por versão. Nada é baixado nem instalado sozinho: **Download** abre a página da versão e você substitui o app em Aplicativos. Seus ajustes e layouts continuam. Desative a verificação diária ou a notificação, ou clique em **Check now**, em *Settings → General → Updates*.
 
 ### Instalação
 
@@ -86,9 +113,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Como o Keyboard Manager funciona**
+
+Um `CGEventTap` ativo no nível HID roda na própria thread, então uma thread principal ocupada nunca deixa a digitação lenta. Cada evento de tecla passa pelo `RemapCore`, uma máquina de estados pura com testes unitários: as regras correspondem às teclas pressionadas fisicamente, uma tecla remapeada é recriada com `CGEvent(keyboardEventSource:)` para que seus caracteres correspondam à nova tecla, e as trocas de modificadores reescrevem só os eventos que nenhuma regra pegou. As regras são compiladas para o app em primeiro plano, então as exceções por app não custam nada durante a digitação. Em campos de senha o macOS ativa a entrada segura e esconde as teclas de qualquer tap, por isso o remapeamento pausa ali.
 
 **Como o Zones funciona**
 
@@ -143,6 +176,7 @@ O `build-app.sh` assina com uma identidade local estável quando ela existe, par
 - Sem análises, sem telemetria. A única conexão é uma verificação diária, anônima e opcional dos releases no GitHub (dá para desativar nos Ajustes).
 - Ajustes em `~/Library/Application Support/Tessellarium/settings.json`.
 - A Acessibilidade é usada só para ler e definir posição e tamanho das janelas.
+- O Keyboard Manager precisa do **Monitoramento de Entrada** para ver as teclas pressionadas. Ele as altera na passagem e nunca salva, registra nem envia o que você digita.
 
 ### Contribuir
 
@@ -169,6 +203,21 @@ Sim. Cada tela tem seu próprio layout, e ⌃⌥←/→ leva a janela ao próxim
 
 **Ele coleta dados?**  
 Não. Ele só envia uma requisição diária e anônima ao GitHub para saber a versão mais recente, e você pode desativá-la.
+
+**Como uso os atalhos de teclado do Windows no Mac?**  
+Adicione o modelo *Windows → Mac* no Keyboard Manager. Ctrl+C/V/X/Z, Home/End, Ctrl+setas, Alt+Tab e Alt+F4 passam a funcionar como no Windows, e terminais e máquinas virtuais mantêm o layout do Mac.
+
+**Existe uma alternativa mais simples e gratuita ao Karabiner-Elements?**  
+Para remapeamentos do dia a dia, sim. O Keyboard Manager oferece modelos prontos, gravação dos seus próprios remapeamentos e exceções por app numa janela de ajustes comum, sem arquivos de configuração e sem driver de sistema. Para regras muito complexas, o Karabiner-Elements continua sendo a ferramenta certa.
+
+**Posso usar um teclado de PC com o Mac?**  
+Sim. O modelo *PC keyboard on a Mac* troca Alt e Win da esquerda para que ⌘ fique ao lado da barra de espaço, e o Alt direito (AltGr) continua digitando caracteres especiais.
+
+**O Keyboard Manager grava o que eu digito?**  
+Não. Ele altera os eventos de teclado na passagem e nunca os salva nem envia. O macOS pede o Monitoramento de Entrada porque todo app que remapeia teclas precisa ver as teclas pressionadas.
+
+**Como atualizo o Tessellarium?**  
+O app consulta o GitHub uma vez por dia e mostra um ponto no ícone da barra de menus quando sai uma versão nova. Clique em **Download** e substitua o app em Aplicativos. Ajustes e layouts continuam. Todas as mudanças estão no [changelog](../../CHANGELOG.md).
 
 ---
 

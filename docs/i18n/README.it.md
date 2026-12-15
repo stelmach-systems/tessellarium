@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Zone personalizzate per le finestre su macOS. Dividi qualsiasi monitor, soprattutto un ultrawide da 49", nel tuo layout e aggancia le finestre con un trascinamento o una scorciatoia.**
+**Strumenti gratuiti in stile PowerToys per macOS. Zones divide qualsiasi monitor, soprattutto un ultrawide da 49", nel tuo layout e aggancia le finestre con un trascinamento o una scorciatoia. Keyboard Manager rimappa i tasti e porta le scorciatoie di Windows sul Mac.**
 
 Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tracciamento
 
@@ -24,6 +24,8 @@ Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tra
 
 macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un monitor grande o ultrawide non basta: vuoi tre, quattro o cinque aree, una larga al centro e altre strette ai lati. Con Tessellarium disegni queste aree (**zone**) una volta e poi ci rilasci le finestre all'istante.
 
+Tessellarium è una raccolta: ogni strumento è un modulo che puoi attivare o disattivare. **Zones** dispone le finestre e **Keyboard Manager** (nuovo nella 1.1) cambia ciò che fanno tasti e scorciatoie, per esempio perché Ctrl+C copi come su Windows. Altri moduli sono in arrivo.
+
 <img src="../../docs/assets/how-it-works.svg" alt="Tieni premuto Shift mentre trascini una finestra: appaiono zone in vetro e la finestra si aggancia a quella evidenziata" width="100%">
 
 ### Cosa puoi fare
@@ -39,6 +41,31 @@ macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un
 - 🔔 **Avvisi di aggiornamento.** Una volta al giorno l'app controlla le release su GitHub; quando esce una nuova versione ricevi una notifica di macOS e un avviso nel menu. Non installa nulla da sola e puoi disattivarlo nelle Impostazioni.
 
 <img src="../../docs/assets/layouts.svg" alt="Modelli integrati: focus centrale, tre colonne, centro con lati divisi, quattro colonne, griglia" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager cambia ciò che fanno tasti e scorciatoie, in tutte le app o solo in quelle che scegli. È pensato per chi passa ogni giorno da Windows a Mac, o usa una tastiera da PC con un Mac.
+
+**Inizia in tre passi**
+
+1. Apri *Settings → Keyboard Manager* e fai clic su **Add** accanto a un modello, per esempio **Windows → Mac**.
+2. Consenti il **Monitoraggio dell'input**: *Impostazioni di Sistema → Privacy e sicurezza → Monitoraggio dell'input → Tessellarium*. Il modulo riprova da solo appena l'accesso è concesso.
+3. Fatto. Ctrl+C copia, Home va a inizio riga, Alt+Tab cambia app.
+
+| Modello | Cosa fa |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W funzionano come ⌘, Home/Fine e Ctrl+Home/Fine come su PC, Ctrl+←/→ salta di parola, Ctrl+Backspace cancella una parola, Alt+Tab cambia app, Alt+F4 chiude la finestra, il tasto Win da solo apre Spotlight, Stamp e Win+Shift+S fanno screenshot. Terminali e macchine virtuali mantengono il layout Mac. |
+| **Swap ⌃ and ⌘** | Control e Command si scambiano di posto ovunque, anche nei clic. Il modo più semplice per far funzionare Ctrl come su PC. |
+| **PC keyboard on a Mac** | Alt e Win di sinistra si scambiano, così ⌘ sta accanto alla barra spaziatrice come su una tastiera Mac. Alt destro (AltGr) resta, quindi le lettere accentate si digitano come prima. |
+| **Developer: text navigation** | Solo il movimento nel testo come su PC: Home/Fine, Ctrl+Home/Fine, Ctrl+frecce e Ctrl+Backspace. Le scorciatoie con ⌘ restano da Mac. |
+
+- **Rimappature tue.** Fai clic su **Custom remap**, registra il tasto o la scorciatoia che premi e poi quella da inviare, oppure disattiva il tasto. Un modificatore può anche fare qualcosa se premuto da solo (⌘ da solo apre Spotlight), e i modificatori si possono scambiare su un solo lato della tastiera.
+- **Eccezioni per app.** Ogni gruppo di regole ha le liste *Off in* e *Only in*. I gruppi più in alto hanno la precedenza.
+- **Buono a sapersi.** Nei campi password macOS attiva l'input sicuro e nasconde la tastiera a tutte le app, quindi lì le rimappature si fermano. Bloc Maiusc, fn/🌐 e Touch ID non si possono rimappare. Le regole valgono per i tasti che premi fisicamente.
+
+### Aggiornamenti
+
+Una volta al giorno Tessellarium chiede a GitHub Releases, in modo anonimo, se esiste una versione più recente. Se c'è, sull'icona nella barra dei menu compare un punto, il menu mostra le novità con **Download** e **Skip this version** e ricevi una notifica di macOS per ogni versione. Nulla si scarica o si installa da solo: **Download** apre la pagina della release e sostituisci tu l'app in Applicazioni. Impostazioni e layout restano. Disattiva il controllo quotidiano o la notifica, oppure premi **Check now**, in *Settings → General → Updates*.
 
 ### Installazione
 
@@ -86,9 +113,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Come funziona Keyboard Manager**
+
+Un `CGEventTap` attivo a livello HID gira su un thread dedicato, così un thread principale impegnato non rallenta mai la digitazione. Ogni evento di tasto passa da `RemapCore`, una macchina a stati pura con test unitari: le regole corrispondono ai tasti premuti fisicamente, un tasto rimappato viene ricreato con `CGEvent(keyboardEventSource:)` in modo che i suoi caratteri corrispondano al nuovo tasto, e gli scambi di modificatori riscrivono solo gli eventi che nessuna regola ha preso. Le regole sono compilate per l'app in primo piano, quindi le eccezioni per app non costano nulla durante la digitazione. Nei campi password macOS attiva il secure input e nasconde i tasti a ogni tap, perciò lì la rimappatura si ferma.
 
 **Come funziona Zones**
 
@@ -143,6 +176,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Nessuna analitica, nessuna telemetria. L'unica connessione è un controllo giornaliero, anonimo e facoltativo delle release su GitHub (disattivabile nelle Impostazioni).
 - Impostazioni in `~/Library/Application Support/Tessellarium/settings.json`.
 - L'Accessibilità serve solo a leggere e impostare posizione e dimensione delle finestre.
+- Keyboard Manager richiede il **Monitoraggio dell'input** per vedere i tasti premuti. Li modifica al volo e non salva, registra né invia mai ciò che scrivi.
 
 ### Contribuire
 
@@ -169,6 +203,21 @@ Sì. Ogni display ha il suo layout e ⌃⌥←/→ porta la finestra sul monitor
 
 **Raccoglie dati?**  
 No. Invia solo una richiesta giornaliera anonima a GitHub per conoscere l'ultima versione, e puoi disattivarla.
+
+**Come uso le scorciatoie di Windows su un Mac?**  
+Aggiungi il modello *Windows → Mac* in Keyboard Manager. Ctrl+C/V/X/Z, Home/Fine, Ctrl+frecce, Alt+Tab e Alt+F4 funzioneranno come su Windows, mentre terminali e macchine virtuali manterranno il layout Mac.
+
+**Esiste un'alternativa più semplice e gratuita a Karabiner-Elements?**  
+Per le rimappature di tutti i giorni sì. Keyboard Manager offre modelli pronti, la registrazione delle tue rimappature ed eccezioni per app in una normale finestra di impostazioni, senza file di configurazione e senza driver di sistema. Per regole molto complesse Karabiner-Elements resta lo strumento giusto.
+
+**Posso usare una tastiera da PC con un Mac?**  
+Sì. Il modello *PC keyboard on a Mac* scambia Alt e Win di sinistra perché ⌘ stia accanto alla barra spaziatrice, e Alt destro (AltGr) continua a scrivere le lettere accentate.
+
+**Keyboard Manager registra ciò che scrivo?**  
+No. Modifica gli eventi della tastiera al volo e non li salva né li invia mai. macOS chiede il Monitoraggio dell'input perché ogni app che rimappa i tasti deve vederli premere.
+
+**Come aggiorno Tessellarium?**  
+L'app controlla GitHub una volta al giorno e mostra un punto sulla sua icona nella barra dei menu quando esce una nuova versione. Fai clic su **Download** e sostituisci l'app in Applicazioni. Impostazioni e layout restano. Tutte le modifiche sono nel [changelog](../../CHANGELOG.md).
 
 ---
 

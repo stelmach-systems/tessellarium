@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**macOS 自定义窗口区域。把任何显示器,尤其是 49 英寸带鱼屏,划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。**
+**PowerToys 风格的免费 macOS 工具。Zones 可把任何显示器(尤其是 49 英寸带鱼屏)划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。Keyboard Manager 可重新映射按键,把 Windows 快捷键带到 Mac 上。**
 
 免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
 
@@ -24,6 +24,8 @@
 
 macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器或带鱼屏上这远远不够:你需要三个、四个甚至五个区域,中间一个宽的,两侧几个窄的。Tessellarium 让你只需画一次这些区域(**区域/Zones**),之后就能瞬间把窗口放进去。
 
+Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones** 负责排列窗口,**Keyboard Manager**(1.1 新增)改变按键和快捷键的作用,例如让 Ctrl+C 像在 Windows 上一样复制。更多模块正在路上。
+
 <img src="../../docs/assets/how-it-works.svg" alt="拖动窗口时按住 Shift:出现玻璃质感的区域,窗口吸附到高亮区域" width="100%">
 
 ### 功能
@@ -39,6 +41,31 @@ macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器�
 - 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
 
 <img src="../../docs/assets/layouts.svg" alt="内置模板:居中专注、三列、中间加分割两侧、四列、网格" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager 可以在所有应用或仅在你选择的应用中改变按键和快捷键的作用。它适合每天在 Windows 和 Mac 之间切换的人,或在 Mac 上使用 PC 键盘的人。
+
+**三步上手**
+
+1. 打开 *Settings → Keyboard Manager*,在某个模板(例如 **Windows → Mac**)旁点击 **Add**。
+2. 允许 **输入监控**:*系统设置 → 隐私与安全性 → 输入监控 → Tessellarium*。授权后模块会自动重试。
+3. 完成。Ctrl+C 复制,Home 跳到行首,Alt+Tab 切换应用。
+
+| 模板 | 作用 |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W 相当于 ⌘;Home/End 和 Ctrl+Home/End 与 PC 一致;Ctrl+←/→ 按单词跳转;Ctrl+Backspace 删除一个单词;Alt+Tab 切换应用;Alt+F4 关闭窗口;单按 Win 键打开 Spotlight;Print Screen 和 Win+Shift+S 截图。终端和虚拟机保持 Mac 键位。 |
+| **Swap ⌃ and ⌘** | Control 与 Command 在所有地方互换,包括点击。让 Ctrl 像在 PC 上一样工作的最简单方法。 |
+| **PC keyboard on a Mac** | 互换左侧 Alt 与 Win,让 ⌘ 像 Mac 键盘一样位于空格键旁。右 Alt(AltGr)保持不变,特殊字符照常输入。 |
+| **Developer: text navigation** | 只改 PC 风格的文本移动:Home/End、Ctrl+Home/End、Ctrl+方向键和 Ctrl+Backspace。⌘ 快捷键保持 Mac 习惯。 |
+
+- **自定义映射。** 点击 **Custom remap**,录制你按下的按键或快捷键,再录制要发送的那个,或直接禁用该键。修饰键单独轻按时也可以触发操作(单按 ⌘ 打开 Spotlight),还可以只交换键盘一侧的修饰键。
+- **按应用例外。** 每个规则组都有 *Off in* 和 *Only in* 应用列表。列表中靠上的组优先。
+- **注意事项。** 在密码框中 macOS 会开启安全输入并对所有应用隐藏键盘,因此映射会暂停。Caps Lock、fn/🌐 和 Touch ID 无法重新映射。规则匹配的是你实际按下的物理按键。
+
+### 更新
+
+Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。有新版本时,菜单栏图标上会出现一个圆点,菜单中显示更新内容以及 **Download** 和 **Skip this version** 按钮,每个版本会收到一次 macOS 通知。不会自动下载或安装:**Download** 会打开发布页面,由你替换“应用程序”文件夹中的应用。设置和布局都会保留。可在 *Settings → General → Updates* 中关闭每日检查或通知,或点击 **Check now** 手动检查。
 
 ### 安装
 
@@ -86,9 +113,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Keyboard Manager 的工作原理**
+
+HID 层的主动 `CGEventTap` 运行在独立线程上,所以主线程繁忙时也不会拖慢输入。每个按键事件都经过 `RemapCore`,这是一个带单元测试的纯状态机:规则匹配实际按下的物理按键;被映射的按键通过 `CGEvent(keyboardEventSource:)` 重新生成,使其字符与新按键一致;修饰键交换只改写没有被任何规则处理的事件。规则按前台应用编译,因此按应用例外在输入时没有任何开销。在密码框中 macOS 会开启安全输入并对所有 tap 隐藏按键,所以映射会在那里暂停。
 
 **Zones 的工作原理**
 
@@ -143,6 +176,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 无分析,无遥测。唯一的网络请求是每天一次的匿名 GitHub Releases 新版本检查(可在设置中关闭)。
 - 设置文件:`~/Library/Application Support/Tessellarium/settings.json`。
 - 辅助功能权限仅用于读取和设置窗口的位置与大小。
+- Keyboard Manager 需要 **输入监控** 权限才能看到按键。它只在按键经过时改写,从不保存、记录或发送你输入的内容。
 
 ### 参与贡献
 
@@ -169,6 +203,21 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 
 **会收集数据吗?**  
 不会。它只会每天匿名向 GitHub 查询一次最新版本号,而且可以关闭。
+
+**如何在 Mac 上使用 Windows 键盘快捷键?**  
+在 Keyboard Manager 中添加 *Windows → Mac* 模板。Ctrl+C/V/X/Z、Home/End、Ctrl+方向键、Alt+Tab 和 Alt+F4 就会像在 Windows 上一样工作,终端和虚拟机仍保持 Mac 键位。
+
+**有没有比 Karabiner-Elements 更简单的免费替代品?**  
+日常改键的话,有。Keyboard Manager 在普通的设置窗口中提供现成模板、自定义映射录制和按应用例外,不需要配置文件,也不安装系统驱动。非常复杂的规则仍然更适合用 Karabiner-Elements。
+
+**可以在 Mac 上用 PC 键盘吗?**  
+可以。*PC keyboard on a Mac* 模板会互换左侧 Alt 和 Win,让 ⌘ 位于空格键旁,右 Alt(AltGr)仍可输入特殊字符。
+
+**Keyboard Manager 会记录我输入的内容吗?**  
+不会。它只在按键事件经过时改写,从不保存或发送。macOS 要求输入监控权限,是因为任何改键应用都必须能看到按键。
+
+**如何更新 Tessellarium?**  
+应用每天检查一次 GitHub,有新版本时会在菜单栏图标上显示圆点。点击 **Download**,然后替换“应用程序”文件夹中的应用。设置和布局都会保留。所有变更见 [更新日志](../../CHANGELOG.md)。
 
 ---
 

@@ -1,17 +1,20 @@
 # Tessellarium
 
-> Tessellarium is a free, open-source macOS menu bar app (Swift, SwiftUI, AppKit) for custom window zones and keyboard remapping: split any monitor, especially 49-inch and other ultrawide displays, into your own layout and snap windows into zones by dragging with Shift or with keyboard shortcuts. It is an independent FancyZones-style window manager for Mac, not affiliated with Microsoft.
+> Tessellarium is a free, open-source suite of PowerToys-style utilities for macOS, built as one native menu bar app (Swift, SwiftUI, AppKit). Its modules are Zones, for custom window zones (split any monitor, especially 49-inch and other ultrawide displays, into your own layout and snap windows by dragging with Shift or with shortcuts), and Keyboard Manager, for remapping keys and shortcuts with ready templates such as "Windows → Mac". It is an independent project, not affiliated with Microsoft.
 
 Key facts:
-- Platform: macOS 14 Sonoma or newer, Apple silicon and Intel. License: MIT.
-- Snap by dragging: hold Shift while dragging a window; hold Shift+Command to span several zones; dropping in the gap between two zones spans both.
-- Shortcuts: Control+Option+Left/Right move between zones (and monitors), Control+Option+Shift+Left/Right extend over the next zone, Control+Option+1..9 snap to zone N, Control+Option+Return fill screen, Control+Option+E open the layout editor.
+- Platform: macOS 14 Sonoma or newer, Apple silicon and Intel. License: MIT. Current version: 1.1.0 (see CHANGELOG.md).
+- Zones, snap by dragging: hold Shift while dragging a window; hold Shift+Command to span several zones; dropping in the gap between two zones spans both.
+- Zones shortcuts: Control+Option+Left/Right move between zones (and monitors), Control+Option+Shift+Left/Right extend over the next zone, Control+Option+1..9 snap to zone N, Control+Option+Return fill screen, Control+Option+E open the layout editor.
 - Layout editor: templates (columns, rows, grid, focus center, center with sides, free canvas), drag/resize zones with edge snapping, spacing, one layout per monitor.
-- Keyboard Manager module: remap keys and shortcuts globally or per app, with templates "Windows → Mac" (Ctrl+C/V/X/Z as Command, Home/End to line start/end, Ctrl+arrows word jumps, Ctrl+Backspace, Alt+Tab app switcher, Alt+F4 close window, Win key alone for Spotlight, Print Screen), Ctrl/Command swap, PC keyboard on a Mac (left Alt/Win swap) and developer text navigation; custom remaps and per-app exceptions. A free, template-based alternative to Karabiner-Elements for people coming from Windows.
-- Privacy: no telemetry or analytics; the only network call is an optional, anonymous daily check of GitHub Releases for a new version. Needs only the Accessibility permission to move windows.
-- Architecture: modular suite; each tool implements the `TessellariumModule` protocol and registers in a ModuleRegistry. Zones uses a listen-only CGEventTap and the Accessibility API (AXUIElement).
+- Keyboard Manager module (since 1.1.0): remap keys and shortcuts globally or per app, with templates "Windows → Mac" (Ctrl+C/V/X/Z as Command, Home/End to line start/end, Ctrl+arrows word jumps, Ctrl+Backspace, Alt+Tab app switcher, Alt+F4 close window, Win key alone for Spotlight, Print Screen), "Swap Control and Command", "PC keyboard on a Mac" (left Alt/Win swap, right Alt/AltGr kept for accented letters) and "Developer: text navigation"; custom remaps with a key recorder, modifier-tap actions, per-app exceptions ("Off in" / "Only in"). Terminals and virtual machines keep the Mac layout by default. Needs the Input Monitoring permission; does not work in password fields (macOS secure input); Caps Lock, fn and Touch ID cannot be remapped. A free, template-based alternative to Karabiner-Elements for people coming from Windows.
+- Update notifications: once a day an optional, anonymous request to GitHub Releases checks for a new version; the app shows a dot on its menu bar icon, a banner with "Download" and "Skip this version" and one macOS notification. Nothing installs automatically. Toggle in Settings > General > Updates.
+- Privacy: no telemetry or analytics; keystrokes are never stored, logged or sent; the only network call is the optional update check. Permissions: Accessibility (Zones, to move windows) and Input Monitoring (Keyboard Manager).
+- Architecture: modular suite; each tool implements the `TessellariumModule` protocol and registers in a ModuleRegistry. Zones uses a listen-only CGEventTap and the Accessibility API (AXUIElement); Keyboard Manager uses an active HID-level CGEventTap on its own thread with a pure, unit-tested RemapCore.
 - Build: `scripts/build-app.sh --install --run`; tests: `swift test`; benchmark: `Tessellarium --bench`.
 
 ## Docs
 - [README (English)](https://github.com/stelmach-systems/tessellarium/blob/main/README.md)
+- [Changelog](https://github.com/stelmach-systems/tessellarium/blob/main/CHANGELOG.md)
+- [Releases](https://github.com/stelmach-systems/tessellarium/releases)
 - Translations: Polish, German, Spanish, Italian, French, Portuguese, Ukrainian, Japanese, Chinese, Korean in `docs/i18n/`
