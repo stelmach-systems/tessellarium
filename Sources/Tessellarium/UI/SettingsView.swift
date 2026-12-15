@@ -140,7 +140,7 @@ struct GeneralSettingsView: View {
                         .labelsHidden()
                     }
                 }
-                Text(L("Kolejne moduły (np. próbnik kolorów, „nie usypiaj”, szybki launcher) pojawią się tutaj.", "More modules (e.g. a color picker, keep-awake, a quick launcher) will appear here."))
+                Text(L("Kolejne moduły (narzędzia myszy, okno zawsze na wierzchu, zmiana nazw plików, obszary robocze) pojawią się tutaj.", "More modules (mouse utilities, always on top, bulk rename, workspaces) will appear here."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
@@ -248,7 +248,7 @@ struct AboutView: View {
                     Text(L("Wersja \(version)", "Version \(version)")).foregroundStyle(.secondary)
                 }
             }
-            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Pierwszy moduł, Zones, pozwala dzielić duże monitory na własne strefy i układać w nich okna jednym ruchem.", "A suite of productivity tools for macOS. The first module, Zones, splits large monitors into your own zones and arranges windows in them in one move."))
+            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Zones dzieli duże monitory na własne strefy i układa w nich okna jednym ruchem. Keyboard Manager przemapowuje klawisze i skróty, np. tak, by działały jak na Windowsie.", "A suite of productivity tools for macOS. Zones splits large monitors into your own zones and arranges windows in them in one move. Keyboard Manager remaps keys and shortcuts, for example to work as on Windows."))
                 .fixedSize(horizontal: false, vertical: true)
                 .glassCard()
         }
