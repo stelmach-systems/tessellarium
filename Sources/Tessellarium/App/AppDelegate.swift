@@ -21,6 +21,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         registry.startEnabledModules()
         setupStatusItem()
 
+        let args = CommandLine.arguments
+        if let index = args.firstIndex(of: "--soak") {
+            let minutes = index + 1 < args.count ? Double(args[index + 1]) ?? 10 : 10
+            Soak.run(minutes: minutes, zones: zones, openEditor: { [weak self] in self?.openEditor() },
+                     openSettings: { [weak self] in self?.openSettings() })
+            return
+        }
+
         if CommandLine.arguments.contains("--bench") {
             Benchmark.run(zones: zones, openEditor: { [weak self] in self?.openEditor() },
                           openSettings: { [weak self] in self?.openSettings() })

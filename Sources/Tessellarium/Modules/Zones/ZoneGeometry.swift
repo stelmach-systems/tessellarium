@@ -6,12 +6,18 @@ enum ZoneGeometry {
         let s = CGFloat(max(0, spacing))
         let inner = bounds.insetBy(dx: s / 2, dy: s / 2)
         return zones.map { zone in
-            let r = CGRect(
+            let cell = CGRect(
                 x: inner.minX + CGFloat(zone.x) * inner.width,
                 y: inner.minY + CGFloat(zone.y) * inner.height,
                 width: CGFloat(zone.w) * inner.width,
                 height: CGFloat(zone.h) * inner.height
-            ).insetBy(dx: s / 2, dy: s / 2)
+            )
+            var r = cell.insetBy(dx: s / 2, dy: s / 2)
+            // A zone thinner than the gap would become CGRect.null (infinite origin);
+            // keep it as a 1 pt sliver in the middle of its cell instead.
+            if r.isNull || !r.minX.isFinite || !r.minY.isFinite {
+                r = CGRect(x: cell.midX, y: cell.midY, width: 1, height: 1)
+            }
             return CGRect(x: r.minX.rounded(), y: r.minY.rounded(),
                           width: max(r.width.rounded(), 1), height: max(r.height.rounded(), 1))
         }
