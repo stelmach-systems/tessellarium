@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         registry.register(MouseModule(store: store))
         registry.register(OnTopModule(store: store))
         registry.register(RenameModule(store: store))
+        registry.register(WorkspacesModule(store: store))
 
         AppActions.openEditor = { [weak self] in self?.openEditor() }
         AppActions.openSettings = { [weak self] in self?.openSettings() }

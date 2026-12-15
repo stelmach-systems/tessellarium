@@ -11,6 +11,7 @@ struct AppSettings: Codable {
     var mouse = MouseSettings()
     var onTop = OnTopSettings()
     var rename = RenameSettings()
+    var workspaces = WorkspacesSettings()
 
     init() {}
 
@@ -25,6 +26,7 @@ struct AppSettings: Codable {
         mouse = (try? c.decodeIfPresent(MouseSettings.self, forKey: .mouse)) ?? MouseSettings()
         onTop = (try? c.decodeIfPresent(OnTopSettings.self, forKey: .onTop)) ?? OnTopSettings()
         rename = (try? c.decodeIfPresent(RenameSettings.self, forKey: .rename)) ?? RenameSettings()
+        workspaces = (try? c.decodeIfPresent(WorkspacesSettings.self, forKey: .workspaces)) ?? WorkspacesSettings()
     }
 }
 
