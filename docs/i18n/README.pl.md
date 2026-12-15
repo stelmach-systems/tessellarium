@@ -31,6 +31,7 @@ macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub 
 - ⌨️ **Klawiatura.** Przenoś, rozciągaj i powiększaj okna bez dotykania myszy.
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
+- ⌨️ **Keyboard Manager.** Przemapuj dowolny klawisz lub skrót, wszędzie albo tylko w wybranych aplikacjach. Gotowe szablony: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+strzałki, Alt+Tab, Alt+F4, klawisz Win otwierający Spotlight), zamiana Ctrl ↔ ⌘, klawiatura PC przy Macu oraz nawigacja w tekście dla programistów. Terminale i maszyny wirtualne zostają po macowemu.
 - 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
 - 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
 - 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.

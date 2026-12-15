@@ -31,6 +31,7 @@ O macOS consegue colocar uma janela na metade esquerda ou direita da tela. Em um
 - ⌨️ **Pelo teclado.** Mova, estique e maximize janelas sem tocar no mouse.
 - 🎨 **Layouts seus.** Colunas, linhas, grades, uma área de foco larga ou uma tela totalmente livre. Mova e redimensione zonas; as bordas se atraem entre si.
 - 🖥️ **Um layout por monitor.** O ultrawide recebe três colunas, a tela do notebook duas metades. Troque com um clique na barra de menus.
+- ⌨️ **Keyboard Manager.** Remapeie qualquer tecla ou atalho, em todo lugar ou só em apps escolhidos. Modelos prontos: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+setas, Alt+Tab, Alt+F4, tecla Win para o Spotlight), troca Ctrl ↔ ⌘, teclado de PC no Mac e navegação de texto para desenvolvedores. Terminais e máquinas virtuais mantêm o layout do Mac.
 - 🔒 **Privado.** Não coleta nada, não precisa de conta e guarda os ajustes em um único arquivo local.
 - 🌍 **Interface em inglês e polonês**, conforme o idioma do macOS (pode ser alterado nos Ajustes).
 - 🔔 **Avisos de atualização.** Uma vez por dia o app verifica os releases no GitHub; quando sai uma nova versão, você recebe uma notificação do macOS e um aviso no menu. Nada é instalado sozinho, e dá para desativar nos Ajustes.

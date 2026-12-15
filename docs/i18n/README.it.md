@@ -31,6 +31,7 @@ macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un
 - ⌨️ **Da tastiera.** Sposta, allarga e ingrandisci le finestre senza toccare il mouse.
 - 🎨 **Layout tutti tuoi.** Colonne, righe, griglie, un'ampia area di focus o una tela completamente libera. Sposta e ridimensiona le zone; i bordi si agganciano tra loro.
 - 🖥️ **Un layout per monitor.** L'ultrawide ha tre colonne, lo schermo del portatile due metà. Cambi con un clic dalla barra dei menu.
+- ⌨️ **Keyboard Manager.** Rimappa qualsiasi tasto o scorciatoia, ovunque o solo in app scelte. Modelli pronti: **Windows → Mac** (Ctrl+C/V/X/Z, Home/Fine, Ctrl+frecce, Alt+Tab, Alt+F4, tasto Win per Spotlight), scambio Ctrl ↔ ⌘, tastiera PC su Mac e navigazione nel testo per sviluppatori. Terminali e macchine virtuali mantengono il layout Mac.
 - 🔒 **Privato.** Non raccoglie nulla, non serve un account e salva le impostazioni in un unico file locale.
 - 🌍 **Interfaccia in inglese e polacco**, in base alla lingua di macOS (modificabile nelle Impostazioni).
 - 🔔 **Avvisi di aggiornamento.** Una volta al giorno l'app controlla le release su GitHub; quando esce una nuova versione ricevi una notifica di macOS e un avviso nel menu. Non installa nulla da sola e puoi disattivarlo nelle Impostazioni.

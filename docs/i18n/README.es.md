@@ -31,6 +31,7 @@ macOS puede colocar una ventana en la mitad izquierda o derecha de la pantalla. 
 - ⌨️ **Con el teclado.** Mueve, estira y maximiza ventanas sin tocar el ratón.
 - 🎨 **Tus propios diseños.** Columnas, filas, cuadrículas, un área de enfoque ancha o un lienzo totalmente libre. Mueve y redimensiona zonas; los bordes se imantan entre sí.
 - 🖥️ **Un diseño por monitor.** El ultrapanorámico tiene tres columnas y la pantalla del portátil dos mitades. Cambia desde la barra de menús con un clic.
+- ⌨️ **Keyboard Manager.** Reasigna cualquier tecla o atajo, en todas partes o solo en apps concretas. Plantillas listas: **Windows → Mac** (Ctrl+C/V/X/Z, Inicio/Fin, Ctrl+flechas, Alt+Tab, Alt+F4, tecla Win para Spotlight), intercambio Ctrl ↔ ⌘, teclado de PC en un Mac y navegación de texto para desarrolladores. Los terminales y las máquinas virtuales conservan la distribución de Mac.
 - 🔒 **Privado.** No recopila nada, no necesita cuenta y guarda los ajustes en un único archivo local.
 - 🌍 **Interfaz en inglés y polaco**, según el idioma de macOS (se puede cambiar en Ajustes).
 - 🔔 **Avisos de actualización.** Una vez al día la app consulta GitHub Releases; cuando sale una versión nueva recibes una notificación de macOS y un aviso en el menú. No se instala nada por sí solo y puedes desactivarlo en Ajustes.

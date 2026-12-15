@@ -31,6 +31,7 @@ macOS can put a window on the left or right half of the screen. On a big or ultr
 - ⌨️ **Snap with the keyboard.** Move, stretch and fill windows without touching the mouse.
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
+- ⌨️ **Keyboard Manager.** Remap any key or shortcut, everywhere or per app. Ready templates: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab, Alt+F4, Win key for Spotlight), Ctrl ↔ ⌘ swap, PC keyboard on a Mac and developer text navigation. Terminals and virtual machines keep the Mac layout.
 - 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
 - 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
 - 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
@@ -83,9 +84,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**How Keyboard Manager works**
+
+An active `CGEventTap` at the HID level runs on its own thread, so a busy main thread never slows typing. Each key event goes through `RemapCore`, a pure state machine with unit tests: rules match the keys you physically press, a remapped key is re-created with `CGEvent(keyboardEventSource:)` so its characters match the new key, and modifier swaps rewrite only the events no rule claimed. Rules are compiled per frontmost app, so per-app exceptions cost nothing while typing. In password fields macOS turns on secure input and hides keys from every tap, so remapping pauses there.
 
 **How Zones works**
 
