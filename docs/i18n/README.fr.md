@@ -12,6 +12,8 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 [Pour tous](#pour-tous) · [Pour les développeurs](#pour-les-développeurs) · [FAQ](#faq)
 
+**Nouveau dans 1.1.0 :** ⌨️ Keyboard Manager, remappage des touches et des raccourcis avec un modèle **Windows → Mac** prêt à l'emploi. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Journal des modifications](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Traitement complet d'un événement | 0,003–0,03 ms |
 | Redessin de la surcouche au changement de surbrillance | ≈ 1 ms |
 | Fuites dans le code de l'app (`leaks --atExit`) | 0 |
-| Tests | 40 tests unitaires et de performance |
+| Tests | 71 tests unitaires et de performance |
 
 ### Confidentialité et sécurité
 

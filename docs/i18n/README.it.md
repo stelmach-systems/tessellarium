@@ -12,6 +12,8 @@ Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tra
 
 [Per tutti](#per-tutti) · [Per sviluppatori](#per-sviluppatori) · [FAQ](#faq)
 
+**Novità in 1.1.0:** ⌨️ Keyboard Manager, rimappatura di tasti e scorciatoie con il modello **Windows → Mac** pronto all'uso. [Note di rilascio](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Gestione completa di un evento | 0,003–0,03 ms |
 | Ridisegno della sovrapposizione al cambio di evidenziazione | ≈ 1 ms |
 | Leak nel codice dell'app (`leaks --atExit`) | 0 |
-| Test | 40 test unitari e di prestazioni |
+| Test | 71 test unitari e di prestazioni |
 
 ### Privacy e sicurezza
 

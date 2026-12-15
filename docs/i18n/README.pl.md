@@ -12,6 +12,8 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 [Dla każdego](#dla-każdego) · [Dla programistów](#dla-programistów) · [FAQ](#faq)
 
+**Nowość w 1.1.0:** ⌨️ Keyboard Manager, przemapowanie klawiszy i skrótów z gotowym szablonem **Windows → Mac**. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Lista zmian](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 40 testów jednostkowych i wydajnościowych |
+| Testy | 71 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 

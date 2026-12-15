@@ -12,6 +12,8 @@ Kostenlos & Open Source · natives Swift · Menüleisten-App · kein Tracking
 
 [Für alle](#für-alle) · [Für Entwickler](#für-entwickler) · [FAQ](#faq)
 
+**Neu in 1.1.0:** ⌨️ Keyboard Manager, Tasten und Kurzbefehle neu belegen, mit fertiger Vorlage **Windows → Mac**. [Versionshinweise](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Gesamte Verarbeitung pro Ereignis | 0,003–0,03 ms |
 | Neuzeichnen des Overlays bei Wechsel der Hervorhebung | ≈ 1 ms |
 | Lecks im App-Code (`leaks --atExit`) | 0 |
-| Tests | 40 Unit- und Performance-Tests |
+| Tests | 71 Unit- und Performance-Tests |
 
 ### Datenschutz & Sicherheit
 

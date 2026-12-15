@@ -12,6 +12,8 @@
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
 
+**1.1.0 새 기능:** ⌨️ Keyboard Manager — 키와 단축키 다시 매핑, 바로 쓰는 **Windows → Mac** 템플릿 포함. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [변경 기록](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
 | 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
 | 앱 코드의 누수(`leaks --atExit`) | 0 |
-| 테스트 | 단위 및 성능 테스트 40개 |
+| 테스트 | 단위 및 성능 테스트 71개 |
 
 ### 개인정보 보호 및 보안
 

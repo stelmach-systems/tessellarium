@@ -12,6 +12,8 @@ Free & open source · native Swift · menu bar app · no tracking
 
 [For everyone](#for-everyone) · [For developers](#for-developers) · [FAQ](#faq)
 
+**New in 1.1.0:** ⌨️ Keyboard Manager, key and shortcut remapping with a ready **Windows → Mac** template. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](CHANGELOG.md)
+
 </div>
 
 ---
@@ -73,7 +75,7 @@ The drag keys can be changed in *Settings → Zones*.
 
 ### Architecture
 
-<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones module and future modules" width="100%">
+<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones and Keyboard Manager modules" width="100%">
 
 Tessellarium is a native **Swift 5.9, SwiftUI + AppKit** menu bar app built as a Swift Package. It is designed as a suite: every tool is a **module** that plugs into a shared core (settings, permissions, hotkeys, UI kit).
 
@@ -140,7 +142,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 40 unit and performance tests |
+| Tests | 71 unit and performance tests |
 
 ### Privacy & security
 

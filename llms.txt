@@ -1,6 +1,6 @@
 # Tessellarium
 
-> Tessellarium is a free, open-source macOS menu bar app (Swift, SwiftUI, AppKit) for custom window zones: split any monitor, especially 49-inch and other ultrawide displays, into your own layout and snap windows into zones by dragging with Shift or with keyboard shortcuts. It is an independent FancyZones-style window manager for Mac, not affiliated with Microsoft.
+> Tessellarium is a free, open-source macOS menu bar app (Swift, SwiftUI, AppKit) for custom window zones and keyboard remapping: split any monitor, especially 49-inch and other ultrawide displays, into your own layout and snap windows into zones by dragging with Shift or with keyboard shortcuts. It is an independent FancyZones-style window manager for Mac, not affiliated with Microsoft.
 
 Key facts:
 - Platform: macOS 14 Sonoma or newer, Apple silicon and Intel. License: MIT.

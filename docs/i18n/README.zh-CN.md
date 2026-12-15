@@ -12,6 +12,8 @@
 
 [面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
 
+**1.1.0 新功能：** ⌨️ Keyboard Manager，重新映射按键和快捷键，自带 **Windows → Mac** 模板。[发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [更新日志](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 40 个单元测试和性能测试 |
+| 测试 | 71 个单元测试和性能测试 |
 
 ### 隐私与安全
 

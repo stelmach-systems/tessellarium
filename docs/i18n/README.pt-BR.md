@@ -12,6 +12,8 @@ Gratuito e de código aberto · Swift nativo · app da barra de menus · sem ras
 
 [Para todos](#para-todos) · [Para desenvolvedores](#para-desenvolvedores) · [FAQ](#faq)
 
+**Novo na 1.1.0:** ⌨️ Keyboard Manager, remapeamento de teclas e atalhos com o modelo **Windows → Mac** pronto. [Notas da versão](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Registro de alterações](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ O `build-app.sh` assina com uma identidade local estável quando ela existe, par
 | Tratamento completo de um evento | 0,003–0,03 ms |
 | Redesenho da sobreposição ao mudar o destaque | ≈ 1 ms |
 | Vazamentos no código do app (`leaks --atExit`) | 0 |
-| Testes | 40 testes unitários e de desempenho |
+| Testes | 71 testes unitários e de desempenho |
 
 ### Privacidade e segurança
 

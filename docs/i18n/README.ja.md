@@ -12,6 +12,8 @@
 
 [すべての人へ](#すべての人へ) · [開発者向け](#開発者向け) · [FAQ](#faq)
 
+**1.1.0 の新機能:** ⌨️ Keyboard Manager — キーとショートカットのリマップ。すぐ使える **Windows → Mac** テンプレート付き。[リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [変更履歴](../../CHANGELOG.md)
+
 </div>
 
 ---
@@ -134,7 +136,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 1 イベントの処理全体 | 0.003〜0.03 ms |
 | ハイライト変更時のオーバーレイ再描画 | 約 1 ms |
 | アプリコードのリーク(`leaks --atExit`) | 0 |
-| テスト | ユニットテストとパフォーマンステスト 40 件 |
+| テスト | ユニットテストとパフォーマンステスト 71 件 |
 
 ### プライバシーとセキュリティ
 

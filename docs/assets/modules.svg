@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="t d">
   <title id="t">Modular architecture</title>
-  <desc id="d">The menu bar app hosts a module registry with shared settings, permissions and hotkeys; Zones is the first module and more modules plug in the same way.</desc>
+  <desc id="d">The menu bar app hosts a module registry with shared settings, permissions and hotkeys; Zones and Keyboard Manager are the first modules and more modules plug in the same way.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1226"/><stop offset="1" stop-color="#1a1035"/></linearGradient>
     <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5494ff"/><stop offset="1" stop-color="#9a61ff"/></linearGradient>
@@ -25,8 +25,8 @@
     <text x="360" y="400" font-size="28" font-weight="700">Zones</text>
     <text x="360" y="434" font-size="17" opacity=".9">layouts · drag snapping · shortcuts</text>
     <rect x="600" y="350" width="400" height="120" rx="22" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="8 8"/>
-    <text x="800" y="400" font-size="26" font-weight="700" opacity=".8">Next module</text>
-    <text x="800" y="434" font-size="17" opacity=".55">e.g. color picker</text>
+    <text x="800" y="400" font-size="26" font-weight="700" opacity=".8">Keyboard Manager</text>
+    <text x="800" y="434" font-size="17" opacity=".55">remaps · templates · per app</text>
     <rect x="1040" y="350" width="400" height="120" rx="22" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="8 8"/>
     <text x="1240" y="400" font-size="26" font-weight="700" opacity=".8">Your module</text>
     <text x="1240" y="434" font-size="17" opacity=".55">implement one protocol</text>
