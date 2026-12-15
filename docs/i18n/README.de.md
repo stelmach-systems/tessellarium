@@ -31,6 +31,7 @@ macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf ei
 - ⌨️ **Per Tastatur.** Fenster verschieben, strecken und maximieren, ohne die Maus zu berühren.
 - 🎨 **Eigene Layouts.** Spalten, Zeilen, Raster, ein breiter Fokusbereich oder eine völlig freie Leinwand. Zonen verschieben und skalieren; Kanten rasten aneinander ein.
 - 🖥️ **Ein Layout pro Monitor.** Der Ultrawide bekommt drei Spalten, der Laptop zwei Hälften. Umschalten mit einem Klick in der Menüleiste.
+- ⌨️ **Keyboard Manager.** Belege jede Taste oder jedes Kürzel neu, überall oder nur in bestimmten Apps. Fertige Vorlagen: **Windows → Mac** (Strg+C/V/X/Z, Pos1/Ende, Strg+Pfeile, Alt+Tab, Alt+F4, Win-Taste für Spotlight), Strg ↔ ⌘ tauschen, PC-Tastatur am Mac und Textnavigation für Entwickler. Terminals und virtuelle Maschinen behalten die Mac-Belegung.
 - 🔒 **Privat.** Sammelt nichts, braucht kein Konto, speichert die Einstellungen in einer lokalen Datei.
 - 🌍 **Oberfläche auf Englisch und Polnisch**, passend zur macOS-Sprache (in den Einstellungen änderbar).
 - 🔔 **Update-Hinweise.** Einmal am Tag prüft die App die GitHub-Releases; gibt es eine neue Version, erscheinen eine macOS-Mitteilung und ein Hinweis im Menü. Nichts wird automatisch installiert, und in den Einstellungen lässt es sich abschalten.

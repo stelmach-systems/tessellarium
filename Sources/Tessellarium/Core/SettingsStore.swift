@@ -6,6 +6,7 @@ struct AppSettings: Codable {
     var language: AppLanguage = .system
     var updates = UpdateSettings()
     var zones = ZonesSettings()
+    var keyboard = KeyboardSettings()
 
     init() {}
 
@@ -15,6 +16,7 @@ struct AppSettings: Codable {
         language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? .system
         updates = (try? c.decodeIfPresent(UpdateSettings.self, forKey: .updates)) ?? UpdateSettings()
         zones = (try? c.decodeIfPresent(ZonesSettings.self, forKey: .zones)) ?? ZonesSettings()
+        keyboard = (try? c.decodeIfPresent(KeyboardSettings.self, forKey: .keyboard)) ?? KeyboardSettings()
     }
 }
 

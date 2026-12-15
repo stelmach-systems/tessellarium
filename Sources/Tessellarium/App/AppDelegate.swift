@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         // Register modules here. Each new tool is one more line.
         let zones = ZonesModule(store: store)
         registry.register(zones)
+        registry.register(KeyboardModule(store: store))
 
         AppActions.openEditor = { [weak self] in self?.openEditor() }
         AppActions.openSettings = { [weak self] in self?.openSettings() }

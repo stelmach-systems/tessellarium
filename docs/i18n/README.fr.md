@@ -31,6 +31,7 @@ macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur 
 - ⌨️ **Au clavier.** Déplacez, étirez et agrandissez les fenêtres sans toucher la souris.
 - 🎨 **Vos propres dispositions.** Colonnes, lignes, grilles, une large zone de concentration ou un canevas entièrement libre. Déplacez et redimensionnez les zones ; les bords s'aimantent entre eux.
 - 🖥️ **Une disposition par écran.** L'ultra-large a trois colonnes, l'écran du portable deux moitiés. Changez d'un clic depuis la barre des menus.
+- ⌨️ **Keyboard Manager.** Réaffectez n'importe quelle touche ou raccourci, partout ou seulement dans certaines apps. Modèles prêts : **Windows → Mac** (Ctrl+C/V/X/Z, Début/Fin, Ctrl+flèches, Alt+Tab, Alt+F4, touche Windows pour Spotlight), échange Ctrl ↔ ⌘, clavier PC sur Mac et navigation dans le texte pour développeurs. Les terminaux et les machines virtuelles gardent la disposition Mac.
 - 🔒 **Confidentiel.** Ne collecte rien, sans compte et garde les réglages dans un seul fichier local.
 - 🌍 **Interface en anglais et en polonais**, selon la langue de macOS (modifiable dans les Réglages).
 - 🔔 **Alertes de mise à jour.** Une fois par jour, l'app consulte les releases GitHub ; quand une nouvelle version sort, vous recevez une notification macOS et un bandeau dans le menu. Rien ne s'installe tout seul, et vous pouvez le désactiver dans les Réglages.
