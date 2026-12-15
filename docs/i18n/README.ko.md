@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: macOS용 사용자 지정 창 영역" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
@@ -22,25 +22,51 @@
 
 ### Tessellarium란?
 
+Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 둘 수 있습니다.
+
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top. 다음은 PowerRename과 Workspaces" width="100%">
+
+| | 모듈 | 하는 일 | 사용해 보기 |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | 어떤 모니터든, 특히 울트라와이드를 나만의 영역으로 나누고 창을 배치합니다. | **Shift**를 누른 채 창 드래그 |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 키와 단축키를 다시 지정합니다. **Windows → Mac** 템플릿으로 Ctrl+C, Ctrl+V, Alt+Tab, Home/End가 PC처럼 동작합니다. | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 큰 화면에서 포인터를 찾고, 클릭을 강조하고, 십자선을 보여 줍니다. | **Ctrl** 두 번 누르기 |
+| 📌 | **[Always On Top](#always-on-top)** | 창을 다른 창 위에 두거나 PIP 라이브 미리 보기를 띄웁니다. | 창을 클릭하고 **Ctrl + Option + T** |
+| 🔜 | *곧 출시* | **PowerRename**(여러 파일 한꺼번에 이름 바꾸기)과 **Workspaces**(앱 묶음을 각자 자리에 열기). | — |
+
+### 앱 하나, 여러 도구
+
+- 🧰 **원하는 도구만.** 모든 모듈은 설정에서 켜고 끌 수 있고, 메뉴 막대 아이콘 하나에 모여 있습니다.
+- 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
+- 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
+- 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
+
+### 설치
+
+> 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
+
+[Releases](https://github.com/stelmach-systems/tessellarium/releases)에서 최신 `Tessellarium-x.y.z.zip`을 받아 압축을 풀고 **Tessellarium.app**을 응용 프로그램으로 드래그하세요. 서명은 되어 있지만 Apple 공증은 받지 않았으므로, 처음에는 마우스 오른쪽 버튼으로 클릭해 **열기**를 선택하세요(또는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**). 직접 빌드하려면 2분이면 됩니다:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+처음 실행할 때 **손쉬운 사용** 권한을 허용하세요: *시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용 → Tessellarium*. macOS는 다른 앱의 창을 움직이는 모든 앱에 이 권한을 요구합니다.
+
+### Zones
+
 macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니다. 하지만 큰 모니터나 울트라와이드에서는 부족합니다. 가운데에 넓은 영역, 양옆에 좁은 영역처럼 세 개, 네 개, 다섯 개의 영역이 필요하죠. Tessellarium로 이런 영역(**존**)을 한 번만 그려 두면 창을 즉시 넣을 수 있습니다.
 
-Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모듈입니다. **Zones**는 창을 배치하고, **Keyboard Manager**는 키와 단축키의 동작을 바꾸며(예: Ctrl+C가 Windows처럼 복사), **Mouse Utilities**는 포인터를 찾고 클릭을 보여 주고, **Always On Top**(1.3 신규)은 선택한 창을 계속 보이게 합니다. 더 많은 모듈이 준비 중입니다.
-
 <img src="../../docs/assets/how-it-works.svg" alt="창을 드래그할 때 Shift를 누르면 유리 질감의 존이 나타나고 창이 강조된 존에 맞춰집니다" width="100%">
-
-### 주요 기능
 
 - 🪟 **드래그로 스냅.** **⇧ Shift**를 누른 채 제목 막대로 창을 드래그하세요. 존이 나타나고, 원하는 존 위에서 놓으면 창이 그 존을 채웁니다.
 - 🧩 **여러 존에 걸치기.** **⌘ Command**도 함께 누르고 여러 존을 지나가거나, 두 존 사이의 틈에 창을 놓으세요.
 - ⌨️ **키보드로 조작.** 마우스 없이 창을 이동하고, 늘리고, 화면을 채울 수 있습니다.
 - 🎨 **나만의 레이아웃.** 열, 행, 그리드, 넓은 집중 영역 또는 완전히 자유로운 캔버스. 존을 이동하고 크기를 조절하면 가장자리가 서로 붙습니다.
 - 🖥️ **모니터마다 다른 레이아웃.** 울트라와이드는 세 열, 노트북 화면은 두 칸. 메뉴 막대에서 한 번의 클릭으로 전환하세요.
-- ⌨️ **Keyboard Manager.** 모든 키와 단축키를 전체 또는 앱별로 다시 지정합니다. 준비된 템플릿: **Windows → Mac**(Ctrl+C/V/X/Z, Home/End, Ctrl+화살표, Alt+Tab, Alt+F4, Win 키로 Spotlight), Ctrl ↔ ⌘ 교체, Mac에서 PC 키보드, 개발자용 텍스트 이동. 터미널과 가상 머신에서는 Mac 배열이 유지됩니다.
-- 🖱️ **Mouse Utilities.** 큰 화면에서 포인터 찾기(Ctrl 두 번), 클릭할 때마다 색 링 표시, 포인터를 지나는 십자선 표시. 프레젠테이션과 화면 녹화에 유용합니다.
-- 📌 **Always On Top.** 어떤 창이든 다른 창 위에 고정(Ctrl + Option + T)하거나 PIP 라이브 미리 보기를 모든 것 위에 띄우기(Ctrl + Option + Shift + T).
-- 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
-- 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
-- 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
 
 <img src="../../docs/assets/layouts.svg" alt="기본 템플릿: 가운데 집중, 세 열, 가운데와 분할된 양옆, 네 열, 그리드" width="100%">
 
@@ -94,21 +120,6 @@ Find my mouse는 처음부터 켜져 있습니다(Ctrl 두 번). 클릭 강조�
 ### 업데이트
 
 Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 있는지 묻습니다. 새 버전이 있으면 메뉴 막대 아이콘에 점이 표시되고, 메뉴에 변경 사항과 **Download**, **Skip this version** 버튼이 나타나며, 버전마다 macOS 알림이 한 번 옵니다. 자동으로 내려받거나 설치하지 않습니다. **Download**를 누르면 릴리스 페이지가 열리고, 응용 프로그램 폴더의 앱을 직접 교체하면 됩니다. 설정과 레이아웃은 그대로 유지됩니다. 매일 확인과 알림을 끄거나 **Check now**로 직접 확인하려면 *Settings → General → Updates*로 가세요.
-
-### 설치
-
-> 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
-
-[Releases](https://github.com/stelmach-systems/tessellarium/releases)에서 최신 `Tessellarium-x.y.z.zip`을 받아 압축을 풀고 **Tessellarium.app**을 응용 프로그램으로 드래그하세요. 서명은 되어 있지만 Apple 공증은 받지 않았으므로, 처음에는 마우스 오른쪽 버튼으로 클릭해 **열기**를 선택하세요(또는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**). 직접 빌드하려면 2분이면 됩니다:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-처음 실행할 때 **손쉬운 사용** 권한을 허용하세요: *시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용 → Tessellarium*. macOS는 다른 앱의 창을 움직이는 모든 앱에 이 권한을 요구합니다.
 
 ### 키보드 단축키
 

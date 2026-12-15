@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Tessellarium: custom window zones for macOS" width="100%">
+<img src="docs/assets/banner.svg" alt="Tessellarium: free PowerToys-style tools for macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
@@ -22,25 +22,51 @@ Free & open source · native Swift · menu bar app · no tracking
 
 ### What is Tessellarium?
 
+Tessellarium is a free, open-source menu bar app that brings **PowerToys-style tools to the Mac**. Instead of a separate app for every small fix, you get one app with several tools (modules) and switch on only the ones you need: arrange windows into zones, use Windows keyboard shortcuts, find the mouse pointer and keep a window on top.
+
+<img src="docs/assets/suite.svg" alt="Tessellarium modules: Zones, Keyboard Manager, Mouse Utilities and Always On Top, with PowerRename and Workspaces coming next" width="100%">
+
+| | Module | What it does | Try it |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | Split any monitor, especially an ultrawide, into your own zones and snap windows into them. | Hold **Shift** while dragging a window |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Remap keys and shortcuts. The **Windows → Mac** template makes Ctrl+C, Ctrl+V, Alt+Tab and Home/End work as on a PC. | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Find the pointer on a big screen, highlight your clicks, show crosshairs. | Press **Ctrl** twice |
+| 📌 | **[Always On Top](#always-on-top)** | Keep a window above the others, or float a live picture-in-picture preview of it. | Click a window, then **Ctrl + Option + T** |
+| 🔜 | *Coming next* | **PowerRename** (rename many files at once) and **Workspaces** (open a set of apps, each in its place). | — |
+
+### One app, many tools
+
+- 🧰 **Pick your tools.** Every module can be switched on or off in Settings, and they all live under one menu bar icon.
+- 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
+- 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
+- 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
+
+### Install
+
+> Requirements: macOS 14 Sonoma or newer (Apple silicon or Intel).
+
+Download the latest `Tessellarium-x.y.z.zip` from [Releases](https://github.com/stelmach-systems/tessellarium/releases), unzip it and drag **Tessellarium.app** into Applications. The app is signed but not notarized by Apple, so the first time right-click it and choose **Open** (or go to System Settings → Privacy & Security → **Open Anyway**). Prefer to build it yourself? It takes two minutes:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+On first launch, allow **Accessibility** access: *System Settings → Privacy & Security → Accessibility → Tessellarium*. macOS requires this for any app that moves other apps' windows.
+
+### Zones
+
 macOS can put a window on the left or right half of the screen. On a big or ultrawide monitor that is not enough: you want three, four or five areas, a wide one in the middle and narrow ones on the sides. Tessellarium lets you draw those areas (**zones**) once and then drop windows into them instantly.
 
-Tessellarium is a suite: every tool is a module you can switch on or off. **Zones** arranges windows, **Keyboard Manager** changes what keys and shortcuts do (for example so that Ctrl+C copies the way it does on Windows), **Mouse Utilities** helps you find the pointer and show your clicks, and **Always On Top** (new in 1.3) keeps a chosen window in view. More modules are on the way.
-
 <img src="docs/assets/how-it-works.svg" alt="Hold Shift while dragging a window: glass zones appear and the window snaps into the highlighted zone" width="100%">
-
-### What you can do
 
 - 🪟 **Snap by dragging.** Hold **⇧ Shift** while dragging a window by its title bar. Zones appear; release over one and the window fills it.
 - 🧩 **Span several zones.** Also hold **⌘ Command** and sweep across zones, or drop the window in the gap between two zones.
 - ⌨️ **Snap with the keyboard.** Move, stretch and fill windows without touching the mouse.
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
-- ⌨️ **Keyboard Manager.** Remap any key or shortcut, everywhere or per app. Ready templates: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab, Alt+F4, Win key for Spotlight), Ctrl ↔ ⌘ swap, PC keyboard on a Mac and developer text navigation. Terminals and virtual machines keep the Mac layout.
-- 🖱️ **Mouse Utilities.** Find the pointer on a big screen (press Ctrl twice), show a coloured ring on every click and draw crosshairs through the pointer. Handy for presentations and screen recordings.
-- 📌 **Always On Top.** Pin any window above the others (Ctrl + Option + T) or float a live picture-in-picture preview of it over everything (Ctrl + Option + Shift + T).
-- 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
-- 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
-- 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
 
 <img src="docs/assets/layouts.svg" alt="Built-in layout templates: focus center, three columns, center with split sides, four columns, grid" width="100%">
 
@@ -94,21 +120,6 @@ Keep a window in view while you work in others: a video call, a chat, notes, a b
 ### Updates
 
 Once a day Tessellarium asks GitHub Releases, anonymously, whether a newer version exists. When one does, a dot appears on the menu bar icon, the menu shows what changed with **Download** and **Skip this version**, and you get one macOS notification per version. Nothing downloads or installs by itself: **Download** opens the release page, and you replace the app in Applications. Your settings and layouts stay. Turn the daily check or the notification off, or click **Check now**, in *Settings → General → Updates*.
-
-### Install
-
-> Requirements: macOS 14 Sonoma or newer (Apple silicon or Intel).
-
-Download the latest `Tessellarium-x.y.z.zip` from [Releases](https://github.com/stelmach-systems/tessellarium/releases), unzip it and drag **Tessellarium.app** into Applications. The app is signed but not notarized by Apple, so the first time right-click it and choose **Open** (or go to System Settings → Privacy & Security → **Open Anyway**). Prefer to build it yourself? It takes two minutes:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-On first launch, allow **Accessibility** access: *System Settings → Privacy & Security → Accessibility → Tessellarium*. macOS requires this for any app that moves other apps' windows.
 
 ### Keyboard shortcuts
 

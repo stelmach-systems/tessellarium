@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: zone personalizzate per le finestre su macOS" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: strumenti gratuiti in stile PowerToys per macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
@@ -22,25 +22,51 @@ Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tra
 
 ### Che cos'è Tessellarium?
 
+Tessellarium è un'app gratuita e open source per la barra dei menu che porta **strumenti in stile PowerToys sul Mac**. Invece di un'app diversa per ogni piccola esigenza, hai un'unica app con più strumenti (moduli) e attivi solo quelli che ti servono: disporre le finestre in zone, usare le scorciatoie di Windows, trovare il puntatore e tenere una finestra in primo piano.
+
+<img src="../../docs/assets/suite.svg" alt="Moduli di Tessellarium: Zones, Keyboard Manager, Mouse Utilities e Always On Top; in arrivo PowerRename e Workspaces" width="100%">
+
+| | Modulo | Cosa fa | Provalo |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | Divide qualsiasi monitor, soprattutto un ultrawide, in zone tue e vi aggancia le finestre. | Trascina una finestra tenendo premuto **Maiusc** |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Rimappa tasti e scorciatoie. Il modello **Windows → Mac** fa funzionare Ctrl+C, Ctrl+V, Alt+Tab e Home/Fine come su PC. | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Trova il puntatore sugli schermi grandi, evidenzia i clic, mostra un mirino. | Premi **Ctrl** due volte |
+| 📌 | **[Always On Top](#always-on-top)** | Tiene una finestra sopra le altre o ne fa fluttuare un'anteprima dal vivo picture-in-picture. | Fai clic su una finestra, poi **Ctrl + Option + T** |
+| 🔜 | *In arrivo* | **PowerRename** (rinominare molti file insieme) e **Workspaces** (aprire un gruppo di app, ognuna al suo posto). | — |
+
+### Un'app, tanti strumenti
+
+- 🧰 **Scegli i tuoi strumenti.** Ogni modulo si attiva o disattiva nelle impostazioni, e tutti stanno sotto un'unica icona nella barra dei menu.
+- 🔒 **Privato.** Non raccoglie nulla, non serve un account e salva le impostazioni in un unico file locale.
+- 🌍 **Interfaccia in inglese e polacco**, in base alla lingua di macOS (modificabile nelle Impostazioni).
+- 🔔 **Avvisi di aggiornamento.** Una volta al giorno l'app controlla le release su GitHub; quando esce una nuova versione ricevi una notifica di macOS e un avviso nel menu. Non installa nulla da sola e puoi disattivarlo nelle Impostazioni.
+
+### Installazione
+
+> Requisiti: macOS 14 Sonoma o successivo (Apple silicon o Intel).
+
+Scarica l'ultimo `Tessellarium-x.y.z.zip` da [Releases](https://github.com/stelmach-systems/tessellarium/releases), estrailo e trascina **Tessellarium.app** in Applicazioni. L'app è firmata ma non notarizzata da Apple, quindi la prima volta fai clic destro e scegli **Apri** (oppure Impostazioni di Sistema → Privacy e sicurezza → **Apri comunque**). Preferisci compilarla? Bastano due minuti:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+Al primo avvio consenti l'accesso ad **Accessibilità**: *Impostazioni di Sistema → Privacy e sicurezza → Accessibilità → Tessellarium*. macOS lo richiede a ogni app che sposta le finestre di altre app.
+
+### Zones
+
 macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un monitor grande o ultrawide non basta: vuoi tre, quattro o cinque aree, una larga al centro e altre strette ai lati. Con Tessellarium disegni queste aree (**zone**) una volta e poi ci rilasci le finestre all'istante.
 
-Tessellarium è una raccolta: ogni strumento è un modulo che puoi attivare o disattivare. **Zones** dispone le finestre, **Keyboard Manager** cambia ciò che fanno tasti e scorciatoie (per esempio perché Ctrl+C copi come su Windows), **Mouse Utilities** ti aiuta a trovare il puntatore e mostrare i clic e **Always On Top** (nuovo nella 1.3) tiene in vista la finestra che scegli. Altri moduli sono in arrivo.
-
 <img src="../../docs/assets/how-it-works.svg" alt="Tieni premuto Shift mentre trascini una finestra: appaiono zone in vetro e la finestra si aggancia a quella evidenziata" width="100%">
-
-### Cosa puoi fare
 
 - 🪟 **Aggancio trascinando.** Tieni premuto **⇧ Shift** mentre trascini una finestra dalla barra del titolo. Appaiono le zone; rilascia sopra una e la finestra la riempie.
 - 🧩 **Più zone insieme.** Tieni premuto anche **⌘ Command** e passa sopra più zone, oppure rilascia la finestra nello spazio tra due zone.
 - ⌨️ **Da tastiera.** Sposta, allarga e ingrandisci le finestre senza toccare il mouse.
 - 🎨 **Layout tutti tuoi.** Colonne, righe, griglie, un'ampia area di focus o una tela completamente libera. Sposta e ridimensiona le zone; i bordi si agganciano tra loro.
 - 🖥️ **Un layout per monitor.** L'ultrawide ha tre colonne, lo schermo del portatile due metà. Cambi con un clic dalla barra dei menu.
-- ⌨️ **Keyboard Manager.** Rimappa qualsiasi tasto o scorciatoia, ovunque o solo in app scelte. Modelli pronti: **Windows → Mac** (Ctrl+C/V/X/Z, Home/Fine, Ctrl+frecce, Alt+Tab, Alt+F4, tasto Win per Spotlight), scambio Ctrl ↔ ⌘, tastiera PC su Mac e navigazione nel testo per sviluppatori. Terminali e macchine virtuali mantengono il layout Mac.
-- 🖱️ **Mouse Utilities.** Trova il puntatore su uno schermo grande (premi Ctrl due volte), mostra un anello colorato a ogni clic e disegna un mirino sul puntatore. Utile per presentazioni e registrazioni dello schermo.
-- 📌 **Always On Top.** Fissa qualsiasi finestra sopra le altre (Ctrl + Option + T) o fai fluttuare un'anteprima dal vivo picture-in-picture sopra tutto (Ctrl + Option + Shift + T).
-- 🔒 **Privato.** Non raccoglie nulla, non serve un account e salva le impostazioni in un unico file locale.
-- 🌍 **Interfaccia in inglese e polacco**, in base alla lingua di macOS (modificabile nelle Impostazioni).
-- 🔔 **Avvisi di aggiornamento.** Una volta al giorno l'app controlla le release su GitHub; quando esce una nuova versione ricevi una notifica di macOS e un avviso nel menu. Non installa nulla da sola e puoi disattivarlo nelle Impostazioni.
 
 <img src="../../docs/assets/layouts.svg" alt="Modelli integrati: focus centrale, tre colonne, centro con lati divisi, quattro colonne, griglia" width="100%">
 
@@ -94,21 +120,6 @@ Tieni una finestra in vista mentre lavori nelle altre: una videochiamata, una ch
 ### Aggiornamenti
 
 Una volta al giorno Tessellarium chiede a GitHub Releases, in modo anonimo, se esiste una versione più recente. Se c'è, sull'icona nella barra dei menu compare un punto, il menu mostra le novità con **Download** e **Skip this version** e ricevi una notifica di macOS per ogni versione. Nulla si scarica o si installa da solo: **Download** apre la pagina della release e sostituisci tu l'app in Applicazioni. Impostazioni e layout restano. Disattiva il controllo quotidiano o la notifica, oppure premi **Check now**, in *Settings → General → Updates*.
-
-### Installazione
-
-> Requisiti: macOS 14 Sonoma o successivo (Apple silicon o Intel).
-
-Scarica l'ultimo `Tessellarium-x.y.z.zip` da [Releases](https://github.com/stelmach-systems/tessellarium/releases), estrailo e trascina **Tessellarium.app** in Applicazioni. L'app è firmata ma non notarizzata da Apple, quindi la prima volta fai clic destro e scegli **Apri** (oppure Impostazioni di Sistema → Privacy e sicurezza → **Apri comunque**). Preferisci compilarla? Bastano due minuti:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-Al primo avvio consenti l'accesso ad **Accessibilità**: *Impostazioni di Sistema → Privacy e sicurezza → Accessibilità → Tessellarium*. macOS lo richiede a ogni app che sposta le finestre di altre app.
 
 ### Scorciatoie da tastiera
 

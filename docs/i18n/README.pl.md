@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: własne strefy okien na macOS" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: darmowe narzędzia w stylu PowerToys dla macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
@@ -22,25 +22,51 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 ### Czym jest Tessellarium?
 
+Tessellarium to darmowa aplikacja open source w pasku menu, która przenosi **narzędzia w stylu PowerToys na Maca**. Zamiast osobnej aplikacji do każdej drobnej rzeczy masz jedną z kilkoma narzędziami (modułami) i włączasz tylko te, których potrzebujesz: układasz okna w strefy, używasz skrótów z Windowsa, szybko znajdujesz kursor i trzymasz wybrane okno na wierzchu.
+
+<img src="../../docs/assets/suite.svg" alt="Moduły Tessellarium: Zones, Keyboard Manager, Mouse Utilities i Always On Top, a wkrótce PowerRename i Workspaces" width="100%">
+
+| | Moduł | Co robi | Wypróbuj |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | Dzieli dowolny monitor, zwłaszcza ultrawide, na Twoje własne strefy i ustawia w nich okna. | Przeciągnij okno z wciśniętym **Shift** |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Przemapowuje klawisze i skróty. Szablon **Windows → Mac** sprawia, że Ctrl+C, Ctrl+V, Alt+Tab i Home/End działają jak na PC. | *Ustawienia → Keyboard Manager → Dodaj* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Pomaga znaleźć kursor na dużym ekranie, podświetla kliknięcia, pokazuje celownik. | Naciśnij dwa razy **Ctrl** |
+| 📌 | **[Always On Top](#always-on-top)** | Trzyma okno nad innymi albo pokazuje jego podgląd na żywo w trybie obraz w obrazie. | Kliknij okno i naciśnij **Ctrl + Option + T** |
+| 🔜 | *Wkrótce* | **PowerRename** (zmiana nazw wielu plików naraz) i **Workspaces** (otwieranie zestawu aplikacji, każdej na swoim miejscu). | — |
+
+### Jedna aplikacja, wiele narzędzi
+
+- 🧰 **Wybierz narzędzia.** Każdy moduł włączysz lub wyłączysz w Ustawieniach, a wszystkie mieszkają pod jedną ikoną w pasku menu.
+- 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
+- 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
+- 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
+
+### Instalacja
+
+> Wymagania: macOS 14 Sonoma lub nowszy (Apple silicon albo Intel).
+
+Pobierz najnowszy plik `Tessellarium-x.y.z.zip` z [Releases](https://github.com/stelmach-systems/tessellarium/releases), rozpakuj go i przeciągnij **Tessellarium.app** do Aplikacji. Aplikacja jest podpisana, ale nie notaryzowana przez Apple, więc za pierwszym razem kliknij ją prawym przyciskiem i wybierz **Otwórz** (albo Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**). Wolisz zbudować ją sam? To dwie minuty:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe → Prywatność i ochrona → Dostępność → Tessellarium*. macOS wymaga tego od każdej aplikacji, która przesuwa okna innych programów.
+
+### Zones
+
 macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub ultraszerokim monitorze to za mało: chcesz trzech, czterech albo pięciu obszarów, szerokiego pośrodku i węższych po bokach. Tessellarium pozwala raz narysować takie obszary (**strefy**), a potem błyskawicznie wrzucać do nich okna.
 
-Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włączyć albo wyłączyć. **Zones** układa okna, **Keyboard Manager** zmienia działanie klawiszy i skrótów (na przykład tak, żeby Ctrl+C kopiował jak w Windowsie), **Mouse Utilities** pomaga znaleźć kursor i pokazać kliknięcia, a **Always On Top** (nowość w 1.3) trzyma wybrane okno na widoku. Kolejne moduły są w drodze.
-
 <img src="../../docs/assets/how-it-works.svg" alt="Przytrzymaj Shift podczas przeciągania okna: pojawiają się szklane strefy, a okno wskakuje do podświetlonej" width="100%">
-
-### Co potrafi
 
 - 🪟 **Przyciąganie przeciągnięciem.** Przytrzymaj **⇧ Shift** i przeciągnij okno za pasek tytułu. Pojawią się strefy; puść okno nad jedną z nich, a wypełni ją.
 - 🧩 **Kilka stref naraz.** Przytrzymaj dodatkowo **⌘ Command** i przejedź przez strefy albo upuść okno w przerwie między dwiema strefami.
 - ⌨️ **Klawiatura.** Przenoś, rozciągaj i powiększaj okna bez dotykania myszy.
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
-- ⌨️ **Keyboard Manager.** Przemapuj dowolny klawisz lub skrót, wszędzie albo tylko w wybranych aplikacjach. Gotowe szablony: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+strzałki, Alt+Tab, Alt+F4, klawisz Win otwierający Spotlight), zamiana Ctrl ↔ ⌘, klawiatura PC przy Macu oraz nawigacja w tekście dla programistów. Terminale i maszyny wirtualne zostają po macowemu.
-- 🖱️ **Mouse Utilities.** Znajdź kursor na dużym ekranie (dwa razy Ctrl), pokazuj kolorowy krąg przy każdym kliknięciu i rysuj celownik przez kursor. Przydaje się przy prezentacjach i nagrywaniu ekranu.
-- 📌 **Always On Top.** Przypnij dowolne okno nad innymi (Ctrl + Option + T) albo pokaż jego podgląd na żywo w trybie obraz w obrazie nad wszystkim (Ctrl + Option + Shift + T).
-- 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
-- 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
-- 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
 
 <img src="../../docs/assets/layouts.svg" alt="Wbudowane szablony: fokus w centrum, trzy kolumny, centrum z bokami, cztery kolumny, siatka" width="100%">
 
@@ -94,21 +120,6 @@ Miej okno na widoku, gdy pracujesz w innych: rozmowę wideo, czat, notatki, log 
 ### Aktualizacje
 
 Raz dziennie Tessellarium anonimowo pyta GitHub Releases, czy jest nowsza wersja. Gdy jest, na ikonie w pasku menu pojawia się kropka, w menu widać, co się zmieniło, z przyciskami **Pobierz** i **Pomiń tę wersję**, a macOS pokazuje jedno powiadomienie na każdą wersję. Nic nie pobiera się ani nie instaluje samo: **Pobierz** otwiera stronę wydania, a Ty podmieniasz aplikację w folderze Aplikacje. Ustawienia i układy zostają. Codzienne sprawdzanie i powiadomienie wyłączysz, a ręcznie sprawdzisz przyciskiem **Sprawdź teraz**, w *Ustawienia → Ogólne → Aktualizacje*.
-
-### Instalacja
-
-> Wymagania: macOS 14 Sonoma lub nowszy (Apple silicon albo Intel).
-
-Pobierz najnowszy plik `Tessellarium-x.y.z.zip` z [Releases](https://github.com/stelmach-systems/tessellarium/releases), rozpakuj go i przeciągnij **Tessellarium.app** do Aplikacji. Aplikacja jest podpisana, ale nie notaryzowana przez Apple, więc za pierwszym razem kliknij ją prawym przyciskiem i wybierz **Otwórz** (albo Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**). Wolisz zbudować ją sam? To dwie minuty:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe → Prywatność i ochrona → Dostępność → Tessellarium*. macOS wymaga tego od każdej aplikacji, która przesuwa okna innych programów.
 
 ### Skróty klawiszowe
 

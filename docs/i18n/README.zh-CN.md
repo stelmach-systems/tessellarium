@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium:macOS 自定义窗口区域" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top" width="100%">
 
 # Tessellarium
 
@@ -22,25 +22,51 @@
 
 ### Tessellarium 是什么?
 
+Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶。
+
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities 和 Always On Top,接下来是 PowerRename 和 Workspaces" width="100%">
+
+| | 模块 | 作用 | 试一试 |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | 把任何显示器(尤其是带鱼屏)分成你自己的分区,并把窗口放进去。 | 按住 **Shift** 拖动窗口 |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 重新映射按键和快捷键。**Windows → Mac** 模板让 Ctrl+C、Ctrl+V、Alt+Tab 和 Home/End 像在 PC 上一样工作。 | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 在大屏幕上找到指针、高亮点击、显示十字准线。 | 按两次 **Ctrl** |
+| 📌 | **[Always On Top](#always-on-top)** | 让窗口保持在其他窗口之上,或浮动显示它的画中画实时预览。 | 点击窗口,然后按 **Ctrl + Option + T** |
+| 🔜 | *即将推出* | **PowerRename**(批量重命名文件)和 **Workspaces**(一次打开一组应用,各就各位)。 | — |
+
+### 一个应用,多种工具
+
+- 🧰 **按需选择工具。** 每个模块都可以在设置中开关,全部集中在一个菜单栏图标下。
+- 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
+- 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
+- 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
+
+### 安装
+
+> 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
+
+从 [Releases](https://github.com/stelmach-systems/tessellarium/releases) 下载最新的 `Tessellarium-x.y.z.zip`,解压后把 **Tessellarium.app** 拖到“应用程序”。应用已签名但未经 Apple 公证,首次打开请右键点按并选择 **打开**(或前往 系统设置 → 隐私与安全性 → **仍要打开**)。想自己构建?只需两分钟:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+首次启动时请允许**辅助功能**权限:*系统设置 → 隐私与安全性 → 辅助功能 → Tessellarium*。macOS 要求所有移动其他应用窗口的应用获得此权限。
+
+### Zones
+
 macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器或带鱼屏上这远远不够:你需要三个、四个甚至五个区域,中间一个宽的,两侧几个窄的。Tessellarium 让你只需画一次这些区域(**区域/Zones**),之后就能瞬间把窗口放进去。
 
-Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones** 负责排列窗口,**Keyboard Manager** 改变按键和快捷键的作用(例如让 Ctrl+C 像在 Windows 上一样复制),**Mouse Utilities** 帮你找到指针并显示点击,**Always On Top**(1.3 新增)让你选定的窗口一直可见。更多模块正在路上。
-
 <img src="../../docs/assets/how-it-works.svg" alt="拖动窗口时按住 Shift:出现玻璃质感的区域,窗口吸附到高亮区域" width="100%">
-
-### 功能
 
 - 🪟 **拖动吸附。** 按住 **⇧ Shift** 拖动窗口标题栏,区域随即出现;在某个区域上松开,窗口就会填满它。
 - 🧩 **跨越多个区域。** 再按住 **⌘ Command** 划过多个区域,或者把窗口放到两个区域之间的空隙。
 - ⌨️ **键盘操作。** 不碰鼠标即可移动、拉伸和最大化窗口。
 - 🎨 **自定义布局。** 列、行、网格、宽大的专注区,或完全自由的画布。可以移动和调整区域大小,边缘会相互吸附。
 - 🖥️ **每台显示器一个布局。** 带鱼屏用三列,笔记本屏幕用左右两半。在菜单栏一键切换。
-- ⌨️ **Keyboard Manager。** 重新映射任意按键或快捷键,可全局生效,也可只在指定应用中生效。现成模板:**Windows → Mac**(Ctrl+C/V/X/Z、Home/End、Ctrl+方向键、Alt+Tab、Alt+F4、Win 键打开 Spotlight)、Ctrl ↔ ⌘ 互换、在 Mac 上使用 PC 键盘,以及面向开发者的文本导航。终端和虚拟机保持 Mac 键位。
-- 🖱️ **Mouse Utilities。** 在大屏幕上找到指针(按两次 Ctrl),每次点击显示彩色圆环,并绘制穿过指针的十字准线。适合演示和录屏。
-- 📌 **Always On Top。** 把任意窗口固定在其他窗口之上(Ctrl + Option + T),或让它的画中画实时预览浮在一切之上(Ctrl + Option + Shift + T)。
-- 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
-- 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
-- 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
 
 <img src="../../docs/assets/layouts.svg" alt="内置模板:居中专注、三列、中间加分割两侧、四列、网格" width="100%">
 
@@ -94,21 +120,6 @@ Find my mouse 默认开启(按两次 Ctrl);点击高亮和十字准线默认关�
 ### 更新
 
 Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。有新版本时,菜单栏图标上会出现一个圆点,菜单中显示更新内容以及 **Download** 和 **Skip this version** 按钮,每个版本会收到一次 macOS 通知。不会自动下载或安装:**Download** 会打开发布页面,由你替换“应用程序”文件夹中的应用。设置和布局都会保留。可在 *Settings → General → Updates* 中关闭每日检查或通知,或点击 **Check now** 手动检查。
-
-### 安装
-
-> 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
-
-从 [Releases](https://github.com/stelmach-systems/tessellarium/releases) 下载最新的 `Tessellarium-x.y.z.zip`,解压后把 **Tessellarium.app** 拖到“应用程序”。应用已签名但未经 Apple 公证,首次打开请右键点按并选择 **打开**(或前往 系统设置 → 隐私与安全性 → **仍要打开**)。想自己构建?只需两分钟:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-首次启动时请允许**辅助功能**权限:*系统设置 → 隐私与安全性 → 辅助功能 → Tessellarium*。macOS 要求所有移动其他应用窗口的应用获得此权限。
 
 ### 键盘快捷键
 
