@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename、Workspaces" width="100%">
 
 # Tessellarium
 
-**PowerToys 风格的免费 macOS 工具:适合大显示器和带鱼屏的窗口分区、在 Mac 上使用 Windows 快捷键、鼠标小工具、始终置顶的窗口以及批量重命名文件。**
+**PowerToys 风格的免费 macOS 工具:适合大显示器和带鱼屏的窗口分区、在 Mac 上使用 Windows 快捷键、鼠标小工具、始终置顶的窗口、批量重命名文件以及应用工作区。**
 
 免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
 
@@ -12,7 +12,7 @@
 
 [面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
 
-**1.4.0 新功能：** ✏️ PowerRename:用查找替换、正则表达式、编号和实时预览一次重命名大量文件。在访达中选中文件,按 Ctrl + Option + R。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [更新日志](../../CHANGELOG.md)
+**1.5.0 新功能：** 🗂️ Workspaces:保存你工作用的应用和它们窗口的位置,然后用 Ctrl + Option + Shift + 1…9 把整组应用打开到各自的分区。至此,计划中的六个工具全部到齐。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.5.0) · [更新日志](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@
 
 ### Tessellarium 是什么?
 
-Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶、一次重命名大量文件。
+Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶、一次重命名大量文件,以及用一个快捷键打开一整组应用,各就各位。
 
-<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities、Always On Top 和 PowerRename,接下来是 Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename 和 Workspaces" width="100%">
 
 | | 模块 | 作用 | 试一试 |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的�
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 在大屏幕上找到指针、高亮点击、显示十字准线。 | 按两次 **Ctrl** |
 | 📌 | **[Always On Top](#always-on-top)** | 让窗口保持在其他窗口之上,或浮动显示它的画中画实时预览。 | 点击窗口,然后按 **Ctrl + Option + T** |
 | ✏️ | **[PowerRename](#powerrename)** | 一次重命名大量文件:查找替换、正则表达式、编号、大小写,带实时预览和撤销。 | 在访达中选中文件,然后按 **Ctrl + Option + R** |
-| 🔜 | *即将推出* | **Workspaces**(一次打开一组应用,各就各位)。 | — |
+| 🗂️ | **[Workspaces](#workspaces)** | 保存一组应用和它们窗口的位置,之后用一个快捷键把它们全部打开到各自的分区。 | 菜单 → **Save current windows as a workspace**,然后按 **Ctrl + Option + Shift + 1** |
 
 ### 一个应用,多种工具
 
@@ -139,6 +139,20 @@ Find my mouse 默认开启(按两次 Ctrl);点击高亮和十字准线默认关�
 - **实时预览。** 每一行显示当前名称和新名称。会冲突或 macOS 不接受的名称会被标出并跳过,因此绝不会覆盖任何东西。
 - **安全重命名与撤销。** 每个文件先改成临时名称,再改成最终名称,所以互换(a → b、b → a)和只改大小写(photo.JPG → photo.jpg)都能成功。**Undo** 可还原上一次重命名。
 
+### Workspaces
+
+把某类工作要用的应用(例如编辑器、浏览器和聊天工具)连同每个窗口所在的显示器和分区一起保存。以后一个快捷键就能打开没运行的应用,并把每个窗口放回原处。
+
+**使用方法**
+
+1. 按你喜欢的方式摆好窗口,最好放进分区。
+2. 在 Tessellarium 菜单中点击 **Save current windows as a workspace**(或在 *Settings → Workspaces* 中点击 **Save current windows**)。对每个可见的应用,Tessellarium 会记住它最前面的窗口:所在显示器、占用的一个或多个分区(不在分区中则记位置),以及每台显示器的分区布局。
+3. 之后按 **Ctrl + Option + Shift + 1…9**(PC 键盘:Ctrl + Alt + Shift + 1…9),或在菜单中选择工作区。未运行的应用会启动,隐藏和最小化的窗口会回来,每个窗口都会移到自己的分区。
+
+- **在 *Settings → Workspaces* 中编辑:** 重命名、上移或下移(列表中的位置就是编号 1…9)、**Add app…**、为每个应用选择位置(某个分区、**Custom position** 或 **Where the app opens it**)、**Replace with current windows** 或删除。
+- **每个工作区的选项:** **Set zone layouts** 还会把每台显示器切换到保存的分区布局;**Hide other apps** 会隐藏不属于该工作区的所有应用。
+- **显示器不同?** 如果保存的显示器没有连接,它的窗口会放到从左到右相同位置的显示器上。快捷键可在 *Settings → Workspaces* 中关闭。
+
 ### 更新
 
 Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。有新版本时,菜单栏图标上会出现一个圆点,菜单中显示更新内容以及 **Download** 和 **Skip this version** 按钮,每个版本会收到一次 macOS 通知。不会自动下载或安装:**Download** 会打开发布页面,由你替换“应用程序”文件夹中的应用。设置和布局都会保留。可在 *Settings → General → Updates* 中关闭每日检查或通知,或点击 **Check now** 手动检查。
@@ -174,6 +188,7 @@ Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。�
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 将点击的窗口置顶 / 取消置顶(Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 窗口实时预览,位于一切之上 |
 | ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | 重命名在访达中选中的文件(PowerRename) |
+| ⌃ ⌥ ⇧ 1…9<br><sub>Control + Option + Shift + 1…9 · PC: Ctrl + Alt + Shift + 1…9</sub> | 打开工作区 1…9(Workspaces) |
 
 拖动用的按键可在 *设置 → Zones* 中修改。
 
@@ -183,7 +198,7 @@ Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。�
 
 ### 架构
 
-<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager、Mouse Utilities、Always On Top 和 PowerRename 模块及未来的模块" width="100%">
+<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename 和 Workspaces 模块及未来的模块" width="100%">
 
 Tessellarium 是用 **Swift 5.9、SwiftUI 和 AppKit** 编写的原生菜单栏应用,以 Swift Package 形式构建。它被设计为一套工具:每个工具都是一个接入公共核心(设置、权限、快捷键、UI 组件)的**模块**。
 
@@ -202,8 +217,10 @@ Sources/Tessellarium
 │                   click-through overlays, settings
 ├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
 │                   LivePreview (ScreenCaptureKit), settings
-└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
-                    rename window, Finder Service
+├── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+│                   rename window, Finder Service
+└── Modules/Workspaces/ WorkspacePlanner (pure), capture, WorkspaceRunner
+                    (launch, unhide, place into zones), settings
 ```
 
 **Keyboard Manager 的工作原理**
@@ -221,6 +238,10 @@ macOS 没有提供修改其他应用窗口层级的公开 API。因此 **On top*
 **PowerRename 的工作原理**
 
 纯逻辑、带单元测试的 `RenameEngine` 计算每个新名称(查找替换或 `NSRegularExpression`、`{n}` 计数器、大小写、文件名与扩展名分离),并按文件夹检查冲突。应用分两步:每一项先改成隐藏的临时名称,再改成最终名称,并从最深的路径开始,这样重命名文件夹不会破坏其中的路径;出错时会改回原名。访达中的选择通过一个小的 Apple Event(自动化权限)获取,服务在 `Info.plist`(`NSServices`)中声明。
+
+**Workspaces 的工作原理**
+
+保存时,Tessellarium 通过辅助功能 API 读取每个运行中应用最前面的标准窗口,并把它的边框转换为位置:它在当前 Zones 布局中占用的分区,或相对于屏幕可见区域的位置。纯逻辑、带单元测试的 `WorkspacePlanner` 负责这个匹配并选择目标显示器(已保存的 ID,否则从左到右相同序号,否则第一台)。`WorkspaceRunner` 用 `NSWorkspace` 启动缺少的应用并取消隐藏,最多等待 10 秒出现窗口,把它从程序坞恢复,再用 `AXUIElement` 设置边框,与 Zones 吸附窗口的方式相同。工作区和其他设置保存在同一个 JSON 中。
 
 **Zones 的工作原理**
 
@@ -268,7 +289,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 105 个单元测试和性能测试 |
+| 测试 | 115 个单元测试和性能测试 |
 
 ### 隐私与安全
 
@@ -279,6 +300,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Mouse Utilities 不需要额外权限。效果不拦截点击,只显示在你的屏幕上,不记录任何内容。
 - Always On Top:实时预览只为在你的屏幕上显示你选的那个窗口而使用录屏权限,不保存也不发送任何内容。**On top** 模式只需要辅助功能权限。
 - PowerRename 只重命名你添加的文件,并会先显示每个新名称。为读取访达中的选择,它会请求一次针对访达的 **自动化** 权限(*系统设置 → 隐私与安全性 → 自动化*)。
+- Workspaces 使用与 Zones 相同的辅助功能权限。工作区只保存应用 ID 和名称、显示器 ID 以及窗口位置,存放在你本地的设置文件中。
 
 ### 参与贡献
 
@@ -341,6 +363,12 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 
 **有支持正则表达式和编号的 macOS 版 PowerRename 吗?**  
 有。Tessellarium 的 PowerRename 支持带分组($1、$2)的正则表达式、可设起始值/步长/位数的 `{n}` 编号、大小写转换以及只改文件名或只改扩展名,并提供会跳过冲突的实时预览。
+
+**如何在 Mac 上用一个快捷键打开一组应用?**  
+摆好窗口后,在 Tessellarium 菜单中点击 **Save current windows as a workspace**。按 Ctrl + Option + Shift + 1(PC 键盘:Ctrl + Alt + Shift + 1)打开第一个工作区:缺少的应用会启动,每个窗口都会回到自己的分区。
+
+**有 macOS 版的 PowerToys Workspaces 吗?**  
+有。Tessellarium 的 Workspaces 模块会把应用连同显示器和分区一起保存,并用一个快捷键恢复(最多九个工作区)。它与 Zones 布局配合使用,缺少显示器时也能妥善处理。
 
 ---
 

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename, Workspaces" width="100%">
 
 # Tessellarium
 
-**PowerToys 스타일의 무료 macOS 도구: 큰 모니터와 울트라와이드를 위한 창 영역, Mac에서 쓰는 Windows 단축키, 마우스 도우미, 항상 위에 있는 창, 파일 일괄 이름 바꾸기.**
+**PowerToys 스타일의 무료 macOS 도구: 큰 모니터와 울트라와이드를 위한 창 영역, Mac에서 쓰는 Windows 단축키, 마우스 도우미, 항상 위에 있는 창, 파일 일괄 이름 바꾸기, 앱 작업 공간.**
 
 무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
 
@@ -12,7 +12,7 @@
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
 
-**1.4.0 새 기능:** ✏️ PowerRename: 찾아 바꾸기, 정규 표현식, 번호 매기기, 실시간 미리 보기로 여러 파일의 이름을 한 번에 바꿉니다. Finder에서 파일을 선택하고 Ctrl + Option + R을 누르세요. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [변경 기록](../../CHANGELOG.md)
+**1.5.0 새 기능:** 🗂️ Workspaces: 작업에 쓰는 앱과 창 위치를 저장하고, Ctrl + Option + Shift + 1…9로 묶음 전체를 영역에 엽니다. 이로써 계획한 여섯 가지 도구가 모두 갖춰졌습니다. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.5.0) · [변경 기록](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@
 
 ### Tessellarium란?
 
-Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 두고, 여러 파일의 이름을 한 번에 바꿀 수 있습니다.
+Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 두고, 여러 파일의 이름을 한 번에 바꾸고, 단축키 하나로 앱 묶음 전체를 각자 자리에 열 수 있습니다.
 
-<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename. 다음은 Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename, Workspaces" width="100%">
 
 | | 모듈 | 하는 일 | 사용해 보기 |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무�
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 큰 화면에서 포인터를 찾고, 클릭을 강조하고, 십자선을 보여 줍니다. | **Ctrl** 두 번 누르기 |
 | 📌 | **[Always On Top](#always-on-top)** | 창을 다른 창 위에 두거나 PIP 라이브 미리 보기를 띄웁니다. | 창을 클릭하고 **Ctrl + Option + T** |
 | ✏️ | **[PowerRename](#powerrename)** | 여러 파일의 이름을 한 번에 바꿉니다: 찾아 바꾸기, 정규 표현식, 번호 매기기, 대소문자, 실시간 미리 보기와 실행 취소. | Finder에서 파일을 선택한 뒤 **Ctrl + Option + R** |
-| 🔜 | *곧 출시* | **Workspaces**(앱 묶음을 각자 자리에 열기). | — |
+| 🗂️ | **[Workspaces](#workspaces)** | 앱 묶음과 창 위치를 저장하고, 단축키 하나로 모두 각자의 영역에 엽니다. | 메뉴 → **Save current windows as a workspace**, 그다음 **Ctrl + Option + Shift + 1** |
 
 ### 앱 하나, 여러 도구
 
@@ -139,6 +139,20 @@ Find my mouse는 처음부터 켜져 있습니다(Ctrl 두 번). 클릭 강조�
 - **실시간 미리 보기.** 각 행에 현재 이름과 새 이름이 표시됩니다. 겹치거나 macOS가 허용하지 않는 이름은 표시되고 건너뛰므로 아무것도 덮어쓰지 않습니다.
 - **안전한 이름 바꾸기와 실행 취소.** 각 파일은 먼저 임시 이름을 거쳐 최종 이름이 되므로 맞바꾸기(a → b, b → a)와 대소문자만 바꾸기(photo.JPG → photo.jpg)도 됩니다. **Undo**로 마지막 이름 바꾸기를 되돌립니다.
 
+### Workspaces
+
+편집기, 브라우저, 채팅처럼 한 가지 작업에 쓰는 앱을 각 창의 모니터와 영역과 함께 저장하세요. 나중에 단축키 하나로 실행되지 않은 앱을 열고 모든 창을 제자리로 돌려놓습니다.
+
+**사용 방법**
+
+1. 창을 원하는 대로 배치합니다. Zones 영역에 넣는 것이 가장 좋습니다.
+2. Tessellarium 메뉴에서 **Save current windows as a workspace**를 클릭합니다(*Settings → Workspaces*의 **Save current windows**도 가능). 보이는 앱마다 맨 앞 창의 모니터, 차지한 영역(영역에 없으면 위치), 각 모니터의 영역 레이아웃을 기억합니다.
+3. 나중에 **Ctrl + Option + Shift + 1…9**(PC 키보드: Ctrl + Alt + Shift + 1…9)를 누르거나 메뉴에서 작업 공간을 고릅니다. 실행되지 않은 앱이 열리고, 숨겨지거나 최소화된 창이 돌아오며, 모든 창이 제 영역으로 이동합니다.
+
+- **편집(*Settings → Workspaces*):** 이름 바꾸기, 위아래로 옮기기(목록 순서가 번호 1…9), **Add app…**, 앱마다 위치 선택(영역, **Custom position** 또는 **Where the app opens it**), **Replace with current windows**, 삭제.
+- **작업 공간별 옵션:** **Set zone layouts**는 각 모니터를 저장한 영역 레이아웃으로도 바꿉니다. **Hide other apps**는 작업 공간에 없는 앱을 모두 숨깁니다.
+- **모니터 구성이 다르다면?** 저장한 모니터가 연결되어 있지 않으면 그 창은 왼쪽에서 오른쪽으로 같은 위치에 있는 모니터로 갑니다. 단축키는 *Settings → Workspaces*에서 끌 수 있습니다.
+
 ### 업데이트
 
 Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 있는지 묻습니다. 새 버전이 있으면 메뉴 막대 아이콘에 점이 표시되고, 메뉴에 변경 사항과 **Download**, **Skip this version** 버튼이 나타나며, 버전마다 macOS 알림이 한 번 옵니다. 자동으로 내려받거나 설치하지 않습니다. **Download**를 누르면 릴리스 페이지가 열리고, 응용 프로그램 폴더의 앱을 직접 교체하면 됩니다. 설정과 레이아웃은 그대로 유지됩니다. 매일 확인과 알림을 끄거나 **Check now**로 직접 확인하려면 *Settings → General → Updates*로 가세요.
@@ -174,6 +188,7 @@ Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 클릭한 창을 맨 위에 고정 / 해제(Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 모든 것 위에 창 라이브 미리 보기 |
 | ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | Finder에서 선택한 파일 이름 바꾸기(PowerRename) |
+| ⌃ ⌥ ⇧ 1…9<br><sub>Control + Option + Shift + 1…9 · PC: Ctrl + Alt + Shift + 1…9</sub> | 작업 공간 1…9 열기(Workspaces) |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -183,7 +198,7 @@ Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 
 
 ### 아키텍처
 
-<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename 모듈과 향후 모듈" width="100%">
+<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename, Workspaces 모듈과 향후 모듈" width="100%">
 
 Tessellarium는 **Swift 5.9, SwiftUI, AppKit**으로 만든 네이티브 메뉴 막대 앱이며 Swift Package로 빌드됩니다. 도구 모음으로 설계되어, 각 도구는 공통 코어(설정, 권한, 단축키, UI 키트)에 연결되는 **모듈**입니다.
 
@@ -202,8 +217,10 @@ Sources/Tessellarium
 │                   click-through overlays, settings
 ├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
 │                   LivePreview (ScreenCaptureKit), settings
-└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
-                    rename window, Finder Service
+├── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+│                   rename window, Finder Service
+└── Modules/Workspaces/ WorkspacePlanner (pure), capture, WorkspaceRunner
+                    (launch, unhide, place into zones), settings
 ```
 
 **Keyboard Manager의 동작 방식**
@@ -221,6 +238,10 @@ macOS는 다른 앱 창의 레벨을 바꾸는 공개 API를 제공하지 않습
 **PowerRename 작동 방식**
 
 단위 테스트를 거친 순수 로직 `RenameEngine`이 새 이름을 각각 계산하고(찾아 바꾸기 또는 `NSRegularExpression`, `{n}` 카운터, 대소문자, 이름과 확장자 분리) 폴더별로 충돌을 확인합니다. 적용은 두 단계입니다. 각 항목은 먼저 숨겨진 임시 이름으로, 그다음 최종 이름으로 바뀌며, 가장 깊은 경로부터 처리하므로 폴더 이름을 바꿔도 그 안의 경로가 깨지지 않습니다. 실패하면 원래 이름으로 되돌립니다. Finder 선택은 작은 Apple Event(자동화 권한)로 가져오고, 서비스는 `Info.plist`(`NSServices`)에 선언되어 있습니다.
+
+**Workspaces 작동 방식**
+
+저장할 때 Tessellarium은 손쉬운 사용 API로 실행 중인 각 앱의 맨 앞 표준 창을 읽고, 그 프레임을 배치로 바꿉니다. 현재 Zones 레이아웃에서 차지한 영역이거나, 화면의 보이는 영역에 대한 상대 위치입니다. 단위 테스트를 거친 순수 로직 `WorkspacePlanner`가 이 매칭과 대상 모니터 선택(저장한 ID, 없으면 왼쪽부터 같은 순서, 없으면 첫 번째)을 맡습니다. `WorkspaceRunner`는 없는 앱을 `NSWorkspace`로 실행해 표시하고, 창을 최대 10초 기다린 뒤 Dock에서 되살리고 `AXUIElement`로 프레임을 설정합니다. Zones가 창을 맞추는 방식과 같습니다. 작업 공간은 다른 설정과 같은 JSON에 저장됩니다.
 
 **Zones의 동작 방식**
 
@@ -268,7 +289,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
 | 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
 | 앱 코드의 누수(`leaks --atExit`) | 0 |
-| 테스트 | 단위 및 성능 테스트 105개 |
+| 테스트 | 단위 및 성능 테스트 115개 |
 
 ### 개인정보 보호 및 보안
 
@@ -279,6 +300,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Mouse Utilities는 추가 권한이 필요 없습니다. 효과는 클릭을 통과시키고, 내 화면에만 보이며, 아무것도 기록하지 않습니다.
 - Always On Top: 라이브 미리 보기는 선택한 창 하나를 내 화면에 보여 주기 위해서만 화면 기록 권한을 사용합니다. 아무것도 저장하거나 전송하지 않습니다. **On top** 모드는 손쉬운 사용 권한만 필요합니다.
 - PowerRename은 직접 추가한 파일만 이름을 바꾸고, 바꾸기 전에 새 이름을 모두 보여 줍니다. Finder 선택을 읽기 위해 Finder에 대한 **자동화** 권한을 한 번 요청합니다(*시스템 설정 → 개인정보 보호 및 보안 → 자동화*).
+- Workspaces는 Zones와 같은 손쉬운 사용 권한을 씁니다. 작업 공간에는 앱 ID와 이름, 모니터 ID, 창 위치만 로컬 설정 파일에 저장됩니다.
 
 ### 기여하기
 
@@ -341,6 +363,12 @@ Finder에서 파일을 선택하고 Ctrl + Option + R(PC 키보드: Ctrl + Alt +
 
 **정규 표현식과 번호 매기기를 지원하는 macOS용 PowerRename이 있나요?**  
 네. Tessellarium의 PowerRename은 그룹($1, $2)이 있는 정규 표현식, 시작 값·간격·자릿수를 고르는 `{n}` 번호 매기기, 대소문자 변환, 이름만 또는 확장자만 바꾸기를 지원하며, 충돌을 건너뛰는 실시간 미리 보기를 제공합니다.
+
+**Mac에서 단축키 하나로 앱 묶음을 열려면?**  
+창을 배치한 뒤 Tessellarium 메뉴에서 **Save current windows as a workspace**를 클릭하세요. Ctrl + Option + Shift + 1(PC 키보드: Ctrl + Alt + Shift + 1)을 누르면 첫 번째 작업 공간이 열리고, 없는 앱이 실행되며 모든 창이 제 영역으로 돌아갑니다.
+
+**macOS용 PowerToys Workspaces가 있나요?**  
+네. Tessellarium의 Workspaces 모듈은 앱을 모니터, 영역과 함께 저장하고 단축키 하나로 복원합니다(최대 아홉 개). Zones 레이아웃과 함께 작동하며 모니터가 부족해도 알맞게 배치합니다.
 
 ---
 
