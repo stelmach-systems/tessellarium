@@ -2,7 +2,7 @@
 
 All notable changes to Tessellarium are listed here. Versions follow [Semantic Versioning](https://semver.org/). Downloads are on the [Releases](https://github.com/stelmach-systems/tessellarium/releases) page.
 
-## 1.4.0
+## 1.4.0 (2026-12-15)
 
 ### Added
 
