@@ -332,14 +332,21 @@ private struct RuleRow: View {
                     .lineLimit(1)
             }
             Spacer()
-            Button(action: onEdit) { Image(systemName: "pencil") }
-                .buttonStyle(.borderless)
-                .help(L("Edytuj", "Edit"))
+            if isEditable {
+                Button(action: onEdit) { Image(systemName: "pencil") }
+                    .buttonStyle(.borderless)
+                    .help(L("Edytuj", "Edit"))
+            }
             Button(action: onDelete) { Image(systemName: "trash") }
                 .buttonStyle(.borderless)
                 .help(L("Usuń", "Delete"))
         }
         .opacity(rule.enabled ? 1 : 0.5)
+    }
+
+    private var isEditable: Bool {
+        if case .shortcutModifier = rule.kind { return false }
+        return true
     }
 
     private var isSwap: Bool {
@@ -650,6 +657,8 @@ struct RuleEditorView: View {
             swapA = a
             swapB = b
             side = s
+        case .shortcutModifier:
+            break // made by templates only; can be switched off or deleted, not edited
         }
     }
 

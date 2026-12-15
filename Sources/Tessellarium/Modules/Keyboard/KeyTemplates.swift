@@ -9,13 +9,27 @@ struct KeyTemplate: Identifiable {
     let symbol: String
     let rules: [KeyRule]
     let excludedApps: [AppRef]
+    var revision = 1
+
+    init(id: String, name: LocalizedText, summary: LocalizedText, symbol: String,
+         rules: [KeyRule], revision: Int = 1, excludedApps: [AppRef]) {
+        self.id = id
+        self.name = name
+        self.summary = summary
+        self.symbol = symbol
+        self.rules = rules
+        self.revision = revision
+        self.excludedApps = excludedApps
+    }
 
     func makeGroup() -> KeyRuleGroup {
-        KeyRuleGroup(name: name, summary: summary, templateID: id, rules: rules.map { rule in
+        var group = KeyRuleGroup(name: name, summary: summary, templateID: id, rules: rules.map { rule in
             var copy = rule
             copy.id = UUID()
             return copy
         }, excludedApps: excludedApps)
+        group.templateRevision = revision
+        return group
     }
 }
 
@@ -53,10 +67,29 @@ enum KeyTemplates {
         KeyRule(.remap(from: from, to: to), title: LocalizedText(pl, en), holdModifiers: hold)
     }
 
-    /// ⌃key → ⌘key, the core of "Windows shortcuts on a Mac".
-    private static func ctrlAsCommand(_ key: UInt16, _ pl: String, _ en: String, shift: Bool = false) -> KeyRule {
-        let extra: KeyModifiers = shift ? .shift : []
-        return remap(KeyCombo(key, extra.union(.control)), KeyCombo(key, extra.union(.command)), pl, en)
+    /// Ctrl + any letter or digit acts as ⌘ (Ctrl+R reloads, Ctrl+Shift+N opens a private window…).
+    /// Except H and Q: ⌘H hides and ⌘Q quits the app, which Ctrl+H / Ctrl+Q never do on Windows.
+    static var ctrlLettersAsCommand: KeyRule {
+        KeyRule(.shortcutModifier(from: .control, to: .command, except: [KeyCodes.h, KeyCodes.q]),
+                title: LocalizedText("Ctrl + litera działa jak Cmd (C, V, X, Z, A, S, F, R, T, W, N, L…)",
+                                     "Ctrl + letter works as Cmd (C, V, X, Z, A, S, F, R, T, W, N, L…)"))
+    }
+
+    /// Adds later template improvements to groups the user made from an older version.
+    /// Returns true when something changed.
+    @discardableResult
+    static func upgrade(_ groups: inout [KeyRuleGroup]) -> Bool {
+        var changed = false
+        for i in groups.indices where groups[i].templateID == windowsToMac.id && (groups[i].templateRevision ?? 1) < 2 {
+            let hasGeneral = groups[i].rules.contains { rule in
+                if case .shortcutModifier = rule.kind { return true }
+                return false
+            }
+            if !hasGeneral { groups[i].rules.insert(ctrlLettersAsCommand, at: 0) }
+            groups[i].templateRevision = 2
+            changed = true
+        }
+        return changed
     }
 
     /// Home/End, ⌃←/→ and ⌃⌫ behave as on Windows.
@@ -85,20 +118,8 @@ enum KeyTemplates {
     static var windowsToMac: KeyTemplate {
         let k = KeyCodes.self
         var rules: [KeyRule] = [
-            ctrlAsCommand(k.c, "Kopiuj", "Copy"),
-            ctrlAsCommand(k.v, "Wklej", "Paste"),
-            ctrlAsCommand(k.x, "Wytnij", "Cut"),
-            ctrlAsCommand(k.z, "Cofnij", "Undo"),
-            remap(KeyCombo(k.y, .control), KeyCombo(k.z, [.command, .shift]), "Ponów", "Redo"),
-            ctrlAsCommand(k.a, "Zaznacz wszystko", "Select all"),
-            ctrlAsCommand(k.s, "Zapisz", "Save"),
-            ctrlAsCommand(k.s, "Zapisz jako", "Save as", shift: true),
-            ctrlAsCommand(k.f, "Znajdź", "Find"),
-            ctrlAsCommand(k.n, "Nowy", "New"),
-            ctrlAsCommand(k.o, "Otwórz", "Open"),
-            ctrlAsCommand(k.p, "Drukuj", "Print"),
-            ctrlAsCommand(k.t, "Nowa karta", "New tab"),
-            ctrlAsCommand(k.w, "Zamknij kartę", "Close tab"),
+            ctrlLettersAsCommand,
+            remap(KeyCombo(k.y, .control), KeyCombo(k.z, [.command, .shift]), "Ctrl+Y: ponów", "Ctrl+Y: redo"),
         ]
         rules += textNavigationRules
         rules += [
@@ -117,6 +138,7 @@ enum KeyTemplates {
                 "Shortcuts as on Windows: Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab, Alt+F4, Win and Print Screen. Terminals and virtual machines keep the Mac layout."),
             symbol: "pc",
             rules: rules,
+            revision: 2,
             excludedApps: terminals + virtualMachines
         )
     }

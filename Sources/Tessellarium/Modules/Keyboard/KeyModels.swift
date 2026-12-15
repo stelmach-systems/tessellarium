@@ -217,6 +217,9 @@ enum KeyRuleKind: Codable, Hashable {
     case modifierTap(RemapModifierKey, to: KeyCombo)
     /// Two modifier keys trade places everywhere (e.g. ⌃ ↔ ⌘).
     case swap(RemapModifierKey, RemapModifierKey, side: ModifierSide)
+    /// `from` + any letter, digit or punctuation key (Shift allowed) acts as `to` + that key,
+    /// e.g. Ctrl+R → ⌘R. Keys in `except` are left alone. Exact remaps win over this.
+    case shortcutModifier(from: RemapModifierKey, to: RemapModifierKey, except: [UInt16])
 }
 
 struct KeyRule: Codable, Hashable, Identifiable {
@@ -239,6 +242,7 @@ struct KeyRule: Codable, Hashable, Identifiable {
         case let .remap(from, _): return from.display
         case let .modifierTap(key, _): return key.symbol + " " + L("sam", "alone")
         case let .swap(a, _, side): return a.symbol + sideSuffix(side)
+        case let .shortcutModifier(from, _, _): return from.symbol + L("Litera/cyfra", "Letter/digit")
         }
     }
 
@@ -247,6 +251,7 @@ struct KeyRule: Codable, Hashable, Identifiable {
         case let .remap(_, to): return to?.display ?? L("wyłączony", "off")
         case let .modifierTap(_, to): return to.display
         case let .swap(_, b, side): return b.symbol + sideSuffix(side)
+        case let .shortcutModifier(_, to, _): return to.symbol + L("Ta sama", "Same key")
         }
     }
 
@@ -278,6 +283,9 @@ struct KeyRuleGroup: Codable, Hashable, Identifiable {
     var excludedApps: [AppRef] = []
     /// When not empty, the group works only in these apps.
     var onlyApps: [AppRef] = []
+    /// Which version of its template the group was made from (nil = 1), so later
+    /// improvements to a template can be added to groups made earlier.
+    var templateRevision: Int?
 
     func applies(to bundleID: String?) -> Bool {
         guard enabled else { return false }
@@ -320,6 +328,8 @@ enum KeyCodes {
     static let left: UInt16 = 123, right: UInt16 = 124, down: UInt16 = 125, up: UInt16 = 126
 
     static let arrows: Set<UInt16> = [left, right, down, up]
+    /// Letters, digits and punctuation on the main block (not Return, Tab, Space or Delete).
+    static let typing: Set<UInt16> = Set((0 as UInt16)...47).subtracting([36]).union([50])
     static let navigation: Set<UInt16> = [home, end, pageUp, pageDown, forwardDelete, help]
     static let functionKeys: Set<UInt16> = [122, 120, 99, 118, 96, 97, 98, 100, 101, 109, 103, 111, 105, 107, 113, 106, 64, 79, 80, 90]
 

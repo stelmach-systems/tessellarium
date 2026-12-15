@@ -42,6 +42,8 @@ final class KeyboardModule: TessellariumModule, ObservableObject {
     func start() {
         guard !isRunning else { return }
         isRunning = true
+        var groups = store.settings.keyboard.groups
+        if KeyTemplates.upgrade(&groups) { store.settings.keyboard.groups = groups }
         updateFrontmost(NSWorkspace.shared.frontmostApplication)
 
         store.$settings
