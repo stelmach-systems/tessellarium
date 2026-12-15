@@ -29,7 +29,7 @@ scripts/build-app.sh release
 
 ZIP="build/Tessellarium-$VERSION.zip"
 rm -f "$ZIP"
-ditto -c -k --sequesterRsrc --keepParent build/Tessellarium.app "$ZIP"
+ditto -c -k --norsrc --noextattr --keepParent build/Tessellarium.app "$ZIP"
 echo "Packed: $ZIP"
 
 if [[ $PUBLISH -eq 1 ]]; then
