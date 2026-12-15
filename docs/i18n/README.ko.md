@@ -4,13 +4,15 @@
 
 # Tessellarium
 
-**macOS용 사용자 지정 창 영역. 어떤 모니터든, 특히 49인치 울트라와이드를 나만의 레이아웃으로 나누고 드래그 한 번이나 단축키 하나로 창을 배치하세요.**
+**PowerToys 스타일의 무료 macOS 도구. Zones는 49인치 울트라와이드를 비롯한 어떤 모니터든 나만의 레이아웃으로 나누고, 드래그나 단축키 한 번으로 창을 배치합니다. Keyboard Manager는 키를 다시 지정하고 Windows 단축키를 Mac으로 가져옵니다.**
 
 무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
 
 [English](../../README.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · **한국어**
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
+
+**1.1.0 새 기능:** ⌨️ Keyboard Manager — 키와 단축키 다시 매핑, 바로 쓰는 **Windows → Mac** 템플릿 포함. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [변경 기록](../../CHANGELOG.md)
 
 </div>
 
@@ -21,6 +23,8 @@
 ### Tessellarium란?
 
 macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니다. 하지만 큰 모니터나 울트라와이드에서는 부족합니다. 가운데에 넓은 영역, 양옆에 좁은 영역처럼 세 개, 네 개, 다섯 개의 영역이 필요하죠. Tessellarium로 이런 영역(**존**)을 한 번만 그려 두면 창을 즉시 넣을 수 있습니다.
+
+Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모듈입니다. **Zones**는 창을 배치하고, **Keyboard Manager**(1.1 신규)는 키와 단축키의 동작을 바꿉니다. 예를 들어 Ctrl+C가 Windows처럼 복사하도록 만들 수 있습니다. 더 많은 모듈이 준비 중입니다.
 
 <img src="../../docs/assets/how-it-works.svg" alt="창을 드래그할 때 Shift를 누르면 유리 질감의 존이 나타나고 창이 강조된 존에 맞춰집니다" width="100%">
 
@@ -37,6 +41,31 @@ macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니�
 - 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
 
 <img src="../../docs/assets/layouts.svg" alt="기본 템플릿: 가운데 집중, 세 열, 가운데와 분할된 양옆, 네 열, 그리드" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager는 모든 앱 또는 선택한 앱에서만 키와 단축키의 동작을 바꿉니다. 매일 Windows와 Mac을 오가는 사람이나 Mac에 PC 키보드를 연결해 쓰는 사람을 위한 기능입니다.
+
+**세 단계로 시작하기**
+
+1. *Settings → Keyboard Manager*를 열고 템플릿(예: **Windows → Mac**) 옆의 **Add**를 클릭합니다.
+2. **입력 모니터링**을 허용합니다: *시스템 설정 → 개인정보 보호 및 보안 → 입력 모니터링 → Tessellarium*. 권한이 허용되면 모듈이 자동으로 다시 시도합니다.
+3. 끝입니다. Ctrl+C로 복사하고, Home으로 줄 처음으로 가고, Alt+Tab으로 앱을 전환합니다.
+
+| 템플릿 | 하는 일 |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W가 ⌘처럼 동작하고, Home/End와 Ctrl+Home/End는 PC와 같으며, Ctrl+←/→는 단어 단위로 이동, Ctrl+Backspace는 단어 삭제, Alt+Tab은 앱 전환, Alt+F4는 창 닫기, Win 키 단독은 Spotlight, Print Screen과 Win+Shift+S는 스크린샷입니다. 터미널과 가상 머신은 Mac 배열을 유지합니다. |
+| **Swap ⌃ and ⌘** | Control과 Command를 클릭을 포함해 어디서나 맞바꿉니다. Ctrl을 PC처럼 쓰는 가장 간단한 방법입니다. |
+| **PC keyboard on a Mac** | 왼쪽 Alt와 Win을 맞바꿔 Mac 키보드처럼 ⌘가 스페이스 바 옆에 오게 합니다. 오른쪽 Alt(AltGr)는 그대로라 특수 문자는 전처럼 입력됩니다. |
+| **Developer: text navigation** | PC 방식의 텍스트 이동만: Home/End, Ctrl+Home/End, Ctrl+화살표, Ctrl+Backspace. ⌘ 단축키는 Mac 그대로입니다. |
+
+- **나만의 키 매핑.** **Custom remap**을 클릭해 누르는 키나 단축키를 녹화하고, 대신 보낼 키를 녹화하거나 키를 끕니다. 보조 키를 단독으로 눌렀을 때의 동작(⌘ 단독으로 Spotlight)이나 키보드 한쪽에서만 보조 키를 바꾸는 것도 가능합니다.
+- **앱별 예외.** 규칙 세트마다 *Off in*과 *Only in* 앱 목록이 있습니다. 목록에서 위에 있는 세트가 우선합니다.
+- **알아 두면 좋은 점.** 암호 입력란에서는 macOS가 보안 입력을 켜고 모든 앱에서 키보드를 숨기므로 매핑이 잠시 멈춥니다. Caps Lock, fn/🌐, Touch ID는 다시 지정할 수 없습니다. 규칙은 실제로 누른 물리 키에 적용됩니다.
+
+### 업데이트
+
+Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 있는지 묻습니다. 새 버전이 있으면 메뉴 막대 아이콘에 점이 표시되고, 메뉴에 변경 사항과 **Download**, **Skip this version** 버튼이 나타나며, 버전마다 macOS 알림이 한 번 옵니다. 자동으로 내려받거나 설치하지 않습니다. **Download**를 누르면 릴리스 페이지가 열리고, 응용 프로그램 폴더의 앱을 직접 교체하면 됩니다. 설정과 레이아웃은 그대로 유지됩니다. 매일 확인과 알림을 끄거나 **Check now**로 직접 확인하려면 *Settings → General → Updates*로 가세요.
 
 ### 설치
 
@@ -55,15 +84,27 @@ scripts/build-app.sh --install --run
 
 ### 키보드 단축키
 
+기호는 Mac 키 이름입니다. 각각의 뜻과 Windows(PC) 키보드에서 해당하는 키는 다음과 같습니다:
+
+| 기호 | Mac 키 | PC 키보드 |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+*PC keyboard on a Mac* 템플릿을 쓰면 왼쪽 Alt와 Win이 바뀌어 스페이스 바 옆 키가 ⌘가 됩니다.
+
 | 단축키 | 동작 |
 |---|---|
-| ⇧ + 드래그 | 존을 표시하고 창을 스냅 |
-| ⇧ ⌘ + 드래그 | 여러 존에 걸치기 |
-| ⌃ ⌥ ← / → | 이전 / 다음 존으로 이동(마지막 존 다음에는 다음 모니터로) |
-| ⌃ ⌥ ⇧ ← / → | 창을 옆 존까지 늘리기 |
-| ⌃ ⌥ 1 … 9 | 창을 1–9번 존에 배치 |
-| ⌃ ⌥ ↩ | 화면 전체 채우기 |
-| ⌃ ⌥ E | 레이아웃 편집기 열기 |
+| ⇧ Shift + 드래그 | 존을 표시하고 창을 스냅 |
+| ⇧ ⌘ + 드래그<br><sub>Shift + Command + 드래그 · PC: Shift + Win + 드래그</sub> | 여러 존에 걸치기 |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | 이전 / 다음 존으로 이동(마지막 존 다음에는 다음 모니터로) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | 창을 옆 존까지 늘리기 |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | 창을 1–9번 존에 배치 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 화면 전체 채우기 |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | 레이아웃 편집기 열기 |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -84,9 +125,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Keyboard Manager의 동작 방식**
+
+HID 수준의 활성 `CGEventTap`이 별도 스레드에서 실행되므로 메인 스레드가 바빠도 타이핑이 느려지지 않습니다. 모든 키 이벤트는 단위 테스트가 있는 순수 상태 기계인 `RemapCore`를 거칩니다. 규칙은 실제로 누른 물리 키와 일치하고, 다시 지정된 키는 `CGEvent(keyboardEventSource:)`로 새로 만들어져 문자도 새 키와 맞으며, 보조 키 교환은 어떤 규칙도 가져가지 않은 이벤트만 바꿉니다. 규칙은 앞쪽 앱별로 컴파일되므로 앱별 예외는 타이핑 중 비용이 없습니다. 암호 입력란에서는 macOS가 보안 입력을 켜고 모든 tap에서 키를 숨기므로 그곳에서는 매핑이 멈춥니다.
 
 **Zones의 동작 방식**
 
@@ -134,13 +181,14 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
 | 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
 | 앱 코드의 누수(`leaks --atExit`) | 0 |
-| 테스트 | 단위 및 성능 테스트 40개 |
+| 테스트 | 단위 및 성능 테스트 71개 |
 
 ### 개인정보 보호 및 보안
 
 - 분석과 원격 측정이 없습니다. 네트워크 연결은 새 버전 확인을 위한 하루 한 번의 익명 GitHub Releases 요청뿐이며, 설정에서 끌 수 있습니다.
 - 설정 파일: `~/Library/Application Support/Tessellarium/settings.json`.
 - 손쉬운 사용 권한은 창의 위치와 크기를 읽고 설정하는 데만 사용됩니다.
+- Keyboard Manager는 키 입력을 보기 위해 **입력 모니터링** 권한이 필요합니다. 키를 지나가는 순간에 바꿀 뿐이며, 입력한 내용을 저장하거나 기록하거나 전송하지 않습니다.
 
 ### 기여하기
 
@@ -151,7 +199,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ## FAQ
 
 **Mac에서 창을 사용자 지정 존에 스냅하려면?**  
-Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift를 누른 채 창을 드래그하세요. 레이아웃은 편집기(⌃⌥E)에서 고르거나 만들 수 있습니다.
+Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift를 누른 채 창을 드래그하세요. 레이아웃은 편집기(⌃⌥E = Control+Option+E)에서 고르거나 만들 수 있습니다.
 
 **macOS용 FancyZones 대안이 있나요?**  
 네. Tessellarium는 드래그 스냅과 여러 존 걸치기를 지원하는 사용자 지정 존 레이아웃이라는 같은 아이디어를 네이티브 무료 오픈 소스 Mac 앱으로 제공합니다.
@@ -163,10 +211,25 @@ Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift�
 모두 훌륭한 도구로, 주로 절반이나 3분의 1 같은 미리 정한 위치를 중심으로 만들어졌습니다. Tessellarium는 모니터별 나만의 존 레이아웃, 시각적 편집기, 드래그 앤 드롭 스냅을 중심으로 만들어졌으며, 이는 큰 화면과 울트라와이드에서 가장 중요합니다.
 
 **여러 모니터에서도 작동하나요?**  
-네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
+네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→ (Control+Option+←/→)는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
 
 **데이터를 수집하나요?**  
 아니요. 최신 버전 번호를 묻는 하루 한 번의 익명 GitHub 요청만 보내며, 이것도 끌 수 있습니다.
+
+**Mac에서 Windows 키보드 단축키를 쓰려면?**  
+Keyboard Manager에서 *Windows → Mac* 템플릿을 추가하세요. Ctrl+C/V/X/Z, Home/End, Ctrl+화살표, Alt+Tab, Alt+F4가 Windows처럼 동작하고, 터미널과 가상 머신은 Mac 배열을 유지합니다.
+
+**Karabiner-Elements보다 간단한 무료 대안이 있나요?**  
+일상적인 키 매핑이라면 있습니다. Keyboard Manager는 설정 파일이나 시스템 드라이버 없이, 일반 설정 창에서 준비된 템플릿, 나만의 매핑 녹화, 앱별 예외를 제공합니다. 아주 복잡한 규칙에는 여전히 Karabiner-Elements가 적합합니다.
+
+**Mac에서 PC 키보드를 쓸 수 있나요?**  
+네. *PC keyboard on a Mac* 템플릿이 왼쪽 Alt와 Win을 바꿔 ⌘를 스페이스 바 옆에 두고, 오른쪽 Alt(AltGr)로는 계속 특수 문자를 입력할 수 있습니다.
+
+**Keyboard Manager가 입력 내용을 기록하나요?**  
+아니요. 키 이벤트를 지나가는 순간에 바꿀 뿐 저장하거나 전송하지 않습니다. 키를 다시 지정하는 앱은 모두 키 입력을 봐야 하므로 macOS가 입력 모니터링 권한을 요청합니다.
+
+**Tessellarium은 어떻게 업데이트하나요?**  
+앱이 하루에 한 번 GitHub를 확인하고, 새 버전이 나오면 메뉴 막대 아이콘에 점을 표시합니다. **Download**를 클릭한 뒤 응용 프로그램 폴더의 앱을 교체하세요. 설정과 레이아웃은 유지됩니다. 모든 변경 사항은 [변경 기록](../../CHANGELOG.md)에 있습니다.
 
 ---
 
