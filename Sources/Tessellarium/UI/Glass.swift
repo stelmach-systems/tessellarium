@@ -154,7 +154,7 @@ struct KeyCap: View {
     let keys: String
 
     var body: some View {
-        Text(keys)
+        Text(KeyLabels.format(keys))
             .font(.system(size: 12, weight: .semibold, design: .rounded))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)

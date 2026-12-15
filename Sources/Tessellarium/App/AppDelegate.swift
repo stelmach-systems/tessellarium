@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let zones = ZonesModule(store: store)
         registry.register(zones)
         registry.register(KeyboardModule(store: store))
+        registry.register(MouseModule(store: store))
 
         AppActions.openEditor = { [weak self] in self?.openEditor() }
         AppActions.openSettings = { [weak self] in self?.openSettings() }
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let args = CommandLine.arguments
         if args.contains("--soak") || args.contains("--bench") {
             ZoneOverlayController.invisibleForTesting = true
+            MouseOverlay.invisibleForTesting = true
         }
         if let index = args.firstIndex(of: "--soak") {
             let minutes = index + 1 < args.count ? Double(args[index + 1]) ?? 10 : 10

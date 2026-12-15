@@ -13,7 +13,14 @@ struct CompiledRules: Equatable {
     /// Which physical modifier acts as which. Only keys that change are listed.
     var swaps: [PhysicalModifier: PhysicalModifier] = [:]
 
-    var isEmpty: Bool { remaps.isEmpty && taps.isEmpty && swaps.isEmpty }
+    struct ShortcutModifier: Equatable {
+        var from: KeyModifiers
+        var to: KeyModifiers
+        var keys: Set<UInt16>
+    }
+    var shortcutModifier: ShortcutModifier?
+
+    var isEmpty: Bool { remaps.isEmpty && taps.isEmpty && swaps.isEmpty && shortcutModifier == nil }
 
     /// Groups are read top to bottom; the first rule for a shortcut wins.
     init(groups: [KeyRuleGroup], bundleID: String?) {
@@ -26,6 +33,11 @@ struct CompiledRules: Equatable {
                     }
                 case let .modifierTap(key, to):
                     if taps[key] == nil { taps[key] = to }
+                case let .shortcutModifier(from, to, except):
+                    if shortcutModifier == nil && from != to {
+                        shortcutModifier = ShortcutModifier(from: from.flag, to: to.flag,
+                                                            keys: KeyCodes.typing.subtracting(except))
+                    }
                 case let .swap(a, b, side):
                     guard a != b else { continue }
                     for left in [true, false] {
@@ -147,6 +159,15 @@ struct RemapCore {
                 }
             }
             return RemapResult(disposition: .replace(out))
+        }
+
+        // Ctrl + letter → ⌘ + letter. Only Ctrl or Ctrl+Shift, so ⌃⌥ shortcuts (Zones) stay as they are.
+        if latch == nil, let general = rules.shortcutModifier, physical.contains(general.from),
+           physical.isSubset(of: general.from.union(.shift)), general.keys.contains(e.keyCode) {
+            let combo = KeyCombo(e.keyCode, physical.subtracting(general.from).union(general.to))
+            held[e.keyCode] = .some(combo)
+            return RemapResult(disposition: .replace(SyntheticKey(kind: .down, keyCode: combo.keyCode,
+                                                                  flags: flags(for: combo) | lock, isRepeat: e.isRepeat)))
         }
 
         if let latch {

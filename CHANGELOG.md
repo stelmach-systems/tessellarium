@@ -2,6 +2,26 @@
 
 All notable changes to Tessellarium are listed here. Versions follow [Semantic Versioning](https://semver.org/). Downloads are on the [Releases](https://github.com/stelmach-systems/tessellarium/releases) page.
 
+## 1.2.0 (2026-12-15)
+
+### Added
+
+- **Mouse Utilities**, a new module for big and multiple monitors, presentations and screen recordings:
+  - **Find my mouse**: dims the screen and leaves a bright circle around the pointer. Start it by pressing Ctrl twice, shaking the mouse, or Ctrl + Option + Shift + F (choose in settings). It goes away on a click, a key press or after 3 seconds without movement.
+  - **Click highlighter**: a coloured ring on every click (left yellow, right pink; colours and size adjustable). Ctrl + Option + Shift + H.
+  - **Crosshairs**: lines across all screens meeting at the pointer (colour, thickness, opacity and gap adjustable). Ctrl + Option + Shift + P.
+  - No extra permission beyond Accessibility; the effects let clicks through and exist only while shown.
+- **Show keys as** in *Settings → General*: Mac names (Ctrl + Option + Shift + H, default), Windows names (Ctrl + Alt + Shift + H) or Mac symbols (⌃⌥⇧H).
+
+### Changed
+
+- Keyboard Manager **Windows → Mac**: Ctrl + any letter, digit or punctuation key (with or without Shift) now works as Cmd, e.g. Ctrl+R, Ctrl+L, Ctrl+Shift+T, Ctrl+Shift+N. Ctrl+H and Ctrl+Q are left alone (⌘H hides, ⌘Q quits), and Ctrl + Option shortcuts are untouched. Rule sets added from the template earlier get the new rule automatically.
+- 87 unit and performance tests (was 71).
+
+### Fixed
+
+- The keyboard tap no longer switches off and on right after launch.
+
 ## 1.1.0 (2026-12-15)
 
 ### Added

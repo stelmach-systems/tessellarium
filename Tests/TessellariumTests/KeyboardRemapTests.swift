@@ -232,4 +232,46 @@ final class KeyboardRemapTests: XCTestCase {
         // Far below a millisecond per key press even on a slow machine.
         XCTAssertLessThan(Date().timeIntervalSince(start), 1.0)
     }
+
+    // MARK: Ctrl + any letter
+
+    func testCtrlAnyLetterWorksAsCommand() {
+        var c = core([KeyTemplates.windowsToMac])
+        let reload = replaced(c.process(down(k.r, .control)))!
+        XCTAssertEqual(reload.keyCode, k.r)
+        XCTAssertEqual(KeyModifiers(eventFlags: reload.flags), .command)
+        XCTAssertEqual(KeyModifiers(eventFlags: replaced(c.process(up(k.r)))!.flags), .command)
+
+        let privateWindow = replaced(c.process(down(k.n, [.control, .shift])))!
+        XCTAssertEqual(KeyModifiers(eventFlags: privateWindow.flags), [.command, .shift])
+
+        // Exact rules still win: Ctrl+Y is redo (⌘⇧Z), not ⌘Y.
+        let redo = replaced(c.process(down(k.y, .control)))!
+        XCTAssertEqual(redo.keyCode, k.z)
+    }
+
+    func testCtrlLetterLeavesOtherShortcutsAlone() {
+        var c = core([KeyTemplates.windowsToMac])
+        XCTAssertEqual(c.process(down(k.h, .control)), .pass, "⌘H would hide the app")
+        XCTAssertEqual(c.process(down(k.q, .control)), .pass, "⌘Q would quit the app")
+        XCTAssertEqual(c.process(down(k.e, [.control, .option])), .pass, "Zones ⌃⌥E")
+        XCTAssertEqual(c.process(down(k.one, [.control, .option])), .pass, "Zones ⌃⌥1")
+        XCTAssertEqual(c.process(down(k.tab, .control)), .pass, "Ctrl+Tab switches tabs already")
+        XCTAssertEqual(c.process(down(k.space, .control)), .pass)
+    }
+
+    func testOldWindowsGroupsGetTheNewRule() {
+        var old = KeyTemplates.windowsToMac.makeGroup()
+        old.rules.removeAll { if case .shortcutModifier = $0.kind { return true }; return false }
+        old.templateRevision = nil
+        let pc = KeyTemplates.pcKeyboard.makeGroup()
+        var groups = [old, pc]
+        XCTAssertTrue(KeyTemplates.upgrade(&groups))
+        XCTAssertEqual(groups[0].templateRevision, 2)
+        XCTAssertTrue(groups[0].rules.contains { if case .shortcutModifier = $0.kind { return true }; return false })
+        XCTAssertEqual(groups[1], pc, "other templates stay untouched")
+        // Once upgraded, a rule the user deleted is not added back.
+        groups[0].rules.removeFirst()
+        XCTAssertFalse(KeyTemplates.upgrade(&groups))
+    }
 }

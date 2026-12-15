@@ -4,9 +4,11 @@ import Foundation
 struct AppSettings: Codable {
     var enabledModules: [String: Bool] = [:]
     var language: AppLanguage = .system
+    var keyLabels: KeyLabelStyle = .mac
     var updates = UpdateSettings()
     var zones = ZonesSettings()
     var keyboard = KeyboardSettings()
+    var mouse = MouseSettings()
 
     init() {}
 
@@ -14,9 +16,11 @@ struct AppSettings: Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         enabledModules = try c.decodeIfPresent([String: Bool].self, forKey: .enabledModules) ?? [:]
         language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? .system
+        keyLabels = (try? c.decodeIfPresent(KeyLabelStyle.self, forKey: .keyLabels)) ?? .mac
         updates = (try? c.decodeIfPresent(UpdateSettings.self, forKey: .updates)) ?? UpdateSettings()
         zones = (try? c.decodeIfPresent(ZonesSettings.self, forKey: .zones)) ?? ZonesSettings()
         keyboard = (try? c.decodeIfPresent(KeyboardSettings.self, forKey: .keyboard)) ?? KeyboardSettings()
+        mouse = (try? c.decodeIfPresent(MouseSettings.self, forKey: .mouse)) ?? MouseSettings()
     }
 }
 
@@ -27,6 +31,7 @@ final class SettingsStore: ObservableObject {
     @Published var settings: AppSettings {
         didSet {
             Localization.language = settings.language
+            KeyLabels.style = settings.keyLabels
             scheduleSave()
         }
     }
@@ -53,6 +58,7 @@ final class SettingsStore: ObservableObject {
             settings = AppSettings()
         }
         Localization.language = settings.language
+        KeyLabels.style = settings.keyLabels
     }
 
     private func scheduleSave() {

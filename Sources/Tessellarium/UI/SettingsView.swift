@@ -113,6 +113,17 @@ struct GeneralSettingsView: View {
                     .labelsHidden()
                     .frame(width: 160)
                 }
+                SettingRow(title: L("Jak pokazywać klawisze", "Show keys as"),
+                           subtitle: L("⌃ = Ctrl, ⌥ = Option (Alt), ⇧ = Shift, ⌘ = Cmd (Win na klawiaturze PC)",
+                                       "⌃ = Ctrl, ⌥ = Option (Alt), ⇧ = Shift, ⌘ = Cmd (Win on a PC keyboard)")) {
+                    Picker("", selection: $store.settings.keyLabels) {
+                        ForEach(KeyLabelStyle.allCases) { style in
+                            Text(style.title).tag(style)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(width: 260)
+                }
                 SettingRow(title: L("Uruchamiaj przy logowaniu", "Open at login"),
                            subtitle: L("Działa, gdy Tessellarium jest w folderze Aplikacje.", "Works when Tessellarium is in the Applications folder.")) {
                     Toggle("", isOn: $launchAtLogin)
@@ -140,7 +151,7 @@ struct GeneralSettingsView: View {
                         .labelsHidden()
                     }
                 }
-                Text(L("Kolejne moduły (narzędzia myszy, okno zawsze na wierzchu, zmiana nazw plików, obszary robocze) pojawią się tutaj.", "More modules (mouse utilities, always on top, bulk rename, workspaces) will appear here."))
+                Text(L("Kolejne moduły (okno zawsze na wierzchu, zmiana nazw wielu plików, obszary robocze) pojawią się tutaj.", "More modules (always on top, bulk rename, workspaces) will appear here."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
@@ -248,7 +259,7 @@ struct AboutView: View {
                     Text(L("Wersja \(version)", "Version \(version)")).foregroundStyle(.secondary)
                 }
             }
-            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Zones dzieli duże monitory na własne strefy i układa w nich okna jednym ruchem. Keyboard Manager przemapowuje klawisze i skróty, np. tak, by działały jak na Windowsie.", "A suite of productivity tools for macOS. Zones splits large monitors into your own zones and arranges windows in them in one move. Keyboard Manager remaps keys and shortcuts, for example to work as on Windows."))
+            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Zones dzieli duże monitory na własne strefy i układa w nich okna jednym ruchem. Keyboard Manager przemapowuje klawisze i skróty, np. tak, by działały jak na Windowsie. Mouse Utilities pomaga znaleźć kursor i pokazuje kliknięcia.", "A suite of productivity tools for macOS. Zones splits large monitors into your own zones and arranges windows in them in one move. Keyboard Manager remaps keys and shortcuts, for example to work as on Windows. Mouse Utilities finds the pointer and shows your clicks."))
                 .fixedSize(horizontal: false, vertical: true)
                 .glassCard()
         }

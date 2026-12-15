@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**PowerToys 스타일의 무료 macOS 도구. Zones는 49인치 울트라와이드를 비롯한 어떤 모니터든 나만의 레이아웃으로 나누고, 드래그나 단축키 한 번으로 창을 배치합니다. Keyboard Manager는 키를 다시 지정하고 Windows 단축키를 Mac으로 가져옵니다.**
+**PowerToys 스타일의 무료 macOS 도구. Zones는 49인치 울트라와이드를 비롯한 어떤 모니터든 나만의 레이아웃으로 나누고, 드래그나 단축키 한 번으로 창을 배치합니다. Keyboard Manager는 Windows 단축키를 Mac으로 가져오고, Mouse Utilities는 포인터를 찾고 클릭을 보여 줍니다.**
 
 무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
 
@@ -12,7 +12,7 @@
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
 
-**1.1.0 새 기능:** ⌨️ Keyboard Manager — 키와 단축키 다시 매핑, 바로 쓰는 **Windows → Mac** 템플릿 포함. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [변경 기록](../../CHANGELOG.md)
+**1.2.0 새 기능:** 🖱️ Mouse Utilities: 마우스 찾기, 클릭 강조, 십자선. Windows → Mac 템플릿에서 이제 Ctrl + 아무 글자나 Cmd처럼 동작하고, 단축키를 Mac 또는 Windows 키 이름으로 표시할 수 있습니다. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [변경 기록](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니다. 하지만 큰 모니터나 울트라와이드에서는 부족합니다. 가운데에 넓은 영역, 양옆에 좁은 영역처럼 세 개, 네 개, 다섯 개의 영역이 필요하죠. Tessellarium로 이런 영역(**존**)을 한 번만 그려 두면 창을 즉시 넣을 수 있습니다.
 
-Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모듈입니다. **Zones**는 창을 배치하고, **Keyboard Manager**(1.1 신규)는 키와 단축키의 동작을 바꿉니다. 예를 들어 Ctrl+C가 Windows처럼 복사하도록 만들 수 있습니다. 더 많은 모듈이 준비 중입니다.
+Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모듈입니다. **Zones**는 창을 배치하고, **Keyboard Manager**는 키와 단축키의 동작을 바꾸며(예: Ctrl+C가 Windows처럼 복사), **Mouse Utilities**(1.2 신규)는 포인터를 찾고 클릭을 보여 줍니다. 더 많은 모듈이 준비 중입니다.
 
 <img src="../../docs/assets/how-it-works.svg" alt="창을 드래그할 때 Shift를 누르면 유리 질감의 존이 나타나고 창이 강조된 존에 맞춰집니다" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모�
 - 🎨 **나만의 레이아웃.** 열, 행, 그리드, 넓은 집중 영역 또는 완전히 자유로운 캔버스. 존을 이동하고 크기를 조절하면 가장자리가 서로 붙습니다.
 - 🖥️ **모니터마다 다른 레이아웃.** 울트라와이드는 세 열, 노트북 화면은 두 칸. 메뉴 막대에서 한 번의 클릭으로 전환하세요.
 - ⌨️ **Keyboard Manager.** 모든 키와 단축키를 전체 또는 앱별로 다시 지정합니다. 준비된 템플릿: **Windows → Mac**(Ctrl+C/V/X/Z, Home/End, Ctrl+화살표, Alt+Tab, Alt+F4, Win 키로 Spotlight), Ctrl ↔ ⌘ 교체, Mac에서 PC 키보드, 개발자용 텍스트 이동. 터미널과 가상 머신에서는 Mac 배열이 유지됩니다.
+- 🖱️ **Mouse Utilities.** 큰 화면에서 포인터 찾기(Ctrl 두 번), 클릭할 때마다 색 링 표시, 포인터를 지나는 십자선 표시. 프레젠테이션과 화면 녹화에 유용합니다.
 - 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
 - 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
 - 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
@@ -54,7 +55,7 @@ Keyboard Manager는 모든 앱 또는 선택한 앱에서만 키와 단축키의
 
 | 템플릿 | 하는 일 |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W가 ⌘처럼 동작하고, Home/End와 Ctrl+Home/End는 PC와 같으며, Ctrl+←/→는 단어 단위로 이동, Ctrl+Backspace는 단어 삭제, Alt+Tab은 앱 전환, Alt+F4는 창 닫기, Win 키 단독은 Spotlight, Print Screen과 Win+Shift+S는 스크린샷입니다. 터미널과 가상 머신은 Mac 배열을 유지합니다. |
+| **Windows → Mac** | **Ctrl + 아무 글자, 숫자, 문장 부호 키**가 Shift 여부와 상관없이 ⌘ Cmd처럼 동작합니다: Ctrl+C/V/X/Z, Ctrl+A/S/F, Ctrl+R 새로 고침, Ctrl+L 주소창, Ctrl+T/W 탭, Ctrl+Shift+T 탭 다시 열기, Ctrl+Shift+N 비공개 창 등. 예외는 Ctrl+H와 Ctrl+Q입니다(⌘H는 앱 가리기, ⌘Q는 앱 종료). Ctrl+Y는 다시 실행. Ctrl + Option 단축키(Zones 등)는 그대로입니다. Home/End와 Ctrl+Home/End는 PC와 같고, Ctrl+←/→는 단어 단위 이동, Ctrl+Backspace는 단어 삭제, Alt+Tab은 앱 전환, Alt+F4는 창 닫기, Win 키 단독은 Spotlight, Print Screen과 Win+Shift+S는 스크린샷입니다. 터미널과 가상 머신은 Mac 배열을 유지합니다. 이전에 추가한 세트에도 새 Ctrl 규칙이 자동으로 적용됩니다. |
 | **Swap ⌃ and ⌘** | Control과 Command를 클릭을 포함해 어디서나 맞바꿉니다. Ctrl을 PC처럼 쓰는 가장 간단한 방법입니다. |
 | **PC keyboard on a Mac** | 왼쪽 Alt와 Win을 맞바꿔 Mac 키보드처럼 ⌘가 스페이스 바 옆에 오게 합니다. 오른쪽 Alt(AltGr)는 그대로라 특수 문자는 전처럼 입력됩니다. |
 | **Developer: text navigation** | PC 방식의 텍스트 이동만: Home/End, Ctrl+Home/End, Ctrl+화살표, Ctrl+Backspace. ⌘ 단축키는 Mac 그대로입니다. |
@@ -62,6 +63,18 @@ Keyboard Manager는 모든 앱 또는 선택한 앱에서만 키와 단축키의
 - **나만의 키 매핑.** **Custom remap**을 클릭해 누르는 키나 단축키를 녹화하고, 대신 보낼 키를 녹화하거나 키를 끕니다. 보조 키를 단독으로 눌렀을 때의 동작(⌘ 단독으로 Spotlight)이나 키보드 한쪽에서만 보조 키를 바꾸는 것도 가능합니다.
 - **앱별 예외.** 규칙 세트마다 *Off in*과 *Only in* 앱 목록이 있습니다. 목록에서 위에 있는 세트가 우선합니다.
 - **알아 두면 좋은 점.** 암호 입력란에서는 macOS가 보안 입력을 켜고 모든 앱에서 키보드를 숨기므로 매핑이 잠시 멈춥니다. Caps Lock, fn/🌐, Touch ID는 다시 지정할 수 없습니다. 규칙은 실제로 누른 물리 키에 적용됩니다.
+
+### Mouse Utilities
+
+큰 모니터나 여러 모니터, 프레젠테이션, 화면 녹화를 위한 작은 도구 세 가지입니다. *Settings → Mouse Utilities*에서 켜고 조정하세요. 클릭 강조와 십자선은 메뉴 막대 메뉴에도 스위치가 있습니다.
+
+| 도구 | 하는 일 | 실행 방법 |
+|---|---|---|
+| 🔦 **Find my mouse** | 화면을 어둡게 하고 포인터 주위에 밝은 원을 남깁니다. 클릭, 키 입력 또는 3초 동안 움직이지 않으면 사라집니다. 원 크기와 어둡기는 조정할 수 있습니다. | **Ctrl**을 두 번 누르거나, 마우스를 흔들거나, **Ctrl + Option + Shift + F**(PC 키보드: Ctrl + Alt + Shift + F)를 누릅니다. 설정에서 선택합니다. |
+| 🟡 **Click highlighter** | 클릭할 때마다 색 링: 왼쪽 버튼은 노란색, 오른쪽은 분홍색. 색과 크기는 조정할 수 있습니다. | **Ctrl + Option + Shift + H**(PC 키보드: Ctrl + Alt + Shift + H)로 켜고 끕니다. |
+| ➕ **Crosshairs** | 모든 화면을 가로질러 포인터에서 만나는 선. 색, 두께, 불투명도, 포인터 주위 간격을 조정할 수 있습니다. | **Ctrl + Option + Shift + P**(PC 키보드: Ctrl + Alt + Shift + P)로 켜고 끕니다. |
+
+Find my mouse는 처음부터 켜져 있습니다(Ctrl 두 번). 클릭 강조와 십자선은 꺼진 상태로 시작합니다. 효과는 클릭을 통과시키고, 보이는 동안에만 존재하며, 손쉬운 사용 외의 권한은 필요 없습니다.
 
 ### 업데이트
 
@@ -96,6 +109,8 @@ scripts/build-app.sh --install --run
 
 *PC keyboard on a Mac* 템플릿을 쓰면 왼쪽 Alt와 Win이 바뀌어 스페이스 바 옆 키가 ⌘가 됩니다.
 
+앱에서 단축키 표기 방식을 고를 수 있습니다: *Settings → General → Show keys as* → **Mac 이름**(Ctrl + Option + Shift + H, 기본), **Windows 이름**(Ctrl + Alt + Shift + H), **Mac 기호**(⌃⌥⇧H).
+
 | 단축키 | 동작 |
 |---|---|
 | ⇧ Shift + 드래그 | 존을 표시하고 창을 스냅 |
@@ -105,6 +120,9 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | 창을 1–9번 존에 배치 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 화면 전체 채우기 |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | 레이아웃 편집기 열기 |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | 마우스 찾기(Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | 클릭 강조 켜기 / 끄기 |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 십자선 켜기 / 끄기 |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -114,7 +132,7 @@ scripts/build-app.sh --install --run
 
 ### 아키텍처
 
-<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones 모듈과 향후 모듈" width="100%">
+<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities 모듈과 향후 모듈" width="100%">
 
 Tessellarium는 **Swift 5.9, SwiftUI, AppKit**으로 만든 네이티브 메뉴 막대 앱이며 Swift Package로 빌드됩니다. 도구 모음으로 설계되어, 각 도구는 공통 코어(설정, 권한, 단축키, UI 키트)에 연결되는 **모듈**입니다.
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Keyboard Manager의 동작 방식**
 
 HID 수준의 활성 `CGEventTap`이 별도 스레드에서 실행되므로 메인 스레드가 바빠도 타이핑이 느려지지 않습니다. 모든 키 이벤트는 단위 테스트가 있는 순수 상태 기계인 `RemapCore`를 거칩니다. 규칙은 실제로 누른 물리 키와 일치하고, 다시 지정된 키는 `CGEvent(keyboardEventSource:)`로 새로 만들어져 문자도 새 키와 맞으며, 보조 키 교환은 어떤 규칙도 가져가지 않은 이벤트만 바꿉니다. 규칙은 앞쪽 앱별로 컴파일되므로 앱별 예외는 타이핑 중 비용이 없습니다. 암호 입력란에서는 macOS가 보안 입력을 켜고 모든 tap에서 키를 숨기므로 그곳에서는 매핑이 멈춥니다.
+
+**Mouse Utilities의 동작 방식**
+
+`NSEvent` 모니터는 도구가 필요로 할 때만 마우스와 보조 키를 지켜봅니다. 단위 테스트가 있는 순수 로직 `MouseLogic`이 Ctrl 두 번 누르기와 마우스 흔들기를 감지하고 십자선을 계산합니다. 각 효과는 화면마다 하나씩 있는 테두리 없는, 클릭을 통과시키는 `NSPanel`(`ignoresMouseEvents`)이며 보이는 동안에만 존재하므로 대기 중에는 아무것도 그리지 않습니다.
 
 **Zones의 동작 방식**
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 설정 파일: `~/Library/Application Support/Tessellarium/settings.json`.
 - 손쉬운 사용 권한은 창의 위치와 크기를 읽고 설정하는 데만 사용됩니다.
 - Keyboard Manager는 키 입력을 보기 위해 **입력 모니터링** 권한이 필요합니다. 키를 지나가는 순간에 바꿀 뿐이며, 입력한 내용을 저장하거나 기록하거나 전송하지 않습니다.
+- Mouse Utilities는 추가 권한이 필요 없습니다. 효과는 클릭을 통과시키고, 내 화면에만 보이며, 아무것도 기록하지 않습니다.
 
 ### 기여하기
 
@@ -230,6 +255,15 @@ Keyboard Manager에서 *Windows → Mac* 템플릿을 추가하세요. Ctrl+C/V/
 
 **Tessellarium은 어떻게 업데이트하나요?**  
 앱이 하루에 한 번 GitHub를 확인하고, 새 버전이 나오면 메뉴 막대 아이콘에 점을 표시합니다. **Download**를 클릭한 뒤 응용 프로그램 폴더의 앱을 교체하세요. 설정과 레이아웃은 유지됩니다. 모든 변경 사항은 [변경 기록](../../CHANGELOG.md)에 있습니다.
+
+**큰 모니터나 울트라와이드에서 마우스 포인터를 찾으려면?**  
+Ctrl을 두 번 누르세요. Mouse Utilities가 화면을 어둡게 하고 포인터 주위에 밝은 원을 보여 줍니다. 마우스를 흔들거나 Ctrl + Option + Shift + F(PC 키보드: Ctrl + Alt + Shift + F)를 눌러도 됩니다.
+
+**Mac에서 화면 녹화나 프레젠테이션 중에 마우스 클릭을 강조하려면?**  
+Ctrl + Option + Shift + H나 메뉴에서 클릭 강조를 켜세요. 클릭할 때마다 색 링이 나타납니다(왼쪽은 노란색, 오른쪽은 분홍색).
+
+**앱이 단축키를 Windows 키 이름으로 보여 줄 수 있나요?**  
+네. *Settings → General → Show keys as*에서 Windows 이름(Ctrl, Alt, Win), Mac 이름(Ctrl, Option, Cmd), Mac 기호(⌃ ⌥ ⌘) 중에서 고르세요.
 
 ---
 
