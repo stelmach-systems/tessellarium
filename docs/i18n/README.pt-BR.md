@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: ferramentas gratuitas no estilo PowerToys para macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: ferramentas gratuitas no estilo PowerToys para macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename, Workspaces" width="100%">
 
 # Tessellarium
 
-**Ferramentas gratuitas no estilo PowerToys para macOS: zonas de janelas para monitores grandes e ultrawide, atalhos do Windows no Mac, ajudantes para o mouse, janelas sempre no topo e renomeação de arquivos em lote.**
+**Ferramentas gratuitas no estilo PowerToys para macOS: zonas de janelas para monitores grandes e ultrawide, atalhos do Windows no Mac, ajudantes para o mouse, janelas sempre no topo, renomeação de arquivos em lote e espaços de trabalho de apps.**
 
 Gratuito e de código aberto · Swift nativo · app da barra de menus · sem rastreamento
 
@@ -12,7 +12,7 @@ Gratuito e de código aberto · Swift nativo · app da barra de menus · sem ras
 
 [Para todos](#para-todos) · [Para desenvolvedores](#para-desenvolvedores) · [FAQ](#faq)
 
-**Novo na 1.4.0:** ✏️ PowerRename: renomeie muitos arquivos de uma vez com localizar e substituir, expressões regulares, numeração e prévia ao vivo. Selecione arquivos no Finder e aperte Ctrl + Option + R. [Notas da versão](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [Registro de alterações](../../CHANGELOG.md)
+**Novo na 1.5.0:** 🗂️ Workspaces: salve os apps com que você trabalha e onde ficam as janelas, depois abra o conjunto inteiro nas zonas com Ctrl + Option + Shift + 1…9. Com ele, as seis ferramentas planejadas estão prontas. [Notas da versão](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.5.0) · [Registro de alterações](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@ Gratuito e de código aberto · Swift nativo · app da barra de menus · sem ras
 
 ### O que é o Tessellarium?
 
-Tessellarium é um app gratuito e de código aberto para a barra de menus que traz **ferramentas no estilo PowerToys para o Mac**. Em vez de um app separado para cada pequena necessidade, você tem um só app com várias ferramentas (módulos) e liga apenas as que precisa: organizar janelas em zonas, usar atalhos do Windows, achar o ponteiro do mouse, manter uma janela no topo e renomear muitos arquivos de uma vez.
+Tessellarium é um app gratuito e de código aberto para a barra de menus que traz **ferramentas no estilo PowerToys para o Mac**. Em vez de um app separado para cada pequena necessidade, você tem um só app com várias ferramentas (módulos) e ativa apenas as que precisa: organizar janelas em zonas, usar atalhos do Windows, achar o ponteiro, manter uma janela no topo, renomear muitos arquivos de uma vez e abrir com um atalho todo um conjunto de apps, cada um no seu lugar.
 
-<img src="../../docs/assets/suite.svg" alt="Módulos do Tessellarium: Zones, Keyboard Manager, Mouse Utilities, Always On Top e PowerRename; em seguida vem Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Módulos do Tessellarium: Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename e Workspaces" width="100%">
 
 | | Módulo | O que faz | Experimente |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Tessellarium é um app gratuito e de código aberto para a barra de menus que tr
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Acha o ponteiro em telas grandes, destaca cliques, mostra uma mira. | Aperte **Ctrl** duas vezes |
 | 📌 | **[Always On Top](#always-on-top)** | Mantém uma janela acima das outras ou faz uma prévia ao vivo flutuar, tipo picture-in-picture. | Clique numa janela e aperte **Ctrl + Option + T** |
 | ✏️ | **[PowerRename](#powerrename)** | Renomeia muitos arquivos de uma vez: localizar e substituir, expressões regulares, numeração, maiúsculas, com prévia e Desfazer. | Selecione arquivos no Finder e aperte **Ctrl + Option + R** |
-| 🔜 | *Em breve* | **Workspaces** (abrir um conjunto de apps, cada um no seu lugar). | — |
+| 🗂️ | **[Workspaces](#workspaces)** | Salva um conjunto de apps e onde ficam as janelas, depois abre todos nas zonas com um atalho. | Menu → **Save current windows as a workspace**, depois **Ctrl + Option + Shift + 1** |
 
 ### Um app, muitas ferramentas
 
@@ -139,6 +139,20 @@ Renomeie dezenas ou centenas de arquivos de uma vez, como fotos de viagem, notas
 - **Prévia ao vivo.** Cada linha mostra o nome atual e o novo. Nomes que colidiriam ou que o macOS não aceita são marcados e pulados, então nada é sobrescrito.
 - **Renomeação segura e Desfazer.** Cada arquivo recebe primeiro um nome temporário e depois o final, então trocas (a → b, b → a) e mudanças só de maiúsculas (foto.JPG → foto.jpg) funcionam. **Undo** restaura a última renomeação.
 
+### Workspaces
+
+Salve os apps de um tipo de trabalho, por exemplo editor, navegador e chat, junto com o monitor e a zona de cada janela. Depois, um atalho abre os apps que faltam e coloca cada janela de volta no lugar.
+
+**Como usar**
+
+1. Organize as janelas do jeito que você gosta, de preferência em zonas.
+2. No menu do Tessellarium, clique em **Save current windows as a workspace** (ou **Save current windows** em *Settings → Workspaces*). Para cada app visível o Tessellarium guarda a janela da frente: o monitor, a zona ou zonas que ela ocupa (ou a posição, se não estiver em uma zona) e o layout de zonas de cada monitor.
+3. Depois aperte **Ctrl + Option + Shift + 1…9** (teclado de PC: Ctrl + Alt + Shift + 1…9) ou escolha o espaço no menu. Apps fechados abrem, janelas ocultas e minimizadas voltam e cada janela vai para sua zona.
+
+- **Edite em *Settings → Workspaces*:** renomeie, mova para cima ou para baixo (a posição na lista é o número 1…9), **Add app…**, escolha onde cada app fica (uma zona, **Custom position** ou **Where the app opens it**), **Replace with current windows** ou exclua.
+- **Opções de cada espaço:** **Set zone layouts** também muda cada monitor para o layout salvo; **Hide other apps** oculta todos os apps que não fazem parte do espaço.
+- **Outros monitores?** Se um monitor salvo não estiver conectado, as janelas dele vão para o monitor na mesma posição da esquerda para a direita. Os atalhos podem ser desligados em *Settings → Workspaces*.
+
 ### Atualizações
 
 Uma vez por dia o Tessellarium pergunta ao GitHub Releases, de forma anônima, se existe uma versão mais nova. Quando existe, aparece um ponto no ícone da barra de menus, o menu mostra o que mudou com **Download** e **Skip this version**, e você recebe uma notificação do macOS por versão. Nada é baixado nem instalado sozinho: **Download** abre a página da versão e você substitui o app em Aplicativos. Seus ajustes e layouts continuam. Desative a verificação diária ou a notificação, ou clique em **Check now**, em *Settings → General → Updates*.
@@ -174,6 +188,7 @@ No app você escolhe como os atalhos são escritos: *Settings → General → Sh
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Fixar / soltar no topo a janela clicada (Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Prévia ao vivo da janela acima de tudo |
 | ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | Renomear os arquivos selecionados no Finder (PowerRename) |
+| ⌃ ⌥ ⇧ 1…9<br><sub>Control + Option + Shift + 1…9 · PC: Ctrl + Alt + Shift + 1…9</sub> | Abrir o espaço de trabalho 1…9 (Workspaces) |
 
 As teclas de arraste podem ser alteradas em *Ajustes → Zones*.
 
@@ -183,7 +198,7 @@ As teclas de arraste podem ser alteradas em *Ajustes → Zones*.
 
 ### Arquitetura
 
-<img src="../../docs/assets/modules.svg" alt="Arquitetura: app da barra de menus, registro de módulos com serviços compartilhados, módulos Zones, Keyboard Manager, Mouse Utilities, Always On Top e PowerRename e módulos futuros" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Arquitetura: app da barra de menus, registro de módulos com serviços compartilhados, módulos Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename e Workspaces e módulos futuros" width="100%">
 
 O Tessellarium é um app nativo da barra de menus em **Swift 5.9, SwiftUI e AppKit**, criado como Swift Package. Foi pensado como uma suíte: cada ferramenta é um **módulo** que se conecta a um núcleo comum (ajustes, permissões, atalhos, kit de interface).
 
@@ -202,8 +217,10 @@ Sources/Tessellarium
 │                   click-through overlays, settings
 ├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
 │                   LivePreview (ScreenCaptureKit), settings
-└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
-                    rename window, Finder Service
+├── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+│                   rename window, Finder Service
+└── Modules/Workspaces/ WorkspacePlanner (pure), capture, WorkspaceRunner
+                    (launch, unhide, place into zones), settings
 ```
 
 **Como o Keyboard Manager funciona**
@@ -221,6 +238,10 @@ O macOS não oferece aos apps uma API pública para mudar o nível das janelas d
 **Como o PowerRename funciona**
 
 O `RenameEngine`, lógica pura com testes unitários, calcula cada nome novo (localizar e substituir ou `NSRegularExpression`, contador `{n}`, maiúsculas, separação de nome e extensão) e verifica colisões por pasta. A aplicação tem duas fases: cada item vai primeiro para um nome temporário oculto e depois para o final, começando pelos caminhos mais profundos, para que renomear uma pasta não quebre os caminhos dentro dela; se algo falhar, o item volta ao nome antigo. A seleção do Finder chega por um pequeno Apple Event (permissão de Automação) e o serviço é declarado no `Info.plist` (`NSServices`).
+
+**Como o Workspaces funciona**
+
+Ao salvar, o Tessellarium lê pela API de Acessibilidade a janela padrão da frente de cada app aberto e transforma o quadro dela em uma posição: as zonas do layout atual do Zones que ela ocupa, ou uma posição relativa à área visível da tela. O `WorkspacePlanner`, lógica pura com testes unitários, faz essa correspondência e escolhe o monitor (ID salvo, senão o mesmo índice da esquerda para a direita, senão o primeiro). O `WorkspaceRunner` abre os apps que faltam com `NSWorkspace`, mostra-os, espera até 10 segundos por uma janela, tira-a do Dock e define o quadro com `AXUIElement`, como o Zones encaixa uma janela. Os espaços ficam no mesmo JSON de ajustes que o resto.
 
 **Como o Zones funciona**
 
@@ -268,7 +289,7 @@ O `build-app.sh` assina com uma identidade local estável quando ela existe, par
 | Tratamento completo de um evento | 0,003–0,03 ms |
 | Redesenho da sobreposição ao mudar o destaque | ≈ 1 ms |
 | Vazamentos no código do app (`leaks --atExit`) | 0 |
-| Testes | 105 testes unitários e de desempenho |
+| Testes | 115 testes unitários e de desempenho |
 
 ### Privacidade e segurança
 
@@ -279,6 +300,7 @@ O `build-app.sh` assina com uma identidade local estável quando ela existe, par
 - O Mouse Utilities não precisa de permissão extra. Os efeitos deixam os cliques passar, aparecem só na sua tela e não gravam nada.
 - Always On Top: a prévia ao vivo usa a Gravação de Tela só para mostrar na sua tela a janela que você escolheu. Nada é salvo nem enviado. O modo **On top** precisa só de Acessibilidade.
 - O PowerRename só renomeia os arquivos que você adiciona e mostra antes cada nome novo. Para ler a seleção do Finder, pede uma vez a permissão de **Automação** para o Finder (*Ajustes do Sistema → Privacidade e Segurança → Automação*).
+- O Workspaces usa a mesma permissão de Acessibilidade do Zones. Um espaço de trabalho guarda só IDs e nomes de apps, IDs de monitores e posições de janelas, no seu arquivo de ajustes local.
 
 ### Contribuir
 
@@ -341,6 +363,12 @@ Selecione os arquivos no Finder e aperte Ctrl + Option + R (teclado de PC: Ctrl 
 
 **Existe PowerRename para macOS com expressões regulares e numeração?**  
 Sim. O PowerRename do Tessellarium aceita expressões regulares com grupos ($1, $2), numeração `{n}` com início, passo e dígitos, mudança de maiúsculas e renomear só o nome ou só a extensão, com prévia ao vivo que pula colisões.
+
+**Como abro um conjunto de apps com um atalho no Mac?**  
+Organize as janelas e clique em **Save current windows as a workspace** no menu do Tessellarium. Aperte Ctrl + Option + Shift + 1 (teclado de PC: Ctrl + Alt + Shift + 1) para abrir o primeiro espaço: os apps que faltam abrem e cada janela volta para sua zona.
+
+**Existe PowerToys Workspaces para macOS?**  
+Sim. O módulo Workspaces do Tessellarium salva os apps junto com o monitor e a zona e os restaura com um atalho (até nove espaços). Ele funciona com os layouts do Zones e se adapta quando falta um monitor.
 
 ---
 

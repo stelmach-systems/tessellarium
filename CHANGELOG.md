@@ -2,6 +2,19 @@
 
 All notable changes to Tessellarium are listed here. Versions follow [Semantic Versioning](https://semver.org/). Downloads are on the [Releases](https://github.com/stelmach-systems/tessellarium/releases) page.
 
+## 1.5.0
+
+### Added
+
+- **Workspaces**, a new module that saves a set of apps with the places of their windows and opens it all again with one shortcut.
+  - **Save current windows as a workspace** (menu bar menu, or **Save current windows** in *Settings → Workspaces*) records each visible app's front window: its monitor, the Zones zone or zones it covers (or a position relative to the screen when it isn't in a zone), plus each monitor's zone layout.
+  - Open a workspace from the menu or with Ctrl + Option + Shift + 1…9 (PC keyboard: Ctrl + Alt + Shift + 1…9). Apps that aren't running start, hidden apps are shown, minimized windows come back, and every window moves into its zone.
+  - If a saved monitor isn't connected, its windows go to the monitor in the same position from left to right (else the first monitor).
+  - Per workspace in *Settings → Workspaces*: rename, reorder (the order sets the number), **Add app…**, choose each app's placement (zones, **Custom position** or **Where the app opens it**), **Replace with current windows**, **Set zone layouts**, **Hide other apps**, delete. The shortcuts can be turned off.
+  - Uses the Accessibility permission Zones already has; nothing new to grant.
+- With Workspaces, all six planned tools are in: Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename and Workspaces.
+- 115 unit and performance tests (was 105).
+
 ## 1.4.0 (2026-12-15)
 
 ### Added

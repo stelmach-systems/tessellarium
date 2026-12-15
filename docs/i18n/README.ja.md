@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys スタイルの macOS 向け無料ツール。Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys スタイルの macOS 向け無料ツール。Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename、Workspaces" width="100%">
 
 # Tessellarium
 
-**PowerToys スタイルの macOS 向け無料ツール: 大型・ウルトラワイドモニター用のウインドウゾーン、Mac で使える Windows ショートカット、マウス補助、常に最前面のウインドウ、ファイルの一括リネーム。**
+**PowerToys スタイルの macOS 向け無料ツール: 大型・ウルトラワイドモニター用のウインドウゾーン、Mac で使える Windows ショートカット、マウス補助、常に最前面のウインドウ、ファイルの一括リネーム、アプリのワークスペース。**
 
 無料・オープンソース · ネイティブ Swift · メニューバーアプリ · トラッキングなし
 
@@ -12,7 +12,7 @@
 
 [すべての人へ](#すべての人へ) · [開発者向け](#開発者向け) · [FAQ](#faq)
 
-**1.4.0 の新機能:** ✏️ PowerRename: 検索と置換、正規表現、連番、ライブプレビューで多数のファイルを一度にリネームできます。Finder でファイルを選び、Ctrl + Option + R を押します。 [リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [変更履歴](../../CHANGELOG.md)
+**1.5.0 の新機能:** 🗂️ Workspaces: 作業に使うアプリとウインドウの位置を保存し、Ctrl + Option + Shift + 1…9 でセット全体をゾーンに開けます。これで予定していた 6 つのツールがすべてそろいました。 [リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.5.0) · [変更履歴](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@
 
 ### Tessellarium とは?
 
-Tessellarium は、**PowerToys スタイルのツールを Mac にもたらす**無料・オープンソースのメニューバーアプリです。小さな用事ごとに別のアプリを入れる代わりに、複数のツール(モジュール)を持つ 1 つのアプリから必要なものだけをオンにできます。ウインドウをゾーンに並べる、Windows のショートカットを使う、マウスポインタを見つける、ウインドウを最前面に保つ、多数のファイルを一度にリネームする、といったことができます。
+Tessellarium は、**PowerToys スタイルのツールを Mac にもたらす**無料・オープンソースのメニューバーアプリです。小さな用事ごとに別のアプリを入れる代わりに、複数のツール(モジュール)を持つ 1 つのアプリから必要なものだけをオンにできます。ウインドウをゾーンに並べる、Windows のショートカットを使う、マウスポインタを見つける、ウインドウを最前面に保つ、多数のファイルを一度にリネームする、アプリのセットをそれぞれの位置にショートカット 1 つで開く、といったことができます。
 
-<img src="../../docs/assets/suite.svg" alt="Tessellarium のモジュール: Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename。次は Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Tessellarium のモジュール: Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename、Workspaces" width="100%">
 
 | | モジュール | 内容 | 試してみる |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Tessellarium は、**PowerToys スタイルのツールを Mac にもたらす**
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 大画面でポインタを見つけ、クリックをハイライトし、十字線を表示します。 | **Ctrl** を 2 回押す |
 | 📌 | **[Always On Top](#always-on-top)** | ウインドウを他より前面に保つか、ピクチャ・イン・ピクチャのライブプレビューを浮かべます。 | ウインドウをクリックして **Ctrl + Option + T** |
 | ✏️ | **[PowerRename](#powerrename)** | 多数のファイルを一度にリネーム: 検索と置換、正規表現、連番、大文字・小文字の変換。ライブプレビューと取り消し付き。 | Finder でファイルを選び **Ctrl + Option + R** |
-| 🔜 | *近日公開* | **Workspaces**(アプリのセットをそれぞれの位置で開く)。 | — |
+| 🗂️ | **[Workspaces](#workspaces)** | アプリのセットとウインドウの位置を保存し、ショートカット 1 つですべてをゾーンに開きます。 | メニュー → **Save current windows as a workspace**、次に **Ctrl + Option + Shift + 1** |
 
 ### 1 つのアプリに多くのツール
 
@@ -139,6 +139,20 @@ Find my mouse は最初から有効です(Ctrl を 2 回)。ハイライトと�
 - **ライブプレビュー。** 各行に現在の名前と新しい名前が表示されます。重複する名前や macOS が受け付けない名前は印が付いてスキップされるので、何かが上書きされることはありません。
 - **安全なリネームと取り消し。** 各ファイルはいったん一時的な名前になってから最終的な名前になるので、入れ替え(a → b、b → a)や大文字・小文字だけの変更(photo.JPG → photo.jpg)もできます。**Undo** で直前のリネームを元に戻せます。
 
+### Workspaces
+
+エディタ、ブラウザ、チャットなど、ある作業に使うアプリを、各ウインドウのモニターとゾーンと一緒に保存します。あとでショートカット 1 つで、起動していないアプリを開き、すべてのウインドウを元の場所に戻せます。
+
+**使い方**
+
+1. ウインドウを好きなように並べます。Zones のゾーンに入れるのがおすすめです。
+2. Tessellarium のメニューで **Save current windows as a workspace** をクリックします(*Settings → Workspaces* の **Save current windows** でも可)。表示中の各アプリについて、最前面のウインドウのモニター、占めているゾーン(ゾーンにない場合は位置)、各モニターのゾーンレイアウトを記録します。
+3. あとで **Ctrl + Option + Shift + 1…9**(PC キーボード: Ctrl + Alt + Shift + 1…9)を押すか、メニューからワークスペースを選びます。起動していないアプリが開き、隠れたウインドウや最小化されたウインドウが戻り、各ウインドウがゾーンに移動します。
+
+- **編集(*Settings → Workspaces*):** 名前の変更、上下への移動(リストの順番が番号 1…9)、**Add app…**、アプリごとの配置(ゾーン、**Custom position**、**Where the app opens it**)、**Replace with current windows**、削除ができます。
+- **ワークスペースごとのオプション:** **Set zone layouts** は各モニターを保存したゾーンレイアウトにも切り替えます。**Hide other apps** はワークスペースに含まれないアプリをすべて隠します。
+- **モニター構成が違う場合:** 保存したモニターがないときは、左から数えて同じ位置のモニターにウインドウを置きます。ショートカットは *Settings → Workspaces* でオフにできます。
+
 ### アップデート
 
 Tessellarium は 1 日に 1 回、匿名で GitHub Releases に新しいバージョンがあるか問い合わせます。新しいバージョンがあると、メニューバーのアイコンに点が付き、メニューに変更内容と **Download**、**Skip this version** が表示され、バージョンごとに macOS の通知が 1 回届きます。自動でダウンロードやインストールされることはありません。**Download** でリリースページが開くので、アプリケーションフォルダのアプリを置き換えてください。設定とレイアウトはそのまま残ります。毎日のチェックや通知のオフ、手動の **Check now** は *Settings → General → Updates* から行えます。
@@ -174,6 +188,7 @@ Tessellarium は 1 日に 1 回、匿名で GitHub Releases に新しいバー�
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | クリックしたウインドウを最前面に固定 / 解除(Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | ウインドウのライブプレビューをすべての上に表示 |
 | ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | Finder で選択したファイルをリネーム(PowerRename) |
+| ⌃ ⌥ ⇧ 1…9<br><sub>Control + Option + Shift + 1…9 · PC: Ctrl + Alt + Shift + 1…9</sub> | ワークスペース 1…9 を開く(Workspaces) |
 
 ドラッグ用のキーは *設定 → Zones* で変更できます。
 
@@ -183,7 +198,7 @@ Tessellarium は 1 日に 1 回、匿名で GitHub Releases に新しいバー�
 
 ### アーキテクチャ
 
-<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones・Keyboard Manager・Mouse Utilities・Always On Top・PowerRename モジュールと今後のモジュール" width="100%">
+<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones・Keyboard Manager・Mouse Utilities・Always On Top・PowerRename・Workspaces モジュールと今後のモジュール" width="100%">
 
 Tessellarium は **Swift 5.9、SwiftUI と AppKit** で書かれたネイティブのメニューバーアプリで、Swift Package としてビルドされます。ツール群として設計されており、各ツールは共通コア(設定、権限、ショートカット、UI キット)に接続する **モジュール** です。
 
@@ -202,8 +217,10 @@ Sources/Tessellarium
 │                   click-through overlays, settings
 ├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
 │                   LivePreview (ScreenCaptureKit), settings
-└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
-                    rename window, Finder Service
+├── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+│                   rename window, Finder Service
+└── Modules/Workspaces/ WorkspacePlanner (pure), capture, WorkspaceRunner
+                    (launch, unhide, place into zones), settings
 ```
 
 **Keyboard Manager の仕組み**
@@ -221,6 +238,10 @@ macOS には他のアプリのウインドウレベルを変える公開 API が
 **PowerRename の仕組み**
 
 ユニットテスト済みの純粋なロジック `RenameEngine` が、新しい名前をそれぞれ計算し(検索と置換または `NSRegularExpression`、`{n}` カウンタ、大文字・小文字、名前と拡張子の分離)、フォルダごとに重複を確認します。適用は 2 段階です。各項目はまず隠れた一時的な名前に、次に最終的な名前に変わり、深いパスから順に処理するので、フォルダをリネームしても中のパスが壊れません。失敗すると元の名前に戻します。Finder の選択は小さな Apple Event(オートメーション権限)で取得し、サービスは `Info.plist`(`NSServices`)で宣言しています。
+
+**Workspaces の仕組み**
+
+保存時、Tessellarium はアクセシビリティ API で起動中の各アプリの最前面の標準ウインドウを読み取り、その枠を配置に変換します。現在の Zones レイアウトで占めているゾーン、または画面の表示領域に対する相対位置です。この対応付けと対象モニターの選択(保存した ID、なければ左から同じ順番、なければ最初のモニター)は、ユニットテスト済みの純粋なロジック `WorkspacePlanner` が行います。`WorkspaceRunner` は不足しているアプリを `NSWorkspace` で起動して表示し、ウインドウを最大 10 秒待ち、Dock から戻して `AXUIElement` で枠を設定します。Zones がウインドウをスナップするのと同じ方法です。ワークスペースは他の設定と同じ JSON に保存されます。
 
 **Zones の仕組み**
 
@@ -268,7 +289,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 1 イベントの処理全体 | 0.003〜0.03 ms |
 | ハイライト変更時のオーバーレイ再描画 | 約 1 ms |
 | アプリコードのリーク(`leaks --atExit`) | 0 |
-| テスト | ユニットテストとパフォーマンステスト 105 件 |
+| テスト | ユニットテストとパフォーマンステスト 115 件 |
 
 ### プライバシーとセキュリティ
 
@@ -279,6 +300,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Mouse Utilities に追加の権限は不要です。エフェクトはクリックを通し、あなたの画面にだけ表示され、何も記録しません。
 - Always On Top: ライブプレビューは、選んだ 1 つのウインドウをあなたの画面に表示するためだけに画面収録を使います。保存も送信もしません。**On top** モードはアクセシビリティだけで動きます。
 - PowerRename はあなたが追加したファイルだけをリネームし、事前にすべての新しい名前を表示します。Finder の選択を読み取るため、Finder に対する **オートメーション** 権限を一度だけ求めます(*システム設定 → プライバシーとセキュリティ → オートメーション*)。
+- Workspaces は Zones と同じアクセシビリティ権限を使います。ワークスペースに保存されるのは、アプリの ID と名前、モニターの ID、ウインドウの位置だけで、ローカルの設定ファイルに保存されます。
 
 ### コントリビュート
 
@@ -341,6 +363,12 @@ Finder でファイルを選び、Ctrl + Option + R(PC キーボード: Ctrl + A
 
 **正規表現と連番が使える macOS 版 PowerRename はありますか?**  
 はい。Tessellarium の PowerRename は、グループ($1、$2)付きの正規表現、開始値・増分・桁数を選べる `{n}` 連番、大文字・小文字の変換、名前だけ・拡張子だけのリネームに対応し、重複をスキップするライブプレビューがあります。
+
+**Mac でアプリのセットをショートカット 1 つで開くには?**  
+ウインドウを並べ、Tessellarium のメニューで **Save current windows as a workspace** をクリックします。Ctrl + Option + Shift + 1(PC キーボード: Ctrl + Alt + Shift + 1)で最初のワークスペースが開き、不足しているアプリが起動して各ウインドウがゾーンに戻ります。
+
+**macOS 版の PowerToys Workspaces はありますか?**  
+はい。Tessellarium の Workspaces モジュールは、アプリをモニターとゾーンと一緒に保存し、ショートカット 1 つで復元します(最大 9 個)。Zones のレイアウトと連携し、モニターが足りないときも適切に配置します。
 
 ---
 
