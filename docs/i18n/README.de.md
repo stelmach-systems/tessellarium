@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: eigene Fensterzonen für macOS" width="100%">
+
+# Tessellarium
+
+**Eigene Fensterzonen für macOS. Teile jeden Monitor, besonders einen 49-Zoll-Ultrawide, in dein eigenes Layout und rasten Fenster mit einem Ziehen oder Tastenkürzel ein.**
+
+Kostenlos & Open Source · natives Swift · Menüleisten-App · kein Tracking
+
+[English](../../README.md) · [Polski](README.pl.md) · **Deutsch** · [Español](README.es.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+
+[Für alle](#für-alle) · [Für Entwickler](#für-entwickler) · [FAQ](#faq)
+
+</div>
+
+---
+
+## Für alle
+
+### Was ist Tessellarium?
+
+macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf einem großen oder Ultrawide-Monitor reicht das nicht: Du willst drei, vier oder fünf Bereiche, einen breiten in der Mitte und schmale an den Seiten. Mit Tessellarium zeichnest du diese Bereiche (**Zonen**) einmal und legst Fenster dann sofort hinein.
+
+<img src="../../docs/assets/how-it-works.svg" alt="Shift beim Ziehen eines Fensters halten: Glas-Zonen erscheinen und das Fenster rastet in der hervorgehobenen Zone ein" width="100%">
+
+### Was du damit machen kannst
+
+- 🪟 **Einrasten per Ziehen.** Halte **⇧ Shift**, während du ein Fenster an der Titelleiste ziehst. Die Zonen erscheinen; lass los, und das Fenster füllt die Zone.
+- 🧩 **Mehrere Zonen überspannen.** Halte zusätzlich **⌘ Command** und fahre über mehrere Zonen, oder lass das Fenster in der Lücke zwischen zwei Zonen fallen.
+- ⌨️ **Per Tastatur.** Fenster verschieben, strecken und maximieren, ohne die Maus zu berühren.
+- 🎨 **Eigene Layouts.** Spalten, Zeilen, Raster, ein breiter Fokusbereich oder eine völlig freie Leinwand. Zonen verschieben und skalieren; Kanten rasten aneinander ein.
+- 🖥️ **Ein Layout pro Monitor.** Der Ultrawide bekommt drei Spalten, der Laptop zwei Hälften. Umschalten mit einem Klick in der Menüleiste.
+- 🔒 **Privat.** Funktioniert offline, sammelt nichts, speichert die Einstellungen in einer lokalen Datei.
+
+<img src="../../docs/assets/layouts.svg" alt="Integrierte Vorlagen: Fokus Mitte, drei Spalten, Mitte mit geteilten Seiten, vier Spalten, Raster" width="100%">
+
+### Installation
+
+> Voraussetzungen: macOS 14 Sonoma oder neuer (Apple Silicon oder Intel).
+
+Fertige Downloads erscheinen unter [Releases](https://github.com/stelmach-systems/tessellarium/releases). Bis dahin baust du die App in zwei Minuten:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+Erlaube beim ersten Start den Zugriff auf **Bedienungshilfen**: *Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen → Tessellarium*. macOS verlangt das von jeder App, die Fenster anderer Apps bewegt.
+
+### Tastenkürzel
+
+| Kürzel | Aktion |
+|---|---|
+| ⇧ + ziehen | Zonen anzeigen und Fenster einrasten |
+| ⇧ ⌘ + ziehen | Mehrere Zonen überspannen |
+| ⌃ ⌥ ← / → | Fenster in die vorherige / nächste Zone (danach auf den nächsten Monitor) |
+| ⌃ ⌥ ⇧ ← / → | Fenster über die benachbarte Zone strecken |
+| ⌃ ⌥ 1 … 9 | Fenster in Zone 1–9 legen |
+| ⌃ ⌥ ↩ | Ganzen Bildschirm füllen |
+| ⌃ ⌥ E | Layout-Editor öffnen |
+
+Die Tasten für das Ziehen änderst du unter *Einstellungen → Zones*.
+
+---
+
+## Für Entwickler
+
+### Architektur
+
+<img src="../../docs/assets/modules.svg" alt="Architektur: Menüleisten-App, Modul-Registry mit gemeinsamen Diensten, Zones-Modul und künftige Module" width="100%">
+
+Tessellarium ist eine native Menüleisten-App in **Swift 5.9, SwiftUI und AppKit**, gebaut als Swift Package. Sie ist als Suite angelegt: Jedes Werkzeug ist ein **Modul**, das an einen gemeinsamen Kern (Einstellungen, Berechtigungen, Tastenkürzel, UI-Kit) andockt.
+
+```
+Sources/Tessellarium
+├── App/            AppDelegate, status item, popover, windows
+├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
+│                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
+│                   ScreenGeometry, Benchmark
+├── UI/             glass design kit, menu bar popover, settings
+└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+                    overlay, layout editor, settings
+```
+
+**So funktioniert Zones**
+
+1. Ein reiner Lese-`CGEventTap` beobachtet Ziehbewegungen mit der linken Maustaste. Beim ersten Ereignis ermittelt er das Fenster unter dem Cursor (`AXUIElementCopyElementAtPosition`) und prüft, ob es wirklich bewegt wird, nicht skaliert und kein Text markiert wird.
+2. Solange die Taste gehalten wird, wird der Cursor gegen zwischengespeicherte Zonen-Rechtecke geprüft; ein durchklickbares `NSPanel` zeichnet die Zonen mit `NSVisualEffectView`-Unschärfe.
+3. Beim Loslassen wird das Fenster per `AXUIElementSetAttributeValue` skaliert und verschoben (Größe → Position → Größe, das funktioniert auch über Monitore hinweg).
+4. Zonen werden als Anteile (0…1) der nutzbaren Bildschirmfläche gespeichert, damit ein Layout zu jeder Auflösung passt. Layouts werden pro Display-UUID zugeordnet.
+
+**Ein Modul hinzufügen**
+
+```swift
+@MainActor
+final class MyModule: TessellariumModule {
+    let id = "my-module"; let name = "My Module"
+    let symbol = "sparkles"; let summary = "…"
+    let enabledByDefault = true
+    func start() { /* hotkeys, observers */ }
+    func stop()  { /* tear down */ }
+    func makeSettingsView() -> AnyView { AnyView(Text("…")) }
+    func makeMenuSection() -> AnyView? { nil }
+}
+// AppDelegate.applicationDidFinishLaunching:
+registry.register(MyModule())
+```
+
+### Bauen, testen, Benchmark
+
+```bash
+swift build
+swift test
+scripts/build-app.sh release
+./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+```
+
+`build-app.sh` signiert mit einer festen lokalen Identität, falls vorhanden, damit die Bedienungshilfen-Berechtigung Neubauten übersteht; sonst ad-hoc. Mit `SIGN_IDENTITY` wählst du eine Identität. `--bench` schickt 6 000 Ziehereignisse durch und gibt JSON aus.
+
+### Leistung (Apple Silicon, Release-Build)
+
+| Messgröße | Ergebnis |
+|---|---|
+| CPU im Leerlauf | 0 % (kein Polling nach erteilter Berechtigung) |
+| Speicher im Leerlauf | ≈ 30 MB |
+| Zonen-Treffertest pro Ziehereignis | ≈ 0,2 µs (ein 120-Hz-Frame sind 8 300 µs) |
+| Gesamte Verarbeitung pro Ereignis | 0,003–0,03 ms |
+| Neuzeichnen des Overlays bei Wechsel der Hervorhebung | ≈ 1 ms |
+| Lecks im App-Code (`leaks --atExit`) | 0 |
+| Tests | 29 Unit- und Performance-Tests |
+
+### Datenschutz & Sicherheit
+
+- Kein Netzwerkzugriff, keine Analyse, keine Telemetrie.
+- Einstellungen: `~/Library/Application Support/Tessellarium/settings.json`.
+- Die Bedienungshilfen werden nur genutzt, um Position und Größe von Fenstern zu lesen und zu setzen.
+
+### Mitwirken
+
+Issues und Pull Requests sind willkommen. Bitte vor einem Pull Request `swift test` ausführen.
+
+---
+
+## FAQ
+
+**Wie rastet man Fenster auf dem Mac in eigene Zonen ein?**  
+Installiere Tessellarium, erlaube die Bedienungshilfen und halte ⇧ Shift, während du ein Fenster ziehst. Layouts wählst oder gestaltest du im Editor (⌃⌥E).
+
+**Gibt es eine FancyZones-Alternative für macOS?**  
+Ja. Tessellarium bringt dieselbe Idee, eigene Zonen-Layouts mit Einrasten per Ziehen und überspannten Zonen, als native, kostenlose Open-Source-App auf den Mac.
+
+**Wie teile ich einen 49-Zoll-Ultrawide in drei oder mehr Bereiche?**  
+Wähle die Vorlage *Fokus Mitte* oder *3 / 4 Spalten* oder zeichne ein eigenes Layout und weise es in der Menüleiste dem Ultrawide zu.
+
+**Was unterscheidet es von Rectangle, Magnet, Moom oder Loop?**  
+Das sind tolle Werkzeuge, die vor allem auf feste Positionen wie Hälften und Drittel setzen. Tessellarium setzt auf deine eigenen Zonen-Layouts pro Monitor, mit visuellem Editor und Einrasten per Drag & Drop, was auf großen und Ultrawide-Bildschirmen am meisten zählt.
+
+**Funktioniert es mit mehreren Monitoren?**  
+Ja. Jeder Monitor hat sein eigenes Layout, und ⌃⌥←/→ schiebt ein Fenster nach der letzten Zone auf den nächsten Monitor.
+
+**Sammelt es Daten?**  
+Nein. Es funktioniert komplett offline.
+
+---
+
+## Lizenz
+
+[MIT](../../LICENSE) © 2026 stelmach-systems
+
+*Tessellarium ist ein unabhängiges Projekt. Es ist von zonenbasierten Fenstermanagern wie Microsoft PowerToys FancyZones inspiriert, steht aber in keiner Verbindung zu Microsoft und wird von Microsoft weder unterstützt noch gesponsert. PowerToys und FancyZones sind Marken der Microsoft Corporation. macOS ist eine Marke von Apple Inc.*

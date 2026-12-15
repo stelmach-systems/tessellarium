@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: macOS용 사용자 지정 창 영역" width="100%">
+
+# Tessellarium
+
+**macOS용 사용자 지정 창 영역. 어떤 모니터든, 특히 49인치 울트라와이드를 나만의 레이아웃으로 나누고 드래그 한 번이나 단축키 하나로 창을 배치하세요.**
+
+무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
+
+[English](../../README.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · **한국어**
+
+[모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
+
+</div>
+
+---
+
+## 모두를 위해
+
+### Tessellarium란?
+
+macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니다. 하지만 큰 모니터나 울트라와이드에서는 부족합니다. 가운데에 넓은 영역, 양옆에 좁은 영역처럼 세 개, 네 개, 다섯 개의 영역이 필요하죠. Tessellarium로 이런 영역(**존**)을 한 번만 그려 두면 창을 즉시 넣을 수 있습니다.
+
+<img src="../../docs/assets/how-it-works.svg" alt="창을 드래그할 때 Shift를 누르면 유리 질감의 존이 나타나고 창이 강조된 존에 맞춰집니다" width="100%">
+
+### 주요 기능
+
+- 🪟 **드래그로 스냅.** **⇧ Shift**를 누른 채 제목 막대로 창을 드래그하세요. 존이 나타나고, 원하는 존 위에서 놓으면 창이 그 존을 채웁니다.
+- 🧩 **여러 존에 걸치기.** **⌘ Command**도 함께 누르고 여러 존을 지나가거나, 두 존 사이의 틈에 창을 놓으세요.
+- ⌨️ **키보드로 조작.** 마우스 없이 창을 이동하고, 늘리고, 화면을 채울 수 있습니다.
+- 🎨 **나만의 레이아웃.** 열, 행, 그리드, 넓은 집중 영역 또는 완전히 자유로운 캔버스. 존을 이동하고 크기를 조절하면 가장자리가 서로 붙습니다.
+- 🖥️ **모니터마다 다른 레이아웃.** 울트라와이드는 세 열, 노트북 화면은 두 칸. 메뉴 막대에서 한 번의 클릭으로 전환하세요.
+- 🔒 **개인정보 보호.** 오프라인으로 동작하고 아무것도 수집하지 않으며, 설정은 로컬 파일 하나에 저장합니다.
+
+<img src="../../docs/assets/layouts.svg" alt="기본 템플릿: 가운데 집중, 세 열, 가운데와 분할된 양옆, 네 열, 그리드" width="100%">
+
+### 설치
+
+> 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
+
+미리 빌드된 다운로드는 [Releases](https://github.com/stelmach-systems/tessellarium/releases)에 올라올 예정입니다. 그 전까지는 2분 만에 직접 빌드할 수 있습니다:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+처음 실행할 때 **손쉬운 사용** 권한을 허용하세요: *시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용 → Tessellarium*. macOS는 다른 앱의 창을 움직이는 모든 앱에 이 권한을 요구합니다.
+
+### 키보드 단축키
+
+| 단축키 | 동작 |
+|---|---|
+| ⇧ + 드래그 | 존을 표시하고 창을 스냅 |
+| ⇧ ⌘ + 드래그 | 여러 존에 걸치기 |
+| ⌃ ⌥ ← / → | 이전 / 다음 존으로 이동(마지막 존 다음에는 다음 모니터로) |
+| ⌃ ⌥ ⇧ ← / → | 창을 옆 존까지 늘리기 |
+| ⌃ ⌥ 1 … 9 | 창을 1–9번 존에 배치 |
+| ⌃ ⌥ ↩ | 화면 전체 채우기 |
+| ⌃ ⌥ E | 레이아웃 편집기 열기 |
+
+드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
+
+---
+
+## 개발자를 위해
+
+### 아키텍처
+
+<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones 모듈과 향후 모듈" width="100%">
+
+Tessellarium는 **Swift 5.9, SwiftUI, AppKit**으로 만든 네이티브 메뉴 막대 앱이며 Swift Package로 빌드됩니다. 도구 모음으로 설계되어, 각 도구는 공통 코어(설정, 권한, 단축키, UI 키트)에 연결되는 **모듈**입니다.
+
+```
+Sources/Tessellarium
+├── App/            AppDelegate, status item, popover, windows
+├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
+│                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
+│                   ScreenGeometry, Benchmark
+├── UI/             glass design kit, menu bar popover, settings
+└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+                    overlay, layout editor, settings
+```
+
+**Zones의 동작 방식**
+
+1. 수신 전용 `CGEventTap`이 왼쪽 버튼 드래그를 감시합니다. 첫 이벤트에서 `AXUIElementCopyElementAtPosition`으로 커서 아래의 창을 찾고, 크기 조절이나 텍스트 선택이 아니라 실제로 창이 움직이는지 확인합니다.
+2. 보조 키를 누르는 동안 커서를 캐시된 존 사각형과 비교하고, 클릭이 통과되는 `NSPanel`이 `NSVisualEffectView` 블러로 존을 그립니다.
+3. 버튼을 놓으면 `AXUIElementSetAttributeValue`로 창의 크기와 위치를 설정합니다(크기 → 위치 → 크기 순서로 모니터 간 이동도 처리).
+4. 존은 화면 사용 가능 영역의 비율(0…1)로 저장되므로 하나의 레이아웃이 모든 해상도에 맞습니다. 레이아웃은 디스플레이 UUID별로 지정됩니다.
+
+**모듈 추가**
+
+```swift
+@MainActor
+final class MyModule: TessellariumModule {
+    let id = "my-module"; let name = "My Module"
+    let symbol = "sparkles"; let summary = "…"
+    let enabledByDefault = true
+    func start() { /* hotkeys, observers */ }
+    func stop()  { /* tear down */ }
+    func makeSettingsView() -> AnyView { AnyView(Text("…")) }
+    func makeMenuSection() -> AnyView? { nil }
+}
+// AppDelegate.applicationDidFinishLaunching:
+registry.register(MyModule())
+```
+
+### 빌드, 테스트, 벤치마크
+
+```bash
+swift build
+swift test
+scripts/build-app.sh release
+./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+```
+
+`build-app.sh`는 안정적인 로컬 서명 ID가 있으면 그것으로 서명하므로 다시 빌드해도 손쉬운 사용 권한이 유지됩니다. 없으면 애드혹 서명을 합니다. `SIGN_IDENTITY`로 지정할 수 있습니다. `--bench`는 드래그 처리를 6 000번 실행하고 JSON을 출력합니다.
+
+### 성능(Apple 실리콘, release 빌드)
+
+| 지표 | 결과 |
+|---|---|
+| 유휴 시 CPU | 0 %(권한 부여 후 폴링 없음) |
+| 유휴 시 메모리 | 약 30 MB |
+| 드래그 이벤트당 존 판정 | 약 0.2 µs(120 Hz 한 프레임은 8 300 µs) |
+| 이벤트 하나의 전체 처리 | 0.003–0.03 ms |
+| 강조 변경 시 오버레이 다시 그리기 | 약 1 ms |
+| 앱 코드의 누수(`leaks --atExit`) | 0 |
+| 테스트 | 단위 및 성능 테스트 29개 |
+
+### 개인정보 보호 및 보안
+
+- 네트워크 접근, 분석, 원격 측정이 없습니다.
+- 설정 파일: `~/Library/Application Support/Tessellarium/settings.json`.
+- 손쉬운 사용 권한은 창의 위치와 크기를 읽고 설정하는 데만 사용됩니다.
+
+### 기여하기
+
+이슈와 풀 리퀘스트를 환영합니다. 풀 리퀘스트 전에 `swift test`를 실행해 주세요.
+
+---
+
+## FAQ
+
+**Mac에서 창을 사용자 지정 존에 스냅하려면?**  
+Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift를 누른 채 창을 드래그하세요. 레이아웃은 편집기(⌃⌥E)에서 고르거나 만들 수 있습니다.
+
+**macOS용 FancyZones 대안이 있나요?**  
+네. Tessellarium는 드래그 스냅과 여러 존 걸치기를 지원하는 사용자 지정 존 레이아웃이라는 같은 아이디어를 네이티브 무료 오픈 소스 Mac 앱으로 제공합니다.
+
+**49인치 울트라와이드 모니터를 세 개 이상의 영역으로 나누려면?**  
+*가운데 집중* 또는 *3 / 4 열* 템플릿을 고르거나 직접 레이아웃을 그린 다음, 메뉴 막대에서 그 모니터에 지정하세요.
+
+**Rectangle, Magnet, Moom, Loop와 무엇이 다른가요?**  
+모두 훌륭한 도구로, 주로 절반이나 3분의 1 같은 미리 정한 위치를 중심으로 만들어졌습니다. Tessellarium는 모니터별 나만의 존 레이아웃, 시각적 편집기, 드래그 앤 드롭 스냅을 중심으로 만들어졌으며, 이는 큰 화면과 울트라와이드에서 가장 중요합니다.
+
+**여러 모니터에서도 작동하나요?**  
+네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
+
+**데이터를 수집하나요?**  
+아니요. 완전히 오프라인으로 동작합니다.
+
+---
+
+## 라이선스
+
+[MIT](../../LICENSE) © 2026 stelmach-systems
+
+*Tessellarium는 독립 프로젝트입니다. Microsoft PowerToys FancyZones 같은 존 기반 창 관리자에서 영감을 받았지만 Microsoft와 제휴하거나 Microsoft의 승인 또는 후원을 받지 않았습니다. PowerToys와 FancyZones는 Microsoft Corporation의 상표입니다. macOS는 Apple Inc.의 상표입니다.*

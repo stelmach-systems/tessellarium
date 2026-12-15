@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../../docs/assets/banner.svg" alt="Tessellarium:macOS 自定义窗口区域" width="100%">
+
+# Tessellarium
+
+**macOS 自定义窗口区域。把任何显示器,尤其是 49 英寸带鱼屏,划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。**
+
+免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
+
+[English](../../README.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · **简体中文** · [한국어](README.ko.md)
+
+[面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
+
+</div>
+
+---
+
+## 面向所有人
+
+### Tessellarium 是什么?
+
+macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器或带鱼屏上这远远不够:你需要三个、四个甚至五个区域,中间一个宽的,两侧几个窄的。Tessellarium 让你只需画一次这些区域(**区域/Zones**),之后就能瞬间把窗口放进去。
+
+<img src="../../docs/assets/how-it-works.svg" alt="拖动窗口时按住 Shift:出现玻璃质感的区域,窗口吸附到高亮区域" width="100%">
+
+### 功能
+
+- 🪟 **拖动吸附。** 按住 **⇧ Shift** 拖动窗口标题栏,区域随即出现;在某个区域上松开,窗口就会填满它。
+- 🧩 **跨越多个区域。** 再按住 **⌘ Command** 划过多个区域,或者把窗口放到两个区域之间的空隙。
+- ⌨️ **键盘操作。** 不碰鼠标即可移动、拉伸和最大化窗口。
+- 🎨 **自定义布局。** 列、行、网格、宽大的专注区,或完全自由的画布。可以移动和调整区域大小,边缘会相互吸附。
+- 🖥️ **每台显示器一个布局。** 带鱼屏用三列,笔记本屏幕用左右两半。在菜单栏一键切换。
+- 🔒 **注重隐私。** 离线运行,不收集任何数据,设置保存在一个本地文件中。
+
+<img src="../../docs/assets/layouts.svg" alt="内置模板:居中专注、三列、中间加分割两侧、四列、网格" width="100%">
+
+### 安装
+
+> 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
+
+现成的安装包将发布在 [Releases](https://github.com/stelmach-systems/tessellarium/releases)。在此之前,两分钟即可自行构建:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+首次启动时请允许**辅助功能**权限:*系统设置 → 隐私与安全性 → 辅助功能 → Tessellarium*。macOS 要求所有移动其他应用窗口的应用获得此权限。
+
+### 键盘快捷键
+
+| 快捷键 | 作用 |
+|---|---|
+| ⇧ + 拖动 | 显示区域并吸附窗口 |
+| ⇧ ⌘ + 拖动 | 跨越多个区域 |
+| ⌃ ⌥ ← / → | 移到上一个 / 下一个区域(最后一个区域之后移到下一台显示器) |
+| ⌃ ⌥ ⇧ ← / → | 把窗口拉伸到相邻区域 |
+| ⌃ ⌥ 1 … 9 | 把窗口放进第 1–9 个区域 |
+| ⌃ ⌥ ↩ | 铺满整个屏幕 |
+| ⌃ ⌥ E | 打开布局编辑器 |
+
+拖动用的按键可在 *设置 → Zones* 中修改。
+
+---
+
+## 面向开发者
+
+### 架构
+
+<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones 模块及未来的模块" width="100%">
+
+Tessellarium 是用 **Swift 5.9、SwiftUI 和 AppKit** 编写的原生菜单栏应用,以 Swift Package 形式构建。它被设计为一套工具:每个工具都是一个接入公共核心(设置、权限、快捷键、UI 组件)的**模块**。
+
+```
+Sources/Tessellarium
+├── App/            AppDelegate, status item, popover, windows
+├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
+│                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
+│                   ScreenGeometry, Benchmark
+├── UI/             glass design kit, menu bar popover, settings
+└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+                    overlay, layout editor, settings
+```
+
+**Zones 的工作原理**
+
+1. 一个只监听的 `CGEventTap` 观察鼠标左键拖动。第一次拖动事件时,它通过 `AXUIElementCopyElementAtPosition` 找到光标下的窗口,并确认窗口确实在移动,而不是在调整大小或选择文本。
+2. 按住修饰键时,光标位置会与缓存的区域矩形进行比对;一个可点击穿透的 `NSPanel` 用 `NSVisualEffectView` 模糊效果绘制区域。
+3. 松开鼠标后,通过 `AXUIElementSetAttributeValue` 设置窗口大小和位置(大小 → 位置 → 大小,可正确处理跨显示器移动)。
+4. 区域以屏幕可用面积的比例(0…1)保存,因此同一布局适用于任何分辨率。布局按显示器 UUID 分配。
+
+**添加模块**
+
+```swift
+@MainActor
+final class MyModule: TessellariumModule {
+    let id = "my-module"; let name = "My Module"
+    let symbol = "sparkles"; let summary = "…"
+    let enabledByDefault = true
+    func start() { /* hotkeys, observers */ }
+    func stop()  { /* tear down */ }
+    func makeSettingsView() -> AnyView { AnyView(Text("…")) }
+    func makeMenuSection() -> AnyView? { nil }
+}
+// AppDelegate.applicationDidFinishLaunching:
+registry.register(MyModule())
+```
+
+### 构建、测试、基准
+
+```bash
+swift build
+swift test
+scripts/build-app.sh release
+./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+```
+
+如果存在稳定的本地签名身份,`build-app.sh` 会用它签名,这样重新构建后辅助功能权限仍然有效;否则使用临时(ad hoc)签名。可通过 `SIGN_IDENTITY` 指定。`--bench` 会运行 6 000 次拖动事件并输出 JSON。
+
+### 性能(Apple 芯片,release 构建)
+
+| 指标 | 结果 |
+|---|---|
+| 空闲时 CPU | 0 %(授权后不再轮询) |
+| 空闲时内存 | 约 30 MB |
+| 每次拖动事件的区域命中检测 | 约 0.2 µs(120 Hz 的一帧为 8 300 µs) |
+| 单个事件的完整处理 | 0.003–0.03 ms |
+| 高亮变化时的覆盖层重绘 | 约 1 ms |
+| 应用代码内存泄漏(`leaks --atExit`) | 0 |
+| 测试 | 29 个单元测试和性能测试 |
+
+### 隐私与安全
+
+- 不联网,无分析,无遥测。
+- 设置文件:`~/Library/Application Support/Tessellarium/settings.json`。
+- 辅助功能权限仅用于读取和设置窗口的位置与大小。
+
+### 参与贡献
+
+欢迎提交 Issue 和 Pull Request。提交 Pull Request 前请运行 `swift test`。
+
+---
+
+## FAQ
+
+**如何在 Mac 上把窗口吸附到自定义区域?**  
+安装 Tessellarium,允许辅助功能权限,然后按住 ⇧ Shift 拖动窗口。在布局编辑器(⌃⌥E)中选择或设计布局。
+
+**macOS 上有 FancyZones 的替代品吗?**  
+有。Tessellarium 把同样的理念,即支持拖动吸附和跨区域的自定义区域布局,以原生、免费、开源的 Mac 应用形式带到 Mac 上。
+
+**如何把 49 英寸带鱼屏分成三个或更多区域?**  
+选择 *居中专注* 或 *3 / 4 列* 模板,或自己绘制布局,然后在菜单栏把它分配给该显示器。
+
+**它和 Rectangle、Magnet、Moom、Loop 有什么不同?**  
+这些都是很好的工具,主要围绕半屏、三分之一屏等预设位置设计。Tessellarium 围绕你为每台显示器自定义的区域布局,并提供可视化编辑器和拖放吸附,这在大屏和带鱼屏上最为重要。
+
+**支持多显示器吗?**  
+支持。每台显示器有自己的布局,⌃⌥←/→ 在最后一个区域之后会把窗口移到下一台显示器。
+
+**会收集数据吗?**  
+不会。完全离线运行。
+
+---
+
+## 许可证
+
+[MIT](../../LICENSE) © 2026 stelmach-systems
+
+*Tessellarium 是一个独立项目。它受到 Microsoft PowerToys FancyZones 等基于区域的窗口管理器启发,但与 Microsoft 没有关联,也未获得 Microsoft 的认可或赞助。PowerToys 和 FancyZones 是 Microsoft Corporation 的商标。macOS 是 Apple Inc. 的商标。*

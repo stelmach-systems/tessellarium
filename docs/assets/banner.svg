@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="t">
+  <title id="t">Tessellarium: custom window zones for macOS</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f22"/><stop offset="1" stop-color="#1c1038"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5494ff"/><stop offset="1" stop-color="#9a61ff"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="80"/></filter>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#6b5bff" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="1600" height="520" rx="32" fill="url(#bg)"/>
+  <circle cx="220" cy="90" r="230" fill="#3d7bff" opacity=".38" filter="url(#blur)"/>
+  <circle cx="1420" cy="470" r="250" fill="#9b4dff" opacity=".34" filter="url(#blur)"/>
+  <circle cx="1100" cy="40" r="160" fill="#36d6f0" opacity=".16" filter="url(#blur)"/>
+  <!-- app icon -->
+  <g transform="translate(110 150)" filter="url(#sh)">
+    <rect width="200" height="200" rx="52" fill="url(#acc)"/>
+    <rect width="200" height="200" rx="52" fill="url(#sheen)"/>
+    <g fill="#fff">
+      <rect x="34" y="52" width="36" height="96" rx="9" opacity=".75"/>
+      <rect x="80" y="52" width="40" height="96" rx="9"/>
+      <rect x="130" y="52" width="36" height="44" rx="9" opacity=".75"/>
+      <rect x="130" y="104" width="36" height="44" rx="9" opacity=".75"/>
+    </g>
+  </g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff">
+    <text x="360" y="250" font-size="104" font-weight="800" letter-spacing="-2">Tessellarium</text>
+    <text x="364" y="312" font-size="34" font-weight="500" opacity=".78">Custom window zones for macOS</text>
+    <text x="364" y="362" font-size="22" font-weight="500" opacity=".5">Ultrawide-ready · drag to snap · keyboard shortcuts · free &amp; open source</text>
+  </g>
+  <!-- mini ultrawide -->
+  <g transform="translate(1180 175) scale(.82)">
+    <rect width="400" height="150" rx="16" fill="#05070f" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+    <rect x="10" y="10" width="92" height="130" rx="10" fill="url(#gl)" stroke="#fff" stroke-opacity=".4"/>
+    <rect x="110" y="10" width="180" height="130" rx="10" fill="url(#acc)" opacity=".9"/>
+    <rect x="298" y="10" width="92" height="61" rx="10" fill="url(#gl)" stroke="#fff" stroke-opacity=".4"/>
+    <rect x="298" y="79" width="92" height="61" rx="10" fill="url(#gl)" stroke="#fff" stroke-opacity=".4"/>
+    <rect x="180" y="150" width="40" height="22" fill="#0d1226"/><rect x="140" y="170" width="120" height="8" rx="4" fill="#0d1226"/>
+  </g>
+</svg>

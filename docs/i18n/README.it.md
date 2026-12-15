@@ -1,0 +1,173 @@
+<div align="center">
+
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: zone personalizzate per le finestre su macOS" width="100%">
+
+# Tessellarium
+
+**Zone personalizzate per le finestre su macOS. Dividi qualsiasi monitor, soprattutto un ultrawide da 49", nel tuo layout e aggancia le finestre con un trascinamento o una scorciatoia.**
+
+Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tracciamento
+
+[English](../../README.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Italiano** · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+
+[Per tutti](#per-tutti) · [Per sviluppatori](#per-sviluppatori) · [FAQ](#faq)
+
+</div>
+
+---
+
+## Per tutti
+
+### Che cos'è Tessellarium?
+
+macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un monitor grande o ultrawide non basta: vuoi tre, quattro o cinque aree, una larga al centro e altre strette ai lati. Con Tessellarium disegni queste aree (**zone**) una volta e poi ci rilasci le finestre all'istante.
+
+<img src="../../docs/assets/how-it-works.svg" alt="Tieni premuto Shift mentre trascini una finestra: appaiono zone in vetro e la finestra si aggancia a quella evidenziata" width="100%">
+
+### Cosa puoi fare
+
+- 🪟 **Aggancio trascinando.** Tieni premuto **⇧ Shift** mentre trascini una finestra dalla barra del titolo. Appaiono le zone; rilascia sopra una e la finestra la riempie.
+- 🧩 **Più zone insieme.** Tieni premuto anche **⌘ Command** e passa sopra più zone, oppure rilascia la finestra nello spazio tra due zone.
+- ⌨️ **Da tastiera.** Sposta, allarga e ingrandisci le finestre senza toccare il mouse.
+- 🎨 **Layout tutti tuoi.** Colonne, righe, griglie, un'ampia area di focus o una tela completamente libera. Sposta e ridimensiona le zone; i bordi si agganciano tra loro.
+- 🖥️ **Un layout per monitor.** L'ultrawide ha tre colonne, lo schermo del portatile due metà. Cambi con un clic dalla barra dei menu.
+- 🔒 **Privato.** Funziona offline, non raccoglie nulla e salva le impostazioni in un unico file locale.
+
+<img src="../../docs/assets/layouts.svg" alt="Modelli integrati: focus centrale, tre colonne, centro con lati divisi, quattro colonne, griglia" width="100%">
+
+### Installazione
+
+> Requisiti: macOS 14 Sonoma o successivo (Apple silicon o Intel).
+
+I download pronti arriveranno in [Releases](https://github.com/stelmach-systems/tessellarium/releases). Nel frattempo puoi compilarla in due minuti:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+Al primo avvio consenti l'accesso ad **Accessibilità**: *Impostazioni di Sistema → Privacy e sicurezza → Accessibilità → Tessellarium*. macOS lo richiede a ogni app che sposta le finestre di altre app.
+
+### Scorciatoie da tastiera
+
+| Scorciatoia | Azione |
+|---|---|
+| ⇧ + trascina | Mostra le zone e aggancia la finestra |
+| ⇧ ⌘ + trascina | Estendi su più zone |
+| ⌃ ⌥ ← / → | Sposta la finestra nella zona precedente / successiva (poi sul monitor seguente) |
+| ⌃ ⌥ ⇧ ← / → | Allarga la finestra sulla zona vicina |
+| ⌃ ⌥ 1 … 9 | Metti la finestra nella zona 1–9 |
+| ⌃ ⌥ ↩ | Riempi tutto lo schermo |
+| ⌃ ⌥ E | Apri l'editor dei layout |
+
+I tasti per il trascinamento si cambiano in *Impostazioni → Zones*.
+
+---
+
+## Per sviluppatori
+
+### Architettura
+
+<img src="../../docs/assets/modules.svg" alt="Architettura: app nella barra dei menu, registro dei moduli con servizi condivisi, modulo Zones e moduli futuri" width="100%">
+
+Tessellarium è un'app nativa per la barra dei menu in **Swift 5.9, SwiftUI e AppKit**, costruita come Swift Package. È pensata come una suite: ogni strumento è un **modulo** che si collega a un nucleo comune (impostazioni, permessi, scorciatoie, kit UI).
+
+```
+Sources/Tessellarium
+├── App/            AppDelegate, status item, popover, windows
+├── Core/           TessellariumModule + ModuleRegistry, SettingsStore (JSON),
+│                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
+│                   ScreenGeometry, Benchmark
+├── UI/             glass design kit, menu bar popover, settings
+└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+                    overlay, layout editor, settings
+```
+
+**Come funziona Zones**
+
+1. Un `CGEventTap` in sola lettura osserva i trascinamenti con il tasto sinistro. Al primo evento trova la finestra sotto il cursore (`AXUIElementCopyElementAtPosition`) e verifica che si stia davvero spostando, non ridimensionando né selezionando testo.
+2. Finché il tasto è premuto, il cursore viene confrontato con i rettangoli delle zone in cache; un `NSPanel` trasparente ai clic disegna le zone con la sfocatura `NSVisualEffectView`.
+3. Al rilascio la finestra viene ridimensionata e spostata con `AXUIElementSetAttributeValue` (dimensione → posizione → dimensione, che gestisce gli spostamenti tra monitor).
+4. Le zone sono salvate come frazioni (0…1) dell'area utile dello schermo, quindi un layout va bene per ogni risoluzione. I layout sono assegnati per UUID del display.
+
+**Aggiungere un modulo**
+
+```swift
+@MainActor
+final class MyModule: TessellariumModule {
+    let id = "my-module"; let name = "My Module"
+    let symbol = "sparkles"; let summary = "…"
+    let enabledByDefault = true
+    func start() { /* hotkeys, observers */ }
+    func stop()  { /* tear down */ }
+    func makeSettingsView() -> AnyView { AnyView(Text("…")) }
+    func makeMenuSection() -> AnyView? { nil }
+}
+// AppDelegate.applicationDidFinishLaunching:
+registry.register(MyModule())
+```
+
+### Compilare, testare, misurare
+
+```bash
+swift build
+swift test
+scripts/build-app.sh release
+./build/Tessellarium.app/Contents/MacOS/Tessellarium --bench
+```
+
+`build-app.sh` firma con un'identità locale stabile se esiste, così il permesso di Accessibilità sopravvive alle ricompilazioni; altrimenti firma ad hoc. Scegli l'identità con `SIGN_IDENTITY`. `--bench` esegue 6 000 eventi di trascinamento e stampa JSON.
+
+### Prestazioni (Apple silicon, build release)
+
+| Metrica | Risultato |
+|---|---|
+| CPU a riposo | 0 % (nessun polling dopo il permesso) |
+| Memoria a riposo | ≈ 30 MB |
+| Rilevamento zona per evento di trascinamento | ≈ 0,2 µs (un fotogramma a 120 Hz dura 8 300 µs) |
+| Gestione completa di un evento | 0,003–0,03 ms |
+| Ridisegno della sovrapposizione al cambio di evidenziazione | ≈ 1 ms |
+| Leak nel codice dell'app (`leaks --atExit`) | 0 |
+| Test | 29 test unitari e di prestazioni |
+
+### Privacy e sicurezza
+
+- Nessun accesso alla rete, nessuna analitica, nessuna telemetria.
+- Impostazioni in `~/Library/Application Support/Tessellarium/settings.json`.
+- L'Accessibilità serve solo a leggere e impostare posizione e dimensione delle finestre.
+
+### Contribuire
+
+Issue e pull request sono benvenute. Esegui `swift test` prima di aprire una pull request.
+
+---
+
+## FAQ
+
+**Come aggancio le finestre a zone personalizzate su Mac?**  
+Installa Tessellarium, consenti l'Accessibilità e tieni premuto ⇧ Shift mentre trascini una finestra. Scegli o crea un layout nell'editor (⌃⌥E).
+
+**Esiste un'alternativa a FancyZones per macOS?**  
+Sì. Tessellarium porta la stessa idea, layout di zone personalizzati con aggancio al trascinamento e zone multiple, su Mac come app nativa, gratuita e open source.
+
+**Come divido un monitor ultrawide da 49 pollici in tre o più aree?**  
+Scegli il modello *Focus centrale* o *3 / 4 colonne*, oppure disegna un tuo layout, e assegnalo al monitor dalla barra dei menu.
+
+**In cosa è diverso da Rectangle, Magnet, Moom o Loop?**  
+Sono ottimi strumenti, basati soprattutto su posizioni predefinite come metà e terzi. Tessellarium è basato sui tuoi layout di zone per ogni monitor, con editor visivo e aggancio trascina e rilascia, ciò che conta di più su schermi grandi e ultrawide.
+
+**Funziona con più monitor?**  
+Sì. Ogni display ha il suo layout e ⌃⌥←/→ porta la finestra sul monitor successivo dopo l'ultima zona.
+
+**Raccoglie dati?**  
+No. Funziona completamente offline.
+
+---
+
+## Licenza
+
+[MIT](../../LICENSE) © 2026 stelmach-systems
+
+*Tessellarium è un progetto indipendente. Si ispira ai gestori di finestre a zone come Microsoft PowerToys FancyZones, ma non è affiliato, approvato né sponsorizzato da Microsoft. PowerToys e FancyZones sono marchi di Microsoft Corporation. macOS è un marchio di Apple Inc.*

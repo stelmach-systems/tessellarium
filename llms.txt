@@ -1,0 +1,16 @@
+# Tessellarium
+
+> Tessellarium is a free, open-source macOS menu bar app (Swift, SwiftUI, AppKit) for custom window zones: split any monitor, especially 49-inch and other ultrawide displays, into your own layout and snap windows into zones by dragging with Shift or with keyboard shortcuts. It is an independent FancyZones-style window manager for Mac, not affiliated with Microsoft.
+
+Key facts:
+- Platform: macOS 14 Sonoma or newer, Apple silicon and Intel. License: MIT.
+- Snap by dragging: hold Shift while dragging a window; hold Shift+Command to span several zones; dropping in the gap between two zones spans both.
+- Shortcuts: Control+Option+Left/Right move between zones (and monitors), Control+Option+Shift+Left/Right extend over the next zone, Control+Option+1..9 snap to zone N, Control+Option+Return fill screen, Control+Option+E open the layout editor.
+- Layout editor: templates (columns, rows, grid, focus center, center with sides, free canvas), drag/resize zones with edge snapping, spacing, one layout per monitor.
+- Privacy: fully offline, no telemetry; needs only the Accessibility permission to move windows.
+- Architecture: modular suite; each tool implements the `TessellariumModule` protocol and registers in a ModuleRegistry. Zones uses a listen-only CGEventTap and the Accessibility API (AXUIElement).
+- Build: `scripts/build-app.sh --install --run`; tests: `swift test`; benchmark: `Tessellarium --bench`.
+
+## Docs
+- [README (English)](https://github.com/stelmach-systems/tessellarium/blob/main/README.md)
+- Translations: Polish, German, Spanish, Italian, French, Portuguese, Ukrainian, Japanese, Chinese, Korean in `docs/i18n/`
