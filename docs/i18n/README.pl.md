@@ -32,6 +32,7 @@ macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub 
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
 - 🔒 **Prywatność.** Działa offline, niczego nie zbiera, ustawienia trzyma w jednym lokalnym pliku.
+- 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
 
 <img src="../../docs/assets/layouts.svg" alt="Wbudowane szablony: fokus w centrum, trzy kolumny, centrum z bokami, cztery kolumny, siatka" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 29 testów jednostkowych i wydajnościowych |
+| Testy | 31 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 

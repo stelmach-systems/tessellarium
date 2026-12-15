@@ -32,6 +32,7 @@ macOS puede colocar una ventana en la mitad izquierda o derecha de la pantalla. 
 - 🎨 **Tus propios diseños.** Columnas, filas, cuadrículas, un área de enfoque ancha o un lienzo totalmente libre. Mueve y redimensiona zonas; los bordes se imantan entre sí.
 - 🖥️ **Un diseño por monitor.** El ultrapanorámico tiene tres columnas y la pantalla del portátil dos mitades. Cambia desde la barra de menús con un clic.
 - 🔒 **Privado.** Funciona sin conexión, no recopila nada y guarda los ajustes en un único archivo local.
+- 🌍 **Interfaz en inglés y polaco**, según el idioma de macOS (se puede cambiar en Ajustes).
 
 <img src="../../docs/assets/layouts.svg" alt="Plantillas incluidas: enfoque central, tres columnas, centro con laterales divididos, cuatro columnas, cuadrícula" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Gestión completa de un evento | 0,003–0,03 ms |
 | Redibujado de la capa al cambiar el resaltado | ≈ 1 ms |
 | Fugas en el código de la app (`leaks --atExit`) | 0 |
-| Pruebas | 29 pruebas unitarias y de rendimiento |
+| Pruebas | 31 pruebas unitarias y de rendimiento |
 
 ### Privacidad y seguridad
 

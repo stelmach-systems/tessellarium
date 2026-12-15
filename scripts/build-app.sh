@@ -22,6 +22,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/Tessellarium" "$APP/Contents/MacOS/Tessellarium"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 # A stable identity keeps the Accessibility permission between rebuilds; ad-hoc
 # signing changes the code hash every build, so macOS forgets the permission.

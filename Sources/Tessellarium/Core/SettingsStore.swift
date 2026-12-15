@@ -3,6 +3,7 @@ import Foundation
 /// Settings shared by the whole app. Each module keeps its own section.
 struct AppSettings: Codable {
     var enabledModules: [String: Bool] = [:]
+    var language: AppLanguage = .system
     var zones = ZonesSettings()
 
     init() {}
@@ -10,6 +11,7 @@ struct AppSettings: Codable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         enabledModules = try c.decodeIfPresent([String: Bool].self, forKey: .enabledModules) ?? [:]
+        language = (try? c.decodeIfPresent(AppLanguage.self, forKey: .language)) ?? .system
         zones = (try? c.decodeIfPresent(ZonesSettings.self, forKey: .zones)) ?? ZonesSettings()
     }
 }
@@ -19,7 +21,10 @@ final class SettingsStore: ObservableObject {
     static let shared = SettingsStore()
 
     @Published var settings: AppSettings {
-        didSet { scheduleSave() }
+        didSet {
+            Localization.language = settings.language
+            scheduleSave()
+        }
     }
 
     let fileURL: URL
@@ -38,6 +43,7 @@ final class SettingsStore: ObservableObject {
         } else {
             settings = AppSettings()
         }
+        Localization.language = settings.language
     }
 
     private func scheduleSave() {

@@ -22,7 +22,7 @@ struct MenuBarView: View {
                 Button {
                     AppActions.openEditor()
                 } label: {
-                    Label("Edytor układów", systemImage: "square.and.pencil")
+                    Label(L("Edytor układów", "Layout editor"), systemImage: "square.and.pencil")
                 }
                 .buttonStyle(GlassButtonStyle(prominent: true))
 
@@ -32,7 +32,7 @@ struct MenuBarView: View {
                     Image(systemName: "gearshape.fill")
                 }
                 .buttonStyle(GlassButtonStyle())
-                .help("Ustawienia")
+                .help(L("Ustawienia", "Settings"))
 
                 Spacer()
 
@@ -42,7 +42,7 @@ struct MenuBarView: View {
                     Image(systemName: "power")
                 }
                 .buttonStyle(GlassButtonStyle())
-                .help("Zakończ Tessellarium")
+                .help(L("Zakończ Tessellarium", "Quit Tessellarium"))
             }
         }
         .padding(16)
@@ -51,11 +51,11 @@ struct MenuBarView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            IconBadge(symbol: "square.grid.3x2.fill", size: 38)
+            AppIconView(size: 40)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Tessellarium")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                Text(permissions.isTrusted ? "Gotowe do pracy" : "Wymaga uprawnień Dostępności")
+                Text(permissions.isTrusted ? L("Gotowe do pracy", "Ready") : L("Wymaga uprawnień Dostępności", "Needs Accessibility permission"))
                     .font(.caption)
                     .foregroundStyle(permissions.isTrusted ? Color.secondary : Color.orange)
             }
@@ -92,17 +92,17 @@ struct MenuBarView: View {
 struct PermissionCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Nadaj uprawnienie Dostępności", systemImage: "hand.raised.fill")
+            Label(L("Nadaj uprawnienie Dostępności", "Grant Accessibility permission"), systemImage: "hand.raised.fill")
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.orange)
-            Text("Bez niego Tessellarium nie może przesuwać okien. Włącz Tessellarium w Ustawieniach systemowych → Prywatność i ochrona → Dostępność.")
+            Text(L("Bez niego Tessellarium nie może przesuwać okien. Włącz Tessellarium w Ustawieniach systemowych → Prywatność i ochrona → Dostępność.", "Without it Tessellarium cannot move windows. Turn on Tessellarium in System Settings → Privacy & Security → Accessibility."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
-                Button("Poproś o dostęp") { Permissions.shared.request() }
+                Button(L("Poproś o dostęp", "Request access")) { Permissions.shared.request() }
                     .buttonStyle(GlassButtonStyle(prominent: true))
-                Button("Otwórz Ustawienia") { Permissions.shared.openSystemSettings() }
+                Button(L("Otwórz Ustawienia", "Open Settings")) { Permissions.shared.openSystemSettings() }
                     .buttonStyle(GlassButtonStyle())
             }
         }

@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private func setupStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            button.image = NSImage(systemSymbolName: "square.grid.3x2.fill", accessibilityDescription: "Tessellarium")
+            button.image = BrandImages.menuBarIcon
             button.target = self
             button.action = #selector(togglePopover(_:))
         }
@@ -78,14 +78,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func openEditor() {
         popover.performClose(nil)
-        WindowRouter.shared.open(id: "editor", title: "Tessellarium – edytor układów", size: CGSize(width: 1180, height: 760)) {
+        WindowRouter.shared.open(id: "editor", title: L("Tessellarium – edytor układów", "Tessellarium – layout editor"), size: CGSize(width: 1180, height: 760)) {
             LayoutEditorView(store: self.store)
         }
     }
 
     func openSettings() {
         popover.performClose(nil)
-        WindowRouter.shared.open(id: "settings", title: "Tessellarium – ustawienia", size: CGSize(width: 900, height: 640)) {
+        WindowRouter.shared.open(id: "settings", title: L("Tessellarium – ustawienia", "Tessellarium – settings"), size: CGSize(width: 900, height: 640)) {
             SettingsView(registry: self.registry, store: self.store)
         }
     }

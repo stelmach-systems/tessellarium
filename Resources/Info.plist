@@ -8,6 +8,15 @@
     <string>Tessellarium</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.stelmach-systems.Tessellarium</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>pl</string>
+    </array>
     <key>CFBundleExecutable</key>
     <string>Tessellarium</string>
     <key>CFBundlePackageType</key>
@@ -23,6 +32,6 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSAccessibilityUsageDescription</key>
-    <string>Tessellarium potrzebuje dostępu do funkcji Dostępności, aby przesuwać i zmieniać rozmiar okien w strefach.</string>
+    <string>Tessellarium needs Accessibility access to move and resize windows into zones.</string>
 </dict>
 </plist>

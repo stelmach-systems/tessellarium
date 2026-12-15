@@ -86,19 +86,19 @@ struct ZonesSettingsView: View {
                 IconBadge(symbol: module.symbol, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Zones").font(.system(size: 28, weight: .bold, design: .rounded))
-                    Text("Dziel monitor na strefy i układaj w nich okna.").foregroundStyle(.secondary)
+                    Text(L("Dziel monitor na strefy i układaj w nich okna.", "Split your monitor into zones and arrange windows in them.")).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button {
                     AppActions.openEditor()
                 } label: {
-                    Label("Edytor układów", systemImage: "square.and.pencil")
+                    Label(L("Edytor układów", "Layout editor"), systemImage: "square.and.pencil")
                 }
                 .buttonStyle(GlassButtonStyle(prominent: true))
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                SectionTitle(text: "Układ na każdym monitorze")
+                SectionTitle(text: L("Układ na każdym monitorze", "Layout on each monitor"))
                 ForEach(NSScreen.screens, id: \.stableID) { screen in
                     SettingRow(title: screen.localizedName,
                                subtitle: "\(Int(screen.frame.width))×\(Int(screen.frame.height)) pt") {
@@ -118,50 +118,50 @@ struct ZonesSettingsView: View {
             .glassCard()
 
             VStack(alignment: .leading, spacing: 6) {
-                SectionTitle(text: "Przeciąganie okien")
-                SettingRow(title: "Klawisz pokazujący strefy",
-                           subtitle: "Przytrzymaj go podczas przeciągania okna za pasek tytułu.") {
+                SectionTitle(text: L("Przeciąganie okien", "Dragging windows"))
+                SettingRow(title: L("Klawisz pokazujący strefy", "Key that shows zones"),
+                           subtitle: L("Przytrzymaj go podczas przeciągania okna za pasek tytułu.", "Hold it while dragging a window by its title bar.")) {
                     Picker("", selection: $store.settings.zones.dragModifier) {
                         ForEach(ModifierKey.allCases) { key in Text(key.title).tag(key) }
                     }
                     .labelsHidden()
                     .frame(width: 160)
                 }
-                SettingRow(title: "Klawisz łączenia stref",
-                           subtitle: "Przytrzymaj dodatkowo i przeciągnij przez kilka stref, aby rozciągnąć okno.") {
+                SettingRow(title: L("Klawisz łączenia stref", "Key for spanning zones"),
+                           subtitle: L("Przytrzymaj dodatkowo i przeciągnij przez kilka stref, aby rozciągnąć okno.", "Also hold it and drag across several zones to stretch the window.")) {
                     Picker("", selection: $store.settings.zones.spanModifier) {
                         ForEach(ModifierKey.allCases) { key in Text(key.title).tag(key) }
                     }
                     .labelsHidden()
                     .frame(width: 160)
                 }
-                SettingRow(title: "Pokazuj strefy bez klawisza",
-                           subtitle: "Strefy przy każdym przeciąganiu; klawisz je wtedy wyłącza.") {
+                SettingRow(title: L("Pokazuj strefy bez klawisza", "Show zones without a key"),
+                           subtitle: L("Strefy przy każdym przeciąganiu; klawisz je wtedy wyłącza.", "Zones on every drag; the key then turns them off.")) {
                     Toggle("", isOn: $store.settings.zones.activateWithoutModifier)
                         .toggleStyle(.switch).labelsHidden()
                 }
-                SettingRow(title: "Numery stref na nakładce") {
+                SettingRow(title: L("Numery stref na nakładce", "Zone numbers on the overlay")) {
                     Toggle("", isOn: $store.settings.zones.showZoneNumbers)
                         .toggleStyle(.switch).labelsHidden()
                 }
-                Text("Upuszczenie okna w przerwie między strefami rozciąga je na obie.")
+                Text(L("Upuszczenie okna w przerwie między strefami rozciąga je na obie.", "Dropping a window in the gap between zones spans both."))
                     .font(.caption).foregroundStyle(.secondary).padding(.top, 2)
             }
             .glassCard()
 
             VStack(alignment: .leading, spacing: 8) {
-                SettingRow(title: "Skróty klawiszowe") {
+                SettingRow(title: L("Skróty klawiszowe", "Keyboard shortcuts")) {
                     Toggle("", isOn: $store.settings.zones.hotkeysEnabled)
                         .toggleStyle(.switch).labelsHidden()
                         .onChange(of: store.settings.zones.hotkeysEnabled) { _, _ in
                             module.registerHotkeys()
                         }
                 }
-                shortcut("⌃⌥ ← / →", "Przenieś okno do poprzedniej / następnej strefy (dalej: na kolejny monitor)")
-                shortcut("⌃⌥⇧ ← / →", "Rozciągnij okno na sąsiednią strefę")
-                shortcut("⌃⌥ 1 … 9", "Wrzuć okno do strefy o danym numerze")
-                shortcut("⌃⌥ ↩", "Wypełnij cały ekran")
-                shortcut("⌃⌥ E", "Otwórz edytor układów")
+                shortcut("⌃⌥ ← / →", L("Przenieś okno do poprzedniej / następnej strefy (dalej: na kolejny monitor)", "Move the window to the previous / next zone (then to the next monitor)"))
+                shortcut("⌃⌥⇧ ← / →", L("Rozciągnij okno na sąsiednią strefę", "Stretch the window over the neighbouring zone"))
+                shortcut("⌃⌥ 1 … 9", L("Wrzuć okno do strefy o danym numerze", "Put the window into the zone with that number"))
+                shortcut("⌃⌥ ↩", L("Wypełnij cały ekran", "Fill the whole screen"))
+                shortcut("⌃⌥ E", L("Otwórz edytor układów", "Open the layout editor"))
             }
             .glassCard()
         }

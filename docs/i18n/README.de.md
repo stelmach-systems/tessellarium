@@ -32,6 +32,7 @@ macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf ei
 - 🎨 **Eigene Layouts.** Spalten, Zeilen, Raster, ein breiter Fokusbereich oder eine völlig freie Leinwand. Zonen verschieben und skalieren; Kanten rasten aneinander ein.
 - 🖥️ **Ein Layout pro Monitor.** Der Ultrawide bekommt drei Spalten, der Laptop zwei Hälften. Umschalten mit einem Klick in der Menüleiste.
 - 🔒 **Privat.** Funktioniert offline, sammelt nichts, speichert die Einstellungen in einer lokalen Datei.
+- 🌍 **Oberfläche auf Englisch und Polnisch**, passend zur macOS-Sprache (in den Einstellungen änderbar).
 
 <img src="../../docs/assets/layouts.svg" alt="Integrierte Vorlagen: Fokus Mitte, drei Spalten, Mitte mit geteilten Seiten, vier Spalten, Raster" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Gesamte Verarbeitung pro Ereignis | 0,003–0,03 ms |
 | Neuzeichnen des Overlays bei Wechsel der Hervorhebung | ≈ 1 ms |
 | Lecks im App-Code (`leaks --atExit`) | 0 |
-| Tests | 29 Unit- und Performance-Tests |
+| Tests | 31 Unit- und Performance-Tests |
 
 ### Datenschutz & Sicherheit
 

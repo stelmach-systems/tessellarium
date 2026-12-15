@@ -28,9 +28,9 @@ struct SettingsView: View {
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .padding(.horizontal, 10)
                 .padding(.bottom, 10)
-            sidebarItem(id: "general", title: "Ogólne", symbol: "gearshape.fill",
+            sidebarItem(id: "general", title: L("Ogólne", "General"), symbol: "gearshape.fill",
                         colors: [Color.gray, Color(white: 0.45)])
-            SectionTitle(text: "Moduły")
+            SectionTitle(text: L("Moduły", "Modules"))
                 .padding(.horizontal, 10)
                 .padding(.top, 14)
                 .padding(.bottom, 4)
@@ -91,10 +91,10 @@ struct GeneralSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Ogólne").font(.system(size: 28, weight: .bold, design: .rounded))
+            Text(L("Ogólne", "General")).font(.system(size: 28, weight: .bold, design: .rounded))
 
             if permissions.isTrusted {
-                Label("Uprawnienie Dostępności nadane", systemImage: "checkmark.seal.fill")
+                Label(L("Uprawnienie Dostępności nadane", "Accessibility permission granted"), systemImage: "checkmark.seal.fill")
                     .foregroundStyle(Color.green)
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .glassCard(padding: 12)
@@ -103,9 +103,18 @@ struct GeneralSettingsView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                SectionTitle(text: "Aplikacja")
-                SettingRow(title: "Uruchamiaj przy logowaniu",
-                           subtitle: "Działa, gdy Tessellarium jest w folderze Aplikacje.") {
+                SectionTitle(text: L("Aplikacja", "App"))
+                SettingRow(title: L("Język interfejsu", "Interface language")) {
+                    Picker("", selection: $store.settings.language) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.title).tag(language)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(width: 160)
+                }
+                SettingRow(title: L("Uruchamiaj przy logowaniu", "Open at login"),
+                           subtitle: L("Działa, gdy Tessellarium jest w folderze Aplikacje.", "Works when Tessellarium is in the Applications folder.")) {
                     Toggle("", isOn: $launchAtLogin)
                         .toggleStyle(.switch)
                         .labelsHidden()
@@ -117,7 +126,7 @@ struct GeneralSettingsView: View {
             .glassCard()
 
             VStack(alignment: .leading, spacing: 6) {
-                SectionTitle(text: "Moduły")
+                SectionTitle(text: L("Moduły", "Modules"))
                 ForEach(registry.modules.indices, id: \.self) { index in
                     let module = registry.modules[index]
                     SettingRow(title: module.name, subtitle: module.summary) {
@@ -129,14 +138,14 @@ struct GeneralSettingsView: View {
                         .labelsHidden()
                     }
                 }
-                Text("Kolejne moduły (np. próbnik kolorów, „nie usypiaj”, szybki launcher) pojawią się tutaj.")
+                Text(L("Kolejne moduły (np. próbnik kolorów, „nie usypiaj”, szybki launcher) pojawią się tutaj.", "More modules (e.g. a color picker, keep-awake, a quick launcher) will appear here."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
             }
             .glassCard()
 
-            Text("Ustawienia: \(store.fileURL.path)")
+            Text(L("Ustawienia: \(store.fileURL.path)", "Settings file: \(store.fileURL.path)"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
@@ -164,13 +173,13 @@ struct AboutView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 16) {
-                IconBadge(symbol: "square.grid.3x2.fill", size: 64)
+                AppIconView(size: 72)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Tessellarium").font(.system(size: 30, weight: .bold, design: .rounded))
-                    Text("Wersja \(version)").foregroundStyle(.secondary)
+                    Text(L("Wersja \(version)", "Version \(version)")).foregroundStyle(.secondary)
                 }
             }
-            Text("Zestaw narzędzi zwiększających produktywność na macOS. Pierwszy moduł, Zones, pozwala dzielić duże monitory na własne strefy i układać w nich okna jednym ruchem.")
+            Text(L("Zestaw narzędzi zwiększających produktywność na macOS. Pierwszy moduł, Zones, pozwala dzielić duże monitory na własne strefy i układać w nich okna jednym ruchem.", "A suite of productivity tools for macOS. The first module, Zones, splits large monitors into your own zones and arranges windows in them in one move."))
                 .fixedSize(horizontal: false, vertical: true)
                 .glassCard()
         }

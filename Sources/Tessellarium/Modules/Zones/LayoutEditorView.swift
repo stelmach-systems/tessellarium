@@ -34,7 +34,7 @@ struct LayoutEditorView: View {
                 } else {
                     VStack(spacing: 10) {
                         Image(systemName: "rectangle.split.3x1").font(.system(size: 40))
-                        Text("Wybierz albo utwórz układ").foregroundStyle(.secondary)
+                        Text(L("Wybierz albo utwórz układ", "Select or create a layout")).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -62,7 +62,7 @@ struct LayoutEditorView: View {
 
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Układy")
+            Text(L("Układy", "Layouts"))
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .padding(.top, 34)
 
@@ -79,7 +79,7 @@ struct LayoutEditorView: View {
                 Button {
                     showTemplates = true
                 } label: {
-                    Label("Nowy", systemImage: "plus")
+                    Label(L("Nowy", "New"), systemImage: "plus")
                 }
                 .buttonStyle(GlassButtonStyle(prominent: true))
 
@@ -89,7 +89,7 @@ struct LayoutEditorView: View {
                     Image(systemName: "plus.square.on.square")
                 }
                 .buttonStyle(GlassButtonStyle())
-                .help("Duplikuj")
+                .help(L("Duplikuj", "Duplicate"))
                 .disabled(selectedLayoutID == nil)
 
                 Button {
@@ -98,7 +98,7 @@ struct LayoutEditorView: View {
                     Image(systemName: "trash")
                 }
                 .buttonStyle(GlassButtonStyle())
-                .help("Usuń układ")
+                .help(L("Usuń układ", "Delete layout"))
                 .disabled(layouts.count <= 1)
             }
         }
@@ -217,7 +217,7 @@ struct LayoutDetailView: View {
 
     private var toolbar: some View {
         HStack(spacing: 8) {
-            TextField("Nazwa układu", text: $layout.name)
+            TextField(L("Nazwa układu", "Layout name"), text: $layout.name)
                 .textFieldStyle(.plain)
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .frame(maxWidth: 360)
@@ -225,10 +225,10 @@ struct LayoutDetailView: View {
             Button {
                 addZone()
             } label: {
-                Label("Strefa", systemImage: "plus")
+                Label(L("Strefa", "Zone"), systemImage: "plus")
             }
             .buttonStyle(GlassButtonStyle(prominent: true))
-            .help("Dodaj strefę")
+            .help(L("Dodaj strefę", "Add zone"))
 
             Button {
                 split(sideBySide: true)
@@ -236,7 +236,7 @@ struct LayoutDetailView: View {
                 Image(systemName: "rectangle.split.2x1")
             }
             .buttonStyle(GlassButtonStyle())
-            .help("Podziel zaznaczoną strefę na dwie kolumny")
+            .help(L("Podziel zaznaczoną strefę na dwie kolumny", "Split the selected zone into two columns"))
             .disabled(selectedIndex == nil)
 
             Button {
@@ -245,7 +245,7 @@ struct LayoutDetailView: View {
                 Image(systemName: "rectangle.split.1x2")
             }
             .buttonStyle(GlassButtonStyle())
-            .help("Podziel zaznaczoną strefę na dwa wiersze")
+            .help(L("Podziel zaznaczoną strefę na dwa wiersze", "Split the selected zone into two rows"))
             .disabled(selectedIndex == nil)
 
             Button {
@@ -254,7 +254,7 @@ struct LayoutDetailView: View {
                 Image(systemName: "list.number")
             }
             .buttonStyle(GlassButtonStyle())
-            .help("Ponumeruj strefy od lewej do prawej")
+            .help(L("Ponumeruj strefy od lewej do prawej", "Number zones from left to right"))
 
             Button {
                 deleteZone()
@@ -262,7 +262,7 @@ struct LayoutDetailView: View {
                 Image(systemName: "trash")
             }
             .buttonStyle(GlassButtonStyle())
-            .help("Usuń zaznaczoną strefę")
+            .help(L("Usuń zaznaczoną strefę", "Delete the selected zone"))
             .disabled(selectedIndex == nil)
         }
     }
@@ -272,23 +272,23 @@ struct LayoutDetailView: View {
     private var inspector: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let index = selectedIndex {
-                SectionTitle(text: "Strefa \(index + 1)")
+                SectionTitle(text: L("Strefa \(index + 1)", "Zone \(index + 1)"))
                 HStack(spacing: 10) {
                     percentField("X %", \.x)
                     percentField("Y %", \.y)
-                    percentField("Szer. %", \.w)
-                    percentField("Wys. %", \.h)
+                    percentField(L("Szer. %", "Width %"), \.w)
+                    percentField(L("Wys. %", "Height %"), \.h)
                 }
             } else {
-                SectionTitle(text: "Strefa")
-                Text("Kliknij strefę, aby ją zaznaczyć. Przeciągaj, żeby przesunąć; ciągnij za narożniki, żeby zmienić rozmiar. Krawędzie przyciągają się do siebie.")
+                SectionTitle(text: L("Strefa", "Zone"))
+                Text(L("Kliknij strefę, aby ją zaznaczyć. Przeciągaj, żeby przesunąć; ciągnij za narożniki, żeby zmienić rozmiar. Krawędzie przyciągają się do siebie.", "Click a zone to select it. Drag to move it; drag the corners to resize. Edges snap to each other."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Divider().opacity(0.4)
             HStack {
-                Text("Odstęp")
+                Text(L("Odstęp", "Spacing"))
                     .font(.system(size: 12, weight: .medium))
                 Slider(value: $layout.spacing, in: 0...40, step: 1)
                 Text("\(Int(layout.spacing)) pt")
@@ -327,9 +327,9 @@ struct LayoutDetailView: View {
 
     private var screensCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: "Monitory")
+            SectionTitle(text: L("Monitory", "Monitors"))
             HStack {
-                Text("Podgląd proporcji").font(.system(size: 12, weight: .medium))
+                Text(L("Podgląd proporcji", "Preview proportions")).font(.system(size: 12, weight: .medium))
                 Spacer()
                 Picker("", selection: $previewScreenID) {
                     ForEach(NSScreen.screens, id: \.stableID) { screen in
@@ -340,7 +340,7 @@ struct LayoutDetailView: View {
                 .frame(width: 200)
             }
             HStack(spacing: 8) {
-                Text("Użyj na:").font(.system(size: 12, weight: .medium))
+                Text(L("Użyj na:", "Use on:")).font(.system(size: 12, weight: .medium))
                 ForEach(NSScreen.screens, id: \.stableID) { screen in
                     let active = store.settings.zones.layout(forScreenID: screen.stableID, ultrawide: screen.isUltrawide).id == layoutID
                     Button {

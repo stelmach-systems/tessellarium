@@ -32,6 +32,7 @@ macOS can put a window on the left or right half of the screen. On a big or ultr
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
 - 🔒 **Private by design.** Works offline, collects nothing, keeps settings in one local file.
+- 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
 
 <img src="docs/assets/layouts.svg" alt="Built-in layout templates: focus center, three columns, center with split sides, four columns, grid" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 29 unit and performance tests |
+| Tests | 31 unit and performance tests |
 
 ### Privacy & security
 

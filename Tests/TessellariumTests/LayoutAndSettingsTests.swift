@@ -32,11 +32,29 @@ final class LayoutTemplateTests: XCTestCase {
     }
 
     func testPolishNames() {
+        Localization.language = .pl
+        defer { Localization.language = .system }
         XCTAssertEqual(LayoutTemplates.columns(count: 1).name, "1 kolumna")
         XCTAssertEqual(LayoutTemplates.columns(count: 3).name, "3 kolumny")
         XCTAssertEqual(LayoutTemplates.columns(count: 5).name, "5 kolumn")
         XCTAssertEqual(LayoutTemplates.rows(count: 2).name, "2 wiersze")
         XCTAssertEqual(LayoutTemplates.rows(count: 6).name, "6 wierszy")
+    }
+
+    func testEnglishNames() {
+        Localization.language = .en
+        defer { Localization.language = .system }
+        XCTAssertEqual(LayoutTemplates.columns(count: 1).name, "1 column")
+        XCTAssertEqual(LayoutTemplates.columns(count: 4).name, "4 columns")
+        XCTAssertEqual(LayoutTemplates.rows(count: 3).name, "3 rows")
+        XCTAssertEqual(TemplateKind.focus.title, "Focus center")
+    }
+
+    func testLanguageSettingRoundTrips() throws {
+        var settings = AppSettings()
+        settings.language = .en
+        let decoded = try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(settings))
+        XCTAssertEqual(decoded.language, .en)
     }
 
     func testDuplicateGetsFreshIDs() {

@@ -32,6 +32,7 @@ macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur 
 - 🎨 **Vos propres dispositions.** Colonnes, lignes, grilles, une large zone de concentration ou un canevas entièrement libre. Déplacez et redimensionnez les zones ; les bords s'aimantent entre eux.
 - 🖥️ **Une disposition par écran.** L'ultra-large a trois colonnes, l'écran du portable deux moitiés. Changez d'un clic depuis la barre des menus.
 - 🔒 **Confidentiel.** Fonctionne hors ligne, ne collecte rien et garde les réglages dans un seul fichier local.
+- 🌍 **Interface en anglais et en polonais**, selon la langue de macOS (modifiable dans les Réglages).
 
 <img src="../../docs/assets/layouts.svg" alt="Modèles intégrés : centre élargi, trois colonnes, centre avec côtés divisés, quatre colonnes, grille" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Traitement complet d'un événement | 0,003–0,03 ms |
 | Redessin de la surcouche au changement de surbrillance | ≈ 1 ms |
 | Fuites dans le code de l'app (`leaks --atExit`) | 0 |
-| Tests | 29 tests unitaires et de performance |
+| Tests | 31 tests unitaires et de performance |
 
 ### Confidentialité et sécurité
 

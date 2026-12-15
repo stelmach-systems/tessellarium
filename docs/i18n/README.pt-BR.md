@@ -32,6 +32,7 @@ O macOS consegue colocar uma janela na metade esquerda ou direita da tela. Em um
 - 🎨 **Layouts seus.** Colunas, linhas, grades, uma área de foco larga ou uma tela totalmente livre. Mova e redimensione zonas; as bordas se atraem entre si.
 - 🖥️ **Um layout por monitor.** O ultrawide recebe três colunas, a tela do notebook duas metades. Troque com um clique na barra de menus.
 - 🔒 **Privado.** Funciona offline, não coleta nada e guarda os ajustes em um único arquivo local.
+- 🌍 **Interface em inglês e polonês**, conforme o idioma do macOS (pode ser alterado nos Ajustes).
 
 <img src="../../docs/assets/layouts.svg" alt="Modelos incluídos: foco central, três colunas, centro com laterais divididas, quatro colunas, grade" width="100%">
 
@@ -130,7 +131,7 @@ O `build-app.sh` assina com uma identidade local estável quando ela existe, par
 | Tratamento completo de um evento | 0,003–0,03 ms |
 | Redesenho da sobreposição ao mudar o destaque | ≈ 1 ms |
 | Vazamentos no código do app (`leaks --atExit`) | 0 |
-| Testes | 29 testes unitários e de desempenho |
+| Testes | 31 testes unitários e de desempenho |
 
 ### Privacidade e segurança
 

@@ -16,7 +16,7 @@ struct TemplatePicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Nowy układ")
+            Text(L("Nowy układ", "New layout"))
                 .font(.system(size: 22, weight: .bold, design: .rounded))
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 10)], spacing: 10) {
@@ -53,10 +53,10 @@ struct TemplatePicker: View {
 
             HStack {
                 Spacer()
-                Button("Anuluj") { dismiss() }
+                Button(L("Anuluj", "Cancel")) { dismiss() }
                     .buttonStyle(GlassButtonStyle())
                     .keyboardShortcut(.cancelAction)
-                Button("Utwórz") {
+                Button(L("Utwórz", "Create")) {
                     onCreate(generated)
                     dismiss()
                 }
@@ -72,22 +72,22 @@ struct TemplatePicker: View {
     private var parameters: some View {
         switch kind {
         case .columns:
-            Stepper("Kolumny: \(columns)", value: $columns, in: 1...10)
+            Stepper(L("Kolumny: \(columns)", "Columns: \(columns)"), value: $columns, in: 1...10)
         case .rows:
-            Stepper("Wiersze: \(rows)", value: $rows, in: 1...6)
+            Stepper(L("Wiersze: \(rows)", "Rows: \(rows)"), value: $rows, in: 1...6)
         case .grid:
             HStack(spacing: 24) {
-                Stepper("Kolumny: \(columns)", value: $columns, in: 1...10)
-                Stepper("Wiersze: \(rows)", value: $rows, in: 1...6)
+                Stepper(L("Kolumny: \(columns)", "Columns: \(columns)"), value: $columns, in: 1...10)
+                Stepper(L("Wiersze: \(rows)", "Rows: \(rows)"), value: $rows, in: 1...6)
             }
         case .focus, .sides:
             HStack {
-                Text("Szerokość środka: \(Int((center * 100).rounded()))%")
+                Text(L("Szerokość środka: \(Int((center * 100).rounded()))%", "Centre width: \(Int((center * 100).rounded()))%"))
                     .frame(width: 190, alignment: .leading)
                 Slider(value: $center, in: 0.25...0.8, step: 0.05)
             }
         case .canvas:
-            Text("Zaczniesz od dwóch stref i dowolnie je przesuniesz, dodasz lub podzielisz.")
+            Text(L("Zaczniesz od dwóch stref i dowolnie je przesuniesz, dodasz lub podzielisz.", "You start with two zones and can move, add or split them freely."))
                 .foregroundStyle(.secondary)
         }
     }

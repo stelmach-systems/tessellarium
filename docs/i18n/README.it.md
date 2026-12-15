@@ -32,6 +32,7 @@ macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un
 - 🎨 **Layout tutti tuoi.** Colonne, righe, griglie, un'ampia area di focus o una tela completamente libera. Sposta e ridimensiona le zone; i bordi si agganciano tra loro.
 - 🖥️ **Un layout per monitor.** L'ultrawide ha tre colonne, lo schermo del portatile due metà. Cambi con un clic dalla barra dei menu.
 - 🔒 **Privato.** Funziona offline, non raccoglie nulla e salva le impostazioni in un unico file locale.
+- 🌍 **Interfaccia in inglese e polacco**, in base alla lingua di macOS (modificabile nelle Impostazioni).
 
 <img src="../../docs/assets/layouts.svg" alt="Modelli integrati: focus centrale, tre colonne, centro con lati divisi, quattro colonne, griglia" width="100%">
 
@@ -130,7 +131,7 @@ scripts/build-app.sh release
 | Gestione completa di un evento | 0,003–0,03 ms |
 | Ridisegno della sovrapposizione al cambio di evidenziazione | ≈ 1 ms |
 | Leak nel codice dell'app (`leaks --atExit`) | 0 |
-| Test | 29 test unitari e di prestazioni |
+| Test | 31 test unitari e di prestazioni |
 
 ### Privacy e sicurezza
 
