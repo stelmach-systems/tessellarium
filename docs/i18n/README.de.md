@@ -84,15 +84,27 @@ Erlaube beim ersten Start den Zugriff auf **Bedienungshilfen**: *Systemeinstellu
 
 ### Tastenkürzel
 
+Die Symbole sind Mac-Tastennamen. Das bedeuten sie und so heißt die Taste auf einer Windows-Tastatur (PC):
+
+| Symbol | Mac-Taste | PC-Tastatur |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Mit der Vorlage *PC keyboard on a Mac* tauschen linke Alt- und Win-Taste die Plätze, dann ist ⌘ die Taste neben der Leertaste.
+
 | Kürzel | Aktion |
 |---|---|
-| ⇧ + ziehen | Zonen anzeigen und Fenster einrasten |
-| ⇧ ⌘ + ziehen | Mehrere Zonen überspannen |
-| ⌃ ⌥ ← / → | Fenster in die vorherige / nächste Zone (danach auf den nächsten Monitor) |
-| ⌃ ⌥ ⇧ ← / → | Fenster über die benachbarte Zone strecken |
-| ⌃ ⌥ 1 … 9 | Fenster in Zone 1–9 legen |
-| ⌃ ⌥ ↩ | Ganzen Bildschirm füllen |
-| ⌃ ⌥ E | Layout-Editor öffnen |
+| ⇧ Shift + ziehen | Zonen anzeigen und Fenster einrasten |
+| ⇧ ⌘ + ziehen<br><sub>Shift + Command + ziehen · PC: Shift + Win + ziehen</sub> | Mehrere Zonen überspannen |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Fenster in die vorherige / nächste Zone (danach auf den nächsten Monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Fenster über die benachbarte Zone strecken |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Fenster in Zone 1–9 legen |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Ganzen Bildschirm füllen |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Layout-Editor öffnen |
 
 Die Tasten für das Ziehen änderst du unter *Einstellungen → Zones*.
 
@@ -187,7 +199,7 @@ Issues und Pull Requests sind willkommen. Bitte vor einem Pull Request `swift te
 ## FAQ
 
 **Wie rastet man Fenster auf dem Mac in eigene Zonen ein?**  
-Installiere Tessellarium, erlaube die Bedienungshilfen und halte ⇧ Shift, während du ein Fenster ziehst. Layouts wählst oder gestaltest du im Editor (⌃⌥E).
+Installiere Tessellarium, erlaube die Bedienungshilfen und halte ⇧ Shift, während du ein Fenster ziehst. Layouts wählst oder gestaltest du im Editor (⌃⌥E = Control+Option+E).
 
 **Gibt es eine FancyZones-Alternative für macOS?**  
 Ja. Tessellarium bringt dieselbe Idee, eigene Zonen-Layouts mit Einrasten per Ziehen und überspannten Zonen, als native, kostenlose Open-Source-App auf den Mac.
@@ -199,7 +211,7 @@ Wähle die Vorlage *Fokus Mitte* oder *3 / 4 Spalten* oder zeichne ein eigenes L
 Das sind tolle Werkzeuge, die vor allem auf feste Positionen wie Hälften und Drittel setzen. Tessellarium setzt auf deine eigenen Zonen-Layouts pro Monitor, mit visuellem Editor und Einrasten per Drag & Drop, was auf großen und Ultrawide-Bildschirmen am meisten zählt.
 
 **Funktioniert es mit mehreren Monitoren?**  
-Ja. Jeder Monitor hat sein eigenes Layout, und ⌃⌥←/→ schiebt ein Fenster nach der letzten Zone auf den nächsten Monitor.
+Ja. Jeder Monitor hat sein eigenes Layout, und ⌃⌥←/→ (Control+Option+←/→) schiebt ein Fenster nach der letzten Zone auf den nächsten Monitor.
 
 **Sammelt es Daten?**  
 Nein. Es sendet nur eine anonyme tägliche Anfrage an GitHub nach der neuesten Versionsnummer, und die lässt sich abschalten.

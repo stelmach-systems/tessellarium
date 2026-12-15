@@ -84,15 +84,27 @@ Na primeira execução, permita o acesso de **Acessibilidade**: *Ajustes do Sist
 
 ### Atalhos de teclado
 
+Os símbolos são nomes de teclas do Mac. Veja o que significam e qual é a tecla num teclado de Windows (PC):
+
+| Símbolo | Tecla do Mac | Teclado de PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Com o modelo *PC keyboard on a Mac*, Alt e Win da esquerda trocam de lugar, então ⌘ passa a ser a tecla ao lado da barra de espaço.
+
 | Atalho | Ação |
 |---|---|
-| ⇧ + arrastar | Mostrar zonas e encaixar a janela |
-| ⇧ ⌘ + arrastar | Ocupar várias zonas |
-| ⌃ ⌥ ← / → | Mover a janela para a zona anterior / seguinte (depois para o próximo monitor) |
-| ⌃ ⌥ ⇧ ← / → | Esticar a janela sobre a zona vizinha |
-| ⌃ ⌥ 1 … 9 | Colocar a janela na zona 1–9 |
-| ⌃ ⌥ ↩ | Preencher a tela inteira |
-| ⌃ ⌥ E | Abrir o editor de layouts |
+| ⇧ Shift + arrastar | Mostrar zonas e encaixar a janela |
+| ⇧ ⌘ + arrastar<br><sub>Shift + Command + arrastar · PC: Shift + Win + arrastar</sub> | Ocupar várias zonas |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Mover a janela para a zona anterior / seguinte (depois para o próximo monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Esticar a janela sobre a zona vizinha |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Colocar a janela na zona 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Preencher a tela inteira |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Abrir o editor de layouts |
 
 As teclas de arraste podem ser alteradas em *Ajustes → Zones*.
 
@@ -187,7 +199,7 @@ Issues e pull requests são bem-vindos. Rode `swift test` antes de abrir um pull
 ## FAQ
 
 **Como encaixo janelas em zonas personalizadas no Mac?**  
-Instale o Tessellarium, permita a Acessibilidade e segure ⇧ Shift enquanto arrasta uma janela. Escolha ou crie um layout no editor (⌃⌥E).
+Instale o Tessellarium, permita a Acessibilidade e segure ⇧ Shift enquanto arrasta uma janela. Escolha ou crie um layout no editor (⌃⌥E = Control+Option+E).
 
 **Existe uma alternativa ao FancyZones para macOS?**  
 Sim. O Tessellarium leva a mesma ideia, layouts de zonas próprios com encaixe ao arrastar e zonas combinadas, ao Mac como app nativo, gratuito e de código aberto.
@@ -199,7 +211,7 @@ Escolha o modelo *Foco central* ou *3 / 4 colunas*, ou desenhe seu próprio layo
 São ótimas ferramentas, focadas principalmente em posições predefinidas, como metades e terços. O Tessellarium é focado nos seus próprios layouts de zonas por monitor, com editor visual e encaixe por arrastar e soltar, o que mais importa em telas grandes e ultrawide.
 
 **Funciona com vários monitores?**  
-Sim. Cada tela tem seu próprio layout, e ⌃⌥←/→ leva a janela ao próximo monitor depois da última zona.
+Sim. Cada tela tem seu próprio layout, e ⌃⌥←/→ (Control+Option+←/→) leva a janela ao próximo monitor depois da última zona.
 
 **Ele coleta dados?**  
 Não. Ele só envia uma requisição diária e anônima ao GitHub para saber a versão mais recente, e você pode desativá-la.

@@ -84,15 +84,27 @@ scripts/build-app.sh --install --run
 
 ### 键盘快捷键
 
+这些符号是 Mac 的按键名称。它们的含义以及在 Windows(PC)键盘上对应的按键如下:
+
+| 符号 | Mac 按键 | PC 键盘 |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+使用 *PC keyboard on a Mac* 模板时,左侧 Alt 与 Win 互换,空格键旁的键就成了 ⌘。
+
 | 快捷键 | 作用 |
 |---|---|
-| ⇧ + 拖动 | 显示区域并吸附窗口 |
-| ⇧ ⌘ + 拖动 | 跨越多个区域 |
-| ⌃ ⌥ ← / → | 移到上一个 / 下一个区域(最后一个区域之后移到下一台显示器) |
-| ⌃ ⌥ ⇧ ← / → | 把窗口拉伸到相邻区域 |
-| ⌃ ⌥ 1 … 9 | 把窗口放进第 1–9 个区域 |
-| ⌃ ⌥ ↩ | 铺满整个屏幕 |
-| ⌃ ⌥ E | 打开布局编辑器 |
+| ⇧ Shift + 拖动 | 显示区域并吸附窗口 |
+| ⇧ ⌘ + 拖动<br><sub>Shift + Command + 拖动 · PC: Shift + Win + 拖动</sub> | 跨越多个区域 |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | 移到上一个 / 下一个区域(最后一个区域之后移到下一台显示器) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | 把窗口拉伸到相邻区域 |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | 把窗口放进第 1–9 个区域 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 铺满整个屏幕 |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | 打开布局编辑器 |
 
 拖动用的按键可在 *设置 → Zones* 中修改。
 
@@ -187,7 +199,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ## FAQ
 
 **如何在 Mac 上把窗口吸附到自定义区域?**  
-安装 Tessellarium,允许辅助功能权限,然后按住 ⇧ Shift 拖动窗口。在布局编辑器(⌃⌥E)中选择或设计布局。
+安装 Tessellarium,允许辅助功能权限,然后按住 ⇧ Shift 拖动窗口。在布局编辑器(⌃⌥E = Control+Option+E)中选择或设计布局。
 
 **macOS 上有 FancyZones 的替代品吗?**  
 有。Tessellarium 把同样的理念,即支持拖动吸附和跨区域的自定义区域布局,以原生、免费、开源的 Mac 应用形式带到 Mac 上。
@@ -199,7 +211,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 这些都是很好的工具,主要围绕半屏、三分之一屏等预设位置设计。Tessellarium 围绕你为每台显示器自定义的区域布局,并提供可视化编辑器和拖放吸附,这在大屏和带鱼屏上最为重要。
 
 **支持多显示器吗?**  
-支持。每台显示器有自己的布局,⌃⌥←/→ 在最后一个区域之后会把窗口移到下一台显示器。
+支持。每台显示器有自己的布局,⌃⌥←/→ (Control+Option+←/→) 在最后一个区域之后会把窗口移到下一台显示器。
 
 **会收集数据吗?**  
 不会。它只会每天匿名向 GitHub 查询一次最新版本号,而且可以关闭。

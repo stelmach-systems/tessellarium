@@ -84,15 +84,27 @@ En el primer arranque, permite el acceso de **Accesibilidad**: *Ajustes del Sist
 
 ### Atajos de teclado
 
+Los símbolos son nombres de teclas del Mac. Esto significan y esta es la tecla equivalente en un teclado de Windows (PC):
+
+| Símbolo | Tecla del Mac | Teclado de PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Con la plantilla *PC keyboard on a Mac*, Alt y Win izquierdas se intercambian, así ⌘ pasa a ser la tecla junto a la barra espaciadora.
+
 | Atajo | Acción |
 |---|---|
-| ⇧ + arrastrar | Mostrar zonas y ajustar la ventana |
-| ⇧ ⌘ + arrastrar | Abarcar varias zonas |
-| ⌃ ⌥ ← / → | Mover la ventana a la zona anterior / siguiente (continúa en el siguiente monitor) |
-| ⌃ ⌥ ⇧ ← / → | Estirar la ventana sobre la zona vecina |
-| ⌃ ⌥ 1 … 9 | Poner la ventana en la zona 1–9 |
-| ⌃ ⌥ ↩ | Llenar toda la pantalla |
-| ⌃ ⌥ E | Abrir el editor de diseños |
+| ⇧ Shift + arrastrar | Mostrar zonas y ajustar la ventana |
+| ⇧ ⌘ + arrastrar<br><sub>Shift + Command + arrastrar · PC: Shift + Win + arrastrar</sub> | Abarcar varias zonas |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Mover la ventana a la zona anterior / siguiente (continúa en el siguiente monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Estirar la ventana sobre la zona vecina |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Poner la ventana en la zona 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Llenar toda la pantalla |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Abrir el editor de diseños |
 
 Las teclas de arrastre se cambian en *Ajustes → Zones*.
 
@@ -187,7 +199,7 @@ Se agradecen issues y pull requests. Ejecuta `swift test` antes de abrir un pull
 ## FAQ
 
 **¿Cómo ajusto ventanas a zonas personalizadas en un Mac?**  
-Instala Tessellarium, permite la Accesibilidad y mantén ⇧ Shift mientras arrastras una ventana. Elige o diseña un diseño en el editor (⌃⌥E).
+Instala Tessellarium, permite la Accesibilidad y mantén ⇧ Shift mientras arrastras una ventana. Elige o diseña un diseño en el editor (⌃⌥E = Control+Option+E).
 
 **¿Hay una alternativa a FancyZones para macOS?**  
 Sí. Tessellarium lleva la misma idea, diseños de zonas propios con ajuste al arrastrar y zonas combinadas, al Mac como app nativa, gratuita y de código abierto.
@@ -199,7 +211,7 @@ Elige la plantilla *Enfoque central* o *3 / 4 columnas*, o dibuja tu propio dise
 Son herramientas excelentes, centradas sobre todo en posiciones predefinidas como mitades y tercios. Tessellarium se centra en tus propios diseños de zonas por monitor, con editor visual y ajuste arrastrando y soltando, lo que más importa en pantallas grandes y ultrapanorámicas.
 
 **¿Funciona con varios monitores?**  
-Sí. Cada pantalla tiene su propio diseño, y ⌃⌥←/→ lleva la ventana al siguiente monitor después de la última zona.
+Sí. Cada pantalla tiene su propio diseño, y ⌃⌥←/→ (Control+Option+←/→) lleva la ventana al siguiente monitor después de la última zona.
 
 **¿Recopila datos?**  
 No. Solo envía una petición diaria y anónima a GitHub para conocer la última versión, y puedes desactivarla.

@@ -84,15 +84,27 @@ On first launch, allow **Accessibility** access: *System Settings → Privacy & 
 
 ### Keyboard shortcuts
 
+The symbols are Mac key names. Here is what each one means and which key it is on a Windows (PC) keyboard:
+
+| Symbol | Mac key | PC keyboard |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+With the *PC keyboard on a Mac* template, left Alt and Win swap places, so ⌘ becomes the key next to the space bar.
+
 | Shortcut | Action |
 |---|---|
-| ⇧ + drag | Show zones and snap the window |
-| ⇧ ⌘ + drag | Span several zones |
-| ⌃ ⌥ ← / → | Move the window to the previous / next zone (continues onto the next monitor) |
-| ⌃ ⌥ ⇧ ← / → | Stretch the window over the neighbouring zone |
-| ⌃ ⌥ 1 … 9 | Put the window into zone 1–9 |
-| ⌃ ⌥ ↩ | Fill the whole screen |
-| ⌃ ⌥ E | Open the layout editor |
+| ⇧ Shift + drag | Show zones and snap the window |
+| ⇧ ⌘ + drag<br><sub>Shift + Command + drag · PC: Shift + Win + drag</sub> | Span several zones |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Move the window to the previous / next zone (continues onto the next monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Stretch the window over the neighbouring zone |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Put the window into zone 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Fill the whole screen |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Open the layout editor |
 
 The drag keys can be changed in *Settings → Zones*.
 
@@ -187,7 +199,7 @@ Issues and pull requests are welcome. Please run `swift test` before opening a p
 ## FAQ
 
 **How do I snap windows into custom zones on a Mac?**  
-Install Tessellarium, allow Accessibility access, then hold ⇧ Shift while dragging a window. Pick or design a layout in the layout editor (⌃⌥E).
+Install Tessellarium, allow Accessibility access, then hold ⇧ Shift while dragging a window. Pick or design a layout in the layout editor (⌃⌥E = Control+Option+E).
 
 **Is there a FancyZones alternative for macOS?**  
 Yes. Tessellarium brings the same idea, custom zone layouts with drag-to-snap and multi-zone spanning, to the Mac as a native, free and open-source app.
@@ -199,7 +211,7 @@ Pick the *Focus center* or *3 / 4 columns* template, or draw your own layout, an
 Those are great tools built mostly around preset positions such as halves and thirds. Tessellarium is built around your own zone layouts per monitor, with a visual editor and drag-and-drop snapping, which matters most on large and ultrawide screens.
 
 **Does it work with several monitors?**  
-Yes. Each display has its own layout, and ⌃⌥←/→ moves a window to the next monitor after the last zone.
+Yes. Each display has its own layout, and ⌃⌥←/→ (Control+Option+←/→) moves a window to the next monitor after the last zone.
 
 **Does it collect any data?**  
 No. The only thing it sends is an anonymous daily request to GitHub asking for the latest version number, and you can turn that off.

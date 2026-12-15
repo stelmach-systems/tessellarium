@@ -84,15 +84,27 @@ Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe 
 
 ### Skróty klawiszowe
 
+Symbole to nazwy klawiszy Maca. Oto co znaczą i który to klawisz na klawiaturze od Windowsa (PC):
+
+| Symbol | Klawisz Maca | Klawiatura PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Z szablonem *Klawiatura PC przy Macu* lewe Alt i Win zamieniają się miejscami, więc ⌘ to klawisz tuż przy spacji.
+
 | Skrót | Działanie |
 |---|---|
-| ⇧ + przeciągnij | Pokaż strefy i przyciągnij okno |
-| ⇧ ⌘ + przeciągnij | Rozciągnij okno na kilka stref |
-| ⌃ ⌥ ← / → | Przenieś okno do poprzedniej / następnej strefy (dalej na kolejny monitor) |
-| ⌃ ⌥ ⇧ ← / → | Rozciągnij okno na sąsiednią strefę |
-| ⌃ ⌥ 1 … 9 | Wrzuć okno do strefy 1–9 |
-| ⌃ ⌥ ↩ | Wypełnij cały ekran |
-| ⌃ ⌥ E | Otwórz edytor układów |
+| ⇧ Shift + przeciągnij | Pokaż strefy i przyciągnij okno |
+| ⇧ ⌘ + przeciągnij<br><sub>Shift + Command + przeciągnij · PC: Shift + Win + przeciągnij</sub> | Rozciągnij okno na kilka stref |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Przenieś okno do poprzedniej / następnej strefy (dalej na kolejny monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Rozciągnij okno na sąsiednią strefę |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Wrzuć okno do strefy 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Wypełnij cały ekran |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Otwórz edytor układów |
 
 Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
@@ -187,7 +199,7 @@ Zgłoszenia i pull requesty są mile widziane. Przed wysłaniem pull requesta ur
 ## FAQ
 
 **Jak przyciągać okna do własnych stref na Macu?**  
-Zainstaluj Tessellarium, zezwól na Dostępność i przeciągnij okno z wciśniętym ⇧ Shift. Układ wybierzesz lub zaprojektujesz w edytorze (⌃⌥E).
+Zainstaluj Tessellarium, zezwól na Dostępność i przeciągnij okno z wciśniętym ⇧ Shift. Układ wybierzesz lub zaprojektujesz w edytorze (⌃⌥E = Control+Option+E).
 
 **Czy jest alternatywa dla FancyZones na macOS?**  
 Tak. Tessellarium przenosi ten sam pomysł, czyli własne układy stref z przyciąganiem i łączeniem stref, na Maca jako natywna, darmowa aplikacja open source.
@@ -199,7 +211,7 @@ Wybierz szablon *Fokus w centrum* albo *3 / 4 kolumny* lub narysuj własny ukła
 To świetne narzędzia, zbudowane głównie wokół gotowych pozycji, takich jak połówki i tercje. Tessellarium opiera się na Twoich własnych układach stref dla każdego monitora, z wizualnym edytorem i przyciąganiem metodą przeciągnij i upuść. To najbardziej przydaje się na dużych i ultraszerokich ekranach.
 
 **Czy działa z kilkoma monitorami?**  
-Tak. Każdy monitor ma własny układ, a ⌃⌥←/→ po ostatniej strefie przenosi okno na kolejny monitor.
+Tak. Każdy monitor ma własny układ, a ⌃⌥←/→ (Control+Option+←/→) po ostatniej strefie przenosi okno na kolejny monitor.
 
 **Czy zbiera jakieś dane?**  
 Nie. Jedyne, co wysyła, to anonimowe codzienne zapytanie do GitHuba o numer najnowszej wersji, i można je wyłączyć.

@@ -84,15 +84,27 @@ Al primo avvio consenti l'accesso ad **Accessibilità**: *Impostazioni di Sistem
 
 ### Scorciatoie da tastiera
 
+I simboli sono nomi di tasti del Mac. Ecco cosa significano e qual è il tasto su una tastiera Windows (PC):
+
+| Simbolo | Tasto Mac | Tastiera PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Con il modello *PC keyboard on a Mac* Alt e Win di sinistra si scambiano, quindi ⌘ diventa il tasto accanto alla barra spaziatrice.
+
 | Scorciatoia | Azione |
 |---|---|
-| ⇧ + trascina | Mostra le zone e aggancia la finestra |
-| ⇧ ⌘ + trascina | Estendi su più zone |
-| ⌃ ⌥ ← / → | Sposta la finestra nella zona precedente / successiva (poi sul monitor seguente) |
-| ⌃ ⌥ ⇧ ← / → | Allarga la finestra sulla zona vicina |
-| ⌃ ⌥ 1 … 9 | Metti la finestra nella zona 1–9 |
-| ⌃ ⌥ ↩ | Riempi tutto lo schermo |
-| ⌃ ⌥ E | Apri l'editor dei layout |
+| ⇧ Shift + trascina | Mostra le zone e aggancia la finestra |
+| ⇧ ⌘ + trascina<br><sub>Shift + Command + trascina · PC: Shift + Win + trascina</sub> | Estendi su più zone |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Sposta la finestra nella zona precedente / successiva (poi sul monitor seguente) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Allarga la finestra sulla zona vicina |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Metti la finestra nella zona 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Riempi tutto lo schermo |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Apri l'editor dei layout |
 
 I tasti per il trascinamento si cambiano in *Impostazioni → Zones*.
 
@@ -187,7 +199,7 @@ Issue e pull request sono benvenute. Esegui `swift test` prima di aprire una pul
 ## FAQ
 
 **Come aggancio le finestre a zone personalizzate su Mac?**  
-Installa Tessellarium, consenti l'Accessibilità e tieni premuto ⇧ Shift mentre trascini una finestra. Scegli o crea un layout nell'editor (⌃⌥E).
+Installa Tessellarium, consenti l'Accessibilità e tieni premuto ⇧ Shift mentre trascini una finestra. Scegli o crea un layout nell'editor (⌃⌥E = Control+Option+E).
 
 **Esiste un'alternativa a FancyZones per macOS?**  
 Sì. Tessellarium porta la stessa idea, layout di zone personalizzati con aggancio al trascinamento e zone multiple, su Mac come app nativa, gratuita e open source.
@@ -199,7 +211,7 @@ Scegli il modello *Focus centrale* o *3 / 4 colonne*, oppure disegna un tuo layo
 Sono ottimi strumenti, basati soprattutto su posizioni predefinite come metà e terzi. Tessellarium è basato sui tuoi layout di zone per ogni monitor, con editor visivo e aggancio trascina e rilascia, ciò che conta di più su schermi grandi e ultrawide.
 
 **Funziona con più monitor?**  
-Sì. Ogni display ha il suo layout e ⌃⌥←/→ porta la finestra sul monitor successivo dopo l'ultima zona.
+Sì. Ogni display ha il suo layout e ⌃⌥←/→ (Control+Option+←/→) porta la finestra sul monitor successivo dopo l'ultima zona.
 
 **Raccoglie dati?**  
 No. Invia solo una richiesta giornaliera anonima a GitHub per conoscere l'ultima versione, e puoi disattivarla.

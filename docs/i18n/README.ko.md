@@ -84,15 +84,27 @@ scripts/build-app.sh --install --run
 
 ### 키보드 단축키
 
+기호는 Mac 키 이름입니다. 각각의 뜻과 Windows(PC) 키보드에서 해당하는 키는 다음과 같습니다:
+
+| 기호 | Mac 키 | PC 키보드 |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+*PC keyboard on a Mac* 템플릿을 쓰면 왼쪽 Alt와 Win이 바뀌어 스페이스 바 옆 키가 ⌘가 됩니다.
+
 | 단축키 | 동작 |
 |---|---|
-| ⇧ + 드래그 | 존을 표시하고 창을 스냅 |
-| ⇧ ⌘ + 드래그 | 여러 존에 걸치기 |
-| ⌃ ⌥ ← / → | 이전 / 다음 존으로 이동(마지막 존 다음에는 다음 모니터로) |
-| ⌃ ⌥ ⇧ ← / → | 창을 옆 존까지 늘리기 |
-| ⌃ ⌥ 1 … 9 | 창을 1–9번 존에 배치 |
-| ⌃ ⌥ ↩ | 화면 전체 채우기 |
-| ⌃ ⌥ E | 레이아웃 편집기 열기 |
+| ⇧ Shift + 드래그 | 존을 표시하고 창을 스냅 |
+| ⇧ ⌘ + 드래그<br><sub>Shift + Command + 드래그 · PC: Shift + Win + 드래그</sub> | 여러 존에 걸치기 |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | 이전 / 다음 존으로 이동(마지막 존 다음에는 다음 모니터로) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | 창을 옆 존까지 늘리기 |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | 창을 1–9번 존에 배치 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 화면 전체 채우기 |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | 레이아웃 편집기 열기 |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -187,7 +199,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 ## FAQ
 
 **Mac에서 창을 사용자 지정 존에 스냅하려면?**  
-Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift를 누른 채 창을 드래그하세요. 레이아웃은 편집기(⌃⌥E)에서 고르거나 만들 수 있습니다.
+Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift를 누른 채 창을 드래그하세요. 레이아웃은 편집기(⌃⌥E = Control+Option+E)에서 고르거나 만들 수 있습니다.
 
 **macOS용 FancyZones 대안이 있나요?**  
 네. Tessellarium는 드래그 스냅과 여러 존 걸치기를 지원하는 사용자 지정 존 레이아웃이라는 같은 아이디어를 네이티브 무료 오픈 소스 Mac 앱으로 제공합니다.
@@ -199,7 +211,7 @@ Tessellarium를 설치하고 손쉬운 사용 권한을 허용한 뒤 ⇧ Shift�
 모두 훌륭한 도구로, 주로 절반이나 3분의 1 같은 미리 정한 위치를 중심으로 만들어졌습니다. Tessellarium는 모니터별 나만의 존 레이아웃, 시각적 편집기, 드래그 앤 드롭 스냅을 중심으로 만들어졌으며, 이는 큰 화면과 울트라와이드에서 가장 중요합니다.
 
 **여러 모니터에서도 작동하나요?**  
-네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
+네. 디스플레이마다 레이아웃이 있고, ⌃⌥←/→ (Control+Option+←/→)는 마지막 존 다음에 창을 다음 모니터로 옮깁니다.
 
 **데이터를 수집하나요?**  
 아니요. 최신 버전 번호를 묻는 하루 한 번의 익명 GitHub 요청만 보내며, 이것도 끌 수 있습니다.

@@ -84,15 +84,27 @@ Au premier lancement, autorisez l'**Accessibilité** : *Réglages Système → C
 
 ### Raccourcis clavier
 
+Les symboles sont des noms de touches Mac. Voici ce qu'ils signifient et la touche correspondante sur un clavier Windows (PC) :
+
+| Symbole | Touche Mac | Clavier PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Avec le modèle *PC keyboard on a Mac*, Alt et Windows de gauche échangent leur place : ⌘ devient la touche à côté de la barre d'espace.
+
 | Raccourci | Action |
 |---|---|
-| ⇧ + glisser | Afficher les zones et ancrer la fenêtre |
-| ⇧ ⌘ + glisser | Couvrir plusieurs zones |
-| ⌃ ⌥ ← / → | Déplacer la fenêtre vers la zone précédente / suivante (puis vers l'écran suivant) |
-| ⌃ ⌥ ⇧ ← / → | Étirer la fenêtre sur la zone voisine |
-| ⌃ ⌥ 1 … 9 | Placer la fenêtre dans la zone 1–9 |
-| ⌃ ⌥ ↩ | Remplir tout l'écran |
-| ⌃ ⌥ E | Ouvrir l'éditeur de dispositions |
+| ⇧ Shift + glisser | Afficher les zones et ancrer la fenêtre |
+| ⇧ ⌘ + glisser<br><sub>Shift + Command + glisser · PC: Shift + Win + glisser</sub> | Couvrir plusieurs zones |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Déplacer la fenêtre vers la zone précédente / suivante (puis vers l'écran suivant) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Étirer la fenêtre sur la zone voisine |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Placer la fenêtre dans la zone 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Remplir tout l'écran |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Ouvrir l'éditeur de dispositions |
 
 Les touches de glissement se changent dans *Réglages → Zones*.
 
@@ -187,7 +199,7 @@ Les issues et pull requests sont les bienvenues. Lancez `swift test` avant d'ouv
 ## FAQ
 
 **Comment ancrer des fenêtres dans des zones personnalisées sur Mac ?**  
-Installez Tessellarium, autorisez l'Accessibilité, puis maintenez ⇧ Maj en faisant glisser une fenêtre. Choisissez ou créez une disposition dans l'éditeur (⌃⌥E).
+Installez Tessellarium, autorisez l'Accessibilité, puis maintenez ⇧ Maj en faisant glisser une fenêtre. Choisissez ou créez une disposition dans l'éditeur (⌃⌥E = Control+Option+E).
 
 **Existe-t-il une alternative à FancyZones pour macOS ?**  
 Oui. Tessellarium apporte la même idée, des dispositions de zones personnalisées avec ancrage au glisser et zones combinées, sur Mac sous forme d'app native, gratuite et open source.
@@ -199,7 +211,7 @@ Choisissez le modèle *Centre élargi* ou *3 / 4 colonnes*, ou dessinez votre pr
 Ce sont d'excellents outils, surtout bâtis autour de positions prédéfinies comme les moitiés et les tiers. Tessellarium est bâti autour de vos propres dispositions de zones par écran, avec un éditeur visuel et l'ancrage par glisser-déposer, ce qui compte le plus sur les grands écrans et les ultra-larges.
 
 **Fonctionne-t-il avec plusieurs écrans ?**  
-Oui. Chaque écran a sa disposition, et ⌃⌥←/→ envoie la fenêtre sur l'écran suivant après la dernière zone.
+Oui. Chaque écran a sa disposition, et ⌃⌥←/→ (Control+Option+←/→) envoie la fenêtre sur l'écran suivant après la dernière zone.
 
 **Collecte-t-il des données ?**  
 Non. Il envoie seulement une requête quotidienne anonyme à GitHub pour connaître la dernière version, et vous pouvez la désactiver.
