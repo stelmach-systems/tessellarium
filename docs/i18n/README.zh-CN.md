@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top、PowerRename" width="100%">
 
 # Tessellarium
 
-**PowerToys 风格的免费 macOS 工具:适合大显示器和带鱼屏的窗口分区、在 Mac 上使用 Windows 快捷键、鼠标小工具以及始终置顶的窗口。**
+**PowerToys 风格的免费 macOS 工具:适合大显示器和带鱼屏的窗口分区、在 Mac 上使用 Windows 快捷键、鼠标小工具、始终置顶的窗口以及批量重命名文件。**
 
 免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
 
@@ -12,7 +12,7 @@
 
 [面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
 
-**1.3.0 新功能：** 📌 Always On Top:用 Ctrl + Option + T 让任意窗口保持在其他窗口之上,或用 Ctrl + Option + Shift + T 让它的实时预览浮在一切之上,包括全屏应用。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [更新日志](../../CHANGELOG.md)
+**1.4.0 新功能：** ✏️ PowerRename:用查找替换、正则表达式、编号和实时预览一次重命名大量文件。在访达中选中文件,按 Ctrl + Option + R。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [更新日志](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@
 
 ### Tessellarium 是什么?
 
-Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶。
+Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶、一次重命名大量文件。
 
-<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities 和 Always On Top,接下来是 PowerRename 和 Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities、Always On Top 和 PowerRename,接下来是 Workspaces" width="100%">
 
 | | 模块 | 作用 | 试一试 |
 |---|---|---|---|
@@ -32,7 +32,8 @@ Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的�
 | ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 重新映射按键和快捷键。**Windows → Mac** 模板让 Ctrl+C、Ctrl+V、Alt+Tab 和 Home/End 像在 PC 上一样工作。 | *Settings → Keyboard Manager → Add* |
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 在大屏幕上找到指针、高亮点击、显示十字准线。 | 按两次 **Ctrl** |
 | 📌 | **[Always On Top](#always-on-top)** | 让窗口保持在其他窗口之上,或浮动显示它的画中画实时预览。 | 点击窗口,然后按 **Ctrl + Option + T** |
-| 🔜 | *即将推出* | **PowerRename**(批量重命名文件)和 **Workspaces**(一次打开一组应用,各就各位)。 | — |
+| ✏️ | **[PowerRename](#powerrename)** | 一次重命名大量文件:查找替换、正则表达式、编号、大小写,带实时预览和撤销。 | 在访达中选中文件,然后按 **Ctrl + Option + R** |
+| 🔜 | *即将推出* | **Workspaces**(一次打开一组应用,各就各位)。 | — |
 
 ### 一个应用,多种工具
 
@@ -117,6 +118,27 @@ Find my mouse 默认开启(按两次 Ctrl);点击高亮和十字准线默认关�
 - *Settings → Always On Top*:边框开关、颜色(默认紫色)和粗细、预览不透明度、快捷键开关。
 - **Live preview** 需要 **录屏** 权限,首次使用时会请求:*系统设置 → 隐私与安全性 → 录屏与系统录音 → Tessellarium*。**On top** 只需要辅助功能权限。
 
+### PowerRename
+
+一次重命名几十甚至几百个文件,比如旅行照片、发票或导出的文件,并在任何改动之前看到每个新名字。
+
+**三种开始方式**
+
+1. 在访达中选中文件,按 **Ctrl + Option + R**(PC 键盘:Ctrl + Alt + R)。第一次使用时,macOS 会询问是否允许 Tessellarium 控制访达(它只读取选中了哪些文件)。
+2. 在访达中右键 → **服务**(或 **快速操作**)→ **Rename with Tessellarium**。
+3. 在 Tessellarium 菜单中选择 **Rename files…**,然后把文件拖进窗口或点击 **Add files…**。
+
+| 选项 | 作用 |
+|---|---|
+| **Search for / Replace with** | 默认是普通文本。打开 **Regular expressions** 可使用模式和分组(`$1`、`$2`)。**Match case** 和 **All occurrences** 是开关。 |
+| **{n}** | 在 *Replace with* 中写入 `{n}`(例如 `照片 {n}`)即可给文件编号。可选择起始值、步长和位数(001、002…)。 |
+| **Apply to** | Name only、Extension only 或 Name and extension。 |
+| **Case** | Unchanged、lowercase、UPPERCASE、Title Case 或 Sentence case。 |
+| **Files / Folders** | 选择重命名文件、文件夹或两者。 |
+
+- **实时预览。** 每一行显示当前名称和新名称。会冲突或 macOS 不接受的名称会被标出并跳过,因此绝不会覆盖任何东西。
+- **安全重命名与撤销。** 每个文件先改成临时名称,再改成最终名称,所以互换(a → b、b → a)和只改大小写(photo.JPG → photo.jpg)都能成功。**Undo** 可还原上一次重命名。
+
 ### 更新
 
 Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。有新版本时,菜单栏图标上会出现一个圆点,菜单中显示更新内容以及 **Download** 和 **Skip this version** 按钮,每个版本会收到一次 macOS 通知。不会自动下载或安装:**Download** 会打开发布页面,由你替换“应用程序”文件夹中的应用。设置和布局都会保留。可在 *Settings → General → Updates* 中关闭每日检查或通知,或点击 **Check now** 手动检查。
@@ -151,6 +173,7 @@ Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。�
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 开 / 关十字准线 |
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 将点击的窗口置顶 / 取消置顶(Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 窗口实时预览,位于一切之上 |
+| ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | 重命名在访达中选中的文件(PowerRename) |
 
 拖动用的按键可在 *设置 → Zones* 中修改。
 
@@ -160,7 +183,7 @@ Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。�
 
 ### 架构
 
-<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager、Mouse Utilities 和 Always On Top 模块及未来的模块" width="100%">
+<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager、Mouse Utilities、Always On Top 和 PowerRename 模块及未来的模块" width="100%">
 
 Tessellarium 是用 **Swift 5.9、SwiftUI 和 AppKit** 编写的原生菜单栏应用,以 Swift Package 形式构建。它被设计为一套工具:每个工具都是一个接入公共核心(设置、权限、快捷键、UI 组件)的**模块**。
 
@@ -177,8 +200,10 @@ Sources/Tessellarium
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
 ├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
 │                   click-through overlays, settings
-└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
-                    LivePreview (ScreenCaptureKit), settings
+├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+│                   LivePreview (ScreenCaptureKit), settings
+└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+                    rename window, Finder Service
 ```
 
 **Keyboard Manager 的工作原理**
@@ -192,6 +217,10 @@ HID 层的主动 `CGEventTap` 运行在独立线程上,所以主线程繁忙时�
 **Always On Top 的工作原理**
 
 macOS 没有提供修改其他应用窗口层级的公开 API。因此 **On top** 会在其他应用激活或其他窗口来到前面时用 `AXRaise` 重新提升真实窗口,另外每秒做一次安全检查,并在按住鼠标按键时暂停。边框是一个紧贴在窗口上方、不拦截点击的 `NSPanel`。**Live preview** 通过 ScreenCaptureKit(`SCStream`,30 fps)把这个窗口实时传到一个无边框浮动面板中,该面板出现在每个空间,包括全屏空间。固定按 `CGWindowID` 识别,所以关闭的窗口会自动移除。
+
+**PowerRename 的工作原理**
+
+纯逻辑、带单元测试的 `RenameEngine` 计算每个新名称(查找替换或 `NSRegularExpression`、`{n}` 计数器、大小写、文件名与扩展名分离),并按文件夹检查冲突。应用分两步:每一项先改成隐藏的临时名称,再改成最终名称,并从最深的路径开始,这样重命名文件夹不会破坏其中的路径;出错时会改回原名。访达中的选择通过一个小的 Apple Event(自动化权限)获取,服务在 `Info.plist`(`NSServices`)中声明。
 
 **Zones 的工作原理**
 
@@ -239,7 +268,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 93 个单元测试和性能测试 |
+| 测试 | 105 个单元测试和性能测试 |
 
 ### 隐私与安全
 
@@ -249,6 +278,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Keyboard Manager 需要 **输入监控** 权限才能看到按键。它只在按键经过时改写,从不保存、记录或发送你输入的内容。
 - Mouse Utilities 不需要额外权限。效果不拦截点击,只显示在你的屏幕上,不记录任何内容。
 - Always On Top:实时预览只为在你的屏幕上显示你选的那个窗口而使用录屏权限,不保存也不发送任何内容。**On top** 模式只需要辅助功能权限。
+- PowerRename 只重命名你添加的文件,并会先显示每个新名称。为读取访达中的选择,它会请求一次针对访达的 **自动化** 权限(*系统设置 → 隐私与安全性 → 自动化*)。
 
 ### 参与贡献
 
@@ -305,6 +335,12 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 
 **macOS 上能让任意窗口画中画吗?**  
 可以。在窗口上按 Ctrl + Option + Shift + T,它的实时预览就会浮在一切之上,包括全屏应用。预览仅供观看;双击可跳转到原窗口。需要录屏权限。
+
+**如何在 Mac 上一次重命名多个文件?**  
+在访达中选中文件,按 Ctrl + Option + R(PC 键盘:Ctrl + Alt + R)。PowerRename 会带着这些文件打开;输入要查找的内容和替换内容,检查预览,然后点击 **Rename**。**Undo** 可恢复原来的名称。
+
+**有支持正则表达式和编号的 macOS 版 PowerRename 吗?**  
+有。Tessellarium 的 PowerRename 支持带分组($1、$2)的正则表达式、可设起始值/步长/位数的 `{n}` 编号、大小写转换以及只改文件名或只改扩展名,并提供会跳过冲突的实时预览。
 
 ---
 

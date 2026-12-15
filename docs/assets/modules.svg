@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="t d">
   <title id="t">Modular architecture</title>
-  <desc id="d">The menu bar app hosts a module registry with shared settings, permissions and hotkeys; Zones, Keyboard Manager, Mouse Utilities and Always On Top are the first modules and more modules plug in the same way.</desc>
+  <desc id="d">The menu bar app hosts a module registry with shared settings, permissions and hotkeys; Zones, Keyboard Manager, Mouse Utilities, Always On Top and PowerRename are the first modules and more modules plug in the same way.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1226"/><stop offset="1" stop-color="#1a1035"/></linearGradient>
     <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5494ff"/><stop offset="1" stop-color="#9a61ff"/></linearGradient>
     <linearGradient id="acc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a61ff"/><stop offset="1" stop-color="#e05cc8"/></linearGradient>
     <linearGradient id="acc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e05cc8"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
     <linearGradient id="acc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6e0"/><stop offset="1" stop-color="#5494ff"/></linearGradient>
+    <linearGradient id="acc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fcf8e"/><stop offset="1" stop-color="#36c6e0"/></linearGradient>
     <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
     <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="70"/></filter>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff" fill-opacity=".6"/></marker>
@@ -20,25 +21,29 @@
     <rect x="360" y="190" width="880" height="96" rx="22" fill="url(#gl)" stroke="#fff" stroke-opacity=".35"/>
     <text x="800" y="232" font-size="26" font-weight="700">Module registry</text>
     <text x="800" y="264" font-size="17" opacity=".65">shared settings (JSON) · permissions · global hotkeys · key labels · glass UI kit</text>
-    <path d="M400 286 L210 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
-    <path d="M600 286 L505 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
-    <path d="M800 286 L800 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
-    <path d="M1000 286 L1095 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
-    <path d="M1200 286 L1390 344" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>
-    <rect x="75" y="350" width="270" height="120" rx="22" fill="url(#acc)" opacity=".9"/>
-    <text x="210" y="400" font-size="24" font-weight="700">Zones</text>
-    <text x="210" y="434" font-size="15" opacity=".9">layouts · drag snapping</text>
-    <rect x="370" y="350" width="270" height="120" rx="22" fill="url(#acc2)" opacity=".9"/>
-    <text x="505" y="400" font-size="24" font-weight="700">Keyboard Manager</text>
-    <text x="505" y="434" font-size="15" opacity=".9">remaps · Windows → Mac</text>
-    <rect x="665" y="350" width="270" height="120" rx="22" fill="url(#acc3)" opacity=".9"/>
-    <text x="800" y="400" font-size="24" font-weight="700">Mouse Utilities</text>
-    <text x="800" y="434" font-size="15" opacity=".9">find · clicks · crosshairs</text>
-    <rect x="960" y="350" width="270" height="120" rx="22" fill="url(#acc4)" opacity=".9"/>
-    <text x="1095" y="400" font-size="24" font-weight="700">Always On Top</text>
-    <text x="1095" y="434" font-size="15" opacity=".9">pin · live preview</text>
-    <rect x="1255" y="350" width="270" height="120" rx="22" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="8 8"/>
-    <text x="1390" y="400" font-size="24" font-weight="700" opacity=".8">Next modules</text>
-    <text x="1390" y="434" font-size="15" opacity=".55">PowerRename · Workspaces</text>
+    <path d="M400 286 L175 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M560 286 L425 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M720 286 L675 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M880 286 L925 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M1040 286 L1175 344" stroke="#fff" stroke-opacity=".6" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M1200 286 L1425 344" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+    <rect x="60" y="350" width="230" height="120" rx="22" fill="url(#acc)" opacity=".9"/>
+    <text x="175" y="400" font-size="22" font-weight="700">Zones</text>
+    <text x="175" y="434" font-size="15" opacity=".9">layouts · drag snapping</text>
+    <rect x="310" y="350" width="230" height="120" rx="22" fill="url(#acc2)" opacity=".9"/>
+    <text x="425" y="400" font-size="22" font-weight="700">Keyboard Manager</text>
+    <text x="425" y="434" font-size="15" opacity=".9">remaps · Windows → Mac</text>
+    <rect x="560" y="350" width="230" height="120" rx="22" fill="url(#acc3)" opacity=".9"/>
+    <text x="675" y="400" font-size="22" font-weight="700">Mouse Utilities</text>
+    <text x="675" y="434" font-size="15" opacity=".9">find · clicks · crosshairs</text>
+    <rect x="810" y="350" width="230" height="120" rx="22" fill="url(#acc4)" opacity=".9"/>
+    <text x="925" y="400" font-size="22" font-weight="700">Always On Top</text>
+    <text x="925" y="434" font-size="15" opacity=".9">pin · live preview</text>
+    <rect x="1060" y="350" width="230" height="120" rx="22" fill="url(#acc5)" opacity=".9"/>
+    <text x="1175" y="400" font-size="22" font-weight="700">PowerRename</text>
+    <text x="1175" y="434" font-size="15" opacity=".9">bulk rename · regex · {n}</text>
+    <rect x="1310" y="350" width="230" height="120" rx="22" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="8 8"/>
+    <text x="1425" y="400" font-size="22" font-weight="700" opacity=".8">Next module</text>
+    <text x="1425" y="434" font-size="15" opacity=".55">Workspaces</text>
   </g>
 </svg>

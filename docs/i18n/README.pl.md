@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: darmowe narzędzia w stylu PowerToys dla macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: darmowe narzędzia w stylu PowerToys dla macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename" width="100%">
 
 # Tessellarium
 
-**Darmowe narzędzia w stylu PowerToys dla macOS: strefy okien na duże i ultraszerokie monitory, skróty z Windowsa na Macu, pomocniki do myszy i okna zawsze na wierzchu.**
+**Darmowe narzędzia w stylu PowerToys dla macOS: strefy okien na duże i ultraszerokie monitory, skróty z Windowsa na Macu, pomocniki do myszy, okna zawsze na wierzchu i zmiana nazw wielu plików naraz.**
 
 Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzenia
 
@@ -12,7 +12,7 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 [Dla każdego](#dla-każdego) · [Dla programistów](#dla-programistów) · [FAQ](#faq)
 
-**Nowość w 1.3.0:** 📌 Always On Top: trzymaj dowolne okno nad innymi skrótem Ctrl + Option + T albo pokaż jego podgląd na żywo nad wszystkim, nawet nad aplikacjami na pełnym ekranie, skrótem Ctrl + Option + Shift + T. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Lista zmian](../../CHANGELOG.md)
+**Nowość w 1.4.0:** ✏️ PowerRename: zmieniaj nazwy wielu plików naraz przez szukaj i zamień, wyrażenia regularne i numerowanie, z podglądem na żywo. Zaznacz pliki w Finderze i naciśnij Ctrl + Option + R. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.4.0) · [Lista zmian](../../CHANGELOG.md)
 
 </div>
 
@@ -22,9 +22,9 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 ### Czym jest Tessellarium?
 
-Tessellarium to darmowa aplikacja open source w pasku menu, która przenosi **narzędzia w stylu PowerToys na Maca**. Zamiast osobnej aplikacji do każdej drobnej rzeczy masz jedną z kilkoma narzędziami (modułami) i włączasz tylko te, których potrzebujesz: układasz okna w strefy, używasz skrótów z Windowsa, szybko znajdujesz kursor i trzymasz wybrane okno na wierzchu.
+Tessellarium to darmowa aplikacja open source w pasku menu, która przenosi **narzędzia w stylu PowerToys na Maca**. Zamiast osobnej aplikacji do każdej drobnej rzeczy masz jedną z kilkoma narzędziami (modułami) i włączasz tylko te, których potrzebujesz: układasz okna w strefy, używasz skrótów z Windowsa, szybko znajdujesz kursor, trzymasz wybrane okno na wierzchu i zmieniasz nazwy wielu plików naraz.
 
-<img src="../../docs/assets/suite.svg" alt="Moduły Tessellarium: Zones, Keyboard Manager, Mouse Utilities i Always On Top, a wkrótce PowerRename i Workspaces" width="100%">
+<img src="../../docs/assets/suite.svg" alt="Moduły Tessellarium: Zones, Keyboard Manager, Mouse Utilities, Always On Top i PowerRename, a wkrótce Workspaces" width="100%">
 
 | | Moduł | Co robi | Wypróbuj |
 |---|---|---|---|
@@ -32,7 +32,8 @@ Tessellarium to darmowa aplikacja open source w pasku menu, która przenosi **na
 | ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Przemapowuje klawisze i skróty. Szablon **Windows → Mac** sprawia, że Ctrl+C, Ctrl+V, Alt+Tab i Home/End działają jak na PC. | *Ustawienia → Keyboard Manager → Dodaj* |
 | 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Pomaga znaleźć kursor na dużym ekranie, podświetla kliknięcia, pokazuje celownik. | Naciśnij dwa razy **Ctrl** |
 | 📌 | **[Always On Top](#always-on-top)** | Trzyma okno nad innymi albo pokazuje jego podgląd na żywo w trybie obraz w obrazie. | Kliknij okno i naciśnij **Ctrl + Option + T** |
-| 🔜 | *Wkrótce* | **PowerRename** (zmiana nazw wielu plików naraz) i **Workspaces** (otwieranie zestawu aplikacji, każdej na swoim miejscu). | — |
+| ✏️ | **[PowerRename](#powerrename)** | Zmienia nazwy wielu plików naraz: szukaj i zamień, wyrażenia regularne, numerowanie, wielkość liter, z podglądem i przyciskiem Cofnij. | Zaznacz pliki w Finderze i naciśnij **Ctrl + Option + R** |
+| 🔜 | *Wkrótce* | **Workspaces** (otwieranie zestawu aplikacji, każdej na swoim miejscu). | — |
 
 ### Jedna aplikacja, wiele narzędzi
 
@@ -117,6 +118,27 @@ Miej okno na widoku, gdy pracujesz w innych: rozmowę wideo, czat, notatki, log 
 - *Ustawienia → Always On Top*: ramka włączona lub wyłączona, jej kolor (domyślnie fioletowy) i grubość, krycie podglądu, skróty włączone lub wyłączone.
 - **Podgląd na żywo** wymaga uprawnienia **Nagrywanie ekranu**, o które aplikacja zapyta przy pierwszym użyciu: *Ustawienia systemowe → Prywatność i ochrona → Nagrywanie ekranu i audio → Tessellarium*. Tryb **Na wierzchu** potrzebuje tylko Dostępności.
 
+### PowerRename
+
+Zmień nazwy dziesiątek albo setek plików za jednym razem, na przykład zdjęć z wakacji, faktur czy eksportów, i zobacz każdą nową nazwę, zanim cokolwiek się zmieni.
+
+**Trzy sposoby na start**
+
+1. Zaznacz pliki w Finderze i naciśnij **Ctrl + Option + R** (klawiatura PC: Ctrl + Alt + R). Za pierwszym razem macOS zapyta, czy Tessellarium może sterować Finderem (odczytuje tylko, które pliki są zaznaczone).
+2. W Finderze: prawy przycisk → **Usługi** (albo **Szybkie czynności**) → **Rename with Tessellarium**.
+3. Z menu Tessellarium → **Zmień nazwy plików…**, potem przeciągnij pliki do okna albo kliknij **Dodaj pliki…**.
+
+| Opcja | Co robi |
+|---|---|
+| **Szukaj / Zamień na** | Domyślnie zwykły tekst. Włącz **Wyrażenia regularne**, żeby używać wzorców i grup (`$1`, `$2`). **Wielkość liter** i **Wszystkie wystąpienia** to przełączniki. |
+| Numerowanie **{n}** | Wpisz `{n}` w *Zamień na* (np. `Zdjęcie {n}`), żeby ponumerować pliki. Wybierasz początek, krok i liczbę cyfr (001, 002…). |
+| **Zmieniaj** | Tylko nazwa, Tylko rozszerzenie albo Nazwa i rozszerzenie. |
+| **Litery** | Bez zmian, małe litery, WIELKIE LITERY, Każde Słowo Wielką albo Pierwsza wielka. |
+| **Pliki / Foldery** | Wybierasz, czy zmieniać nazwy plików, folderów czy obu. |
+
+- **Podgląd na żywo.** Każdy wiersz pokazuje obecną i nową nazwę. Nazwy, które by się powtórzyły albo których macOS nie przyjmie, są oznaczane i pomijane, więc nic nie zostaje nadpisane.
+- **Bezpieczna zmiana i Cofnij.** Każdy plik dostaje najpierw tymczasową nazwę, a potem docelową, więc działają zamiany (a → b, b → a) i zmiany samej wielkości liter (zdjecie.JPG → zdjecie.jpg). **Cofnij** przywraca ostatnią zmianę.
+
 ### Aktualizacje
 
 Raz dziennie Tessellarium anonimowo pyta GitHub Releases, czy jest nowsza wersja. Gdy jest, na ikonie w pasku menu pojawia się kropka, w menu widać, co się zmieniło, z przyciskami **Pobierz** i **Pomiń tę wersję**, a macOS pokazuje jedno powiadomienie na każdą wersję. Nic nie pobiera się ani nie instaluje samo: **Pobierz** otwiera stronę wydania, a Ty podmieniasz aplikację w folderze Aplikacje. Ustawienia i układy zostają. Codzienne sprawdzanie i powiadomienie wyłączysz, a ręcznie sprawdzisz przyciskiem **Sprawdź teraz**, w *Ustawienia → Ogólne → Aktualizacje*.
@@ -151,6 +173,7 @@ W aplikacji wybierasz, jak zapisywać skróty: *Ustawienia → Ogólne → Jak p
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Włącz / wyłącz celownik |
 | ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Przypnij / odepnij kliknięte okno na wierzchu (Always On Top) |
 | ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Podgląd okna na żywo nad wszystkim |
+| ⌃ ⌥ R<br><sub>Control + Option + R · PC: Ctrl + Alt + R</sub> | Zmień nazwy plików zaznaczonych w Finderze (PowerRename) |
 
 Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
@@ -160,7 +183,7 @@ Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
 ### Architektura
 
-<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduły Zones, Keyboard Manager, Mouse Utilities i Always On Top oraz kolejne moduły" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduły Zones, Keyboard Manager, Mouse Utilities, Always On Top i PowerRename oraz kolejne moduły" width="100%">
 
 Tessellarium to natywna aplikacja w pasku menu napisana w **Swift 5.9, SwiftUI i AppKit**, zbudowana jako pakiet Swift. Jest pomyślana jako zestaw narzędzi: każde narzędzie to **moduł** podłączany do wspólnego rdzenia (ustawienia, uprawnienia, skróty, zestaw UI).
 
@@ -177,8 +200,10 @@ Sources/Tessellarium
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
 ├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
 │                   click-through overlays, settings
-└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
-                    LivePreview (ScreenCaptureKit), settings
+├── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+│                   LivePreview (ScreenCaptureKit), settings
+└── Modules/Rename/ RenameEngine (pure), two-phase mover, Finder selection,
+                    rename window, Finder Service
 ```
 
 **Jak działa Keyboard Manager**
@@ -192,6 +217,10 @@ Monitory `NSEvent` obserwują mysz i klawisze modyfikujące tylko wtedy, gdy nar
 **Jak działa Always On Top**
 
 macOS nie daje aplikacjom publicznego API do zmiany poziomu cudzego okna. Dlatego tryb **Na wierzchu** ponownie podnosi prawdziwe okno przez `AXRaise`, gdy aktywuje się inna aplikacja albo inne okno wyjdzie na przód, do tego sprawdza co sekundę i wstrzymuje się, gdy wciśnięty jest przycisk myszy. Ramka to przepuszczający kliknięcia `NSPanel` trzymany tuż nad oknem. **Podgląd na żywo** przesyła jedno okno przez ScreenCaptureKit (`SCStream`, 30 kl./s) do bezramkowego, pływającego panelu widocznego na każdym biurku, także pełnoekranowym. Przypięcia są dopasowywane po `CGWindowID`, więc zamknięte okna znikają automatycznie.
+
+**Jak działa PowerRename**
+
+Czysty, przetestowany jednostkowo `RenameEngine` liczy każdą nową nazwę (szukaj i zamień albo `NSRegularExpression`, licznik `{n}`, wielkość liter, podział na nazwę i rozszerzenie) i sprawdza konflikty w każdym folderze. Zmiana jest dwufazowa: każdy element dostaje najpierw ukrytą nazwę tymczasową, potem docelową, od najgłębszych ścieżek, więc zmiana nazwy folderu nie psuje ścieżek w środku; przy błędzie element wraca do starej nazwy. Zaznaczenie z Findera przychodzi małym Apple Eventem (uprawnienie Automatyzacja), a pozycja w Usługach jest zadeklarowana w `Info.plist` (`NSServices`).
 
 **Jak działa Zones**
 
@@ -239,7 +268,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 93 testów jednostkowych i wydajnościowych |
+| Testy | 105 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 
@@ -249,6 +278,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Keyboard Manager potrzebuje **Monitorowania wprowadzania**, żeby widzieć naciśnięcia klawiszy. Zmienia je w locie i nigdy nie zapisuje, nie loguje ani nie wysyła tego, co piszesz.
 - Mouse Utilities nie potrzebuje dodatkowych uprawnień. Efekty przepuszczają kliknięcia, widać je tylko na Twoim ekranie i niczego nie nagrywają.
 - Always On Top: podgląd na żywo używa Nagrywania ekranu tylko po to, żeby pokazać jedno wybrane okno na Twoim ekranie. Nic nie jest zapisywane ani wysyłane. Tryb **Na wierzchu** potrzebuje tylko Dostępności.
+- PowerRename zmienia nazwy tylko plików, które dodasz, i najpierw pokazuje każdą nową nazwę. Żeby odczytać zaznaczenie w Finderze, raz prosi o uprawnienie **Automatyzacja** dla Findera (*Ustawienia systemowe → Prywatność i ochrona → Automatyzacja*).
 
 ### Współtworzenie
 
@@ -305,6 +335,12 @@ Kliknij okno i naciśnij Ctrl + Option + T (na klawiaturze PC: Ctrl + Alt + T). 
 
 **Czy na macOS da się zrobić obraz w obrazie z dowolnego okna?**  
 Tak. Naciśnij Ctrl + Option + Shift + T na oknie, a jego podgląd na żywo zawiśnie nad wszystkim, nawet nad aplikacjami na pełnym ekranie. Służy tylko do oglądania; dwuklik przenosi do oryginału. Wymaga uprawnienia Nagrywanie ekranu.
+
+**Jak zmienić nazwy wielu plików naraz na Macu?**  
+Zaznacz pliki w Finderze i naciśnij Ctrl + Option + R (na klawiaturze PC: Ctrl + Alt + R). PowerRename otworzy się z tymi plikami; wpisz, co znaleźć i na co zamienić, sprawdź podgląd i kliknij **Zmień nazwy**. **Cofnij** przywraca stare nazwy.
+
+**Czy jest PowerRename dla macOS z wyrażeniami regularnymi i numerowaniem?**  
+Tak. PowerRename w Tessellarium obsługuje wyrażenia regularne z grupami ($1, $2), numerowanie `{n}` z początkiem, krokiem i liczbą cyfr, zmianę wielkości liter oraz zmianę samej nazwy albo samego rozszerzenia, z podglądem na żywo, który pomija konflikty.
 
 ---
 

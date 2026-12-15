@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" role="img" aria-labelledby="t">
-  <title id="t">Tessellarium: free PowerToys-style tools for macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top</title>
+  <title id="t">Tessellarium: free PowerToys-style tools for macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top, PowerRename</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f22"/><stop offset="1" stop-color="#1c1038"/></linearGradient>
     <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
@@ -7,6 +7,7 @@
     <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a61ff"/><stop offset="1" stop-color="#e05cc8"/></linearGradient>
     <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e05cc8"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
     <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6e0"/><stop offset="1" stop-color="#5494ff"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fcf8e"/><stop offset="1" stop-color="#36c6e0"/></linearGradient>
     <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="80"/></filter>
     <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter>
   </defs>
@@ -46,21 +47,25 @@
     <text x="354" y="225" font-size="33" font-weight="600" opacity=".85">Free PowerToys-style tools for macOS</text>
     <text x="354" y="265" font-size="21" font-weight="500" opacity=".5">One menu bar app · native Swift · open source · no tracking</text>
   </g>
-  <g filter="url(#sh)"><rect x="70" y="340" width="350" height="96" rx="22" fill="url(#g1)" opacity=".92"/></g>
-  <rect x="70" y="340" width="350" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
-<g transform="translate(92.0 364) scale(1.0)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="28" rx="4"/><line x1="17" y1="8" x2="17" y2="36"/><line x1="31" y1="8" x2="31" y2="36"/><line x1="18" y1="42" x2="30" y2="42"/></g>
-  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="154" y="384" font-size="25" font-weight="700">Zones</text><text x="154" y="412" font-size="17" opacity=".85">window zones</text></g>
-  <g filter="url(#sh)"><rect x="440" y="340" width="350" height="96" rx="22" fill="url(#g2)" opacity=".92"/></g>
-  <rect x="440" y="340" width="350" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
-<g transform="translate(462.0 364) scale(1.0)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="42" height="26" rx="5"/><line x1="10" y1="20" x2="12" y2="20"/><line x1="18" y1="20" x2="20" y2="20"/><line x1="26" y1="20" x2="28" y2="20"/><line x1="34" y1="20" x2="38" y2="20"/><line x1="13" y1="30" x2="35" y2="30"/></g>
-  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="524" y="384" font-size="25" font-weight="700">Keyboard Manager</text><text x="524" y="412" font-size="17" opacity=".85">Windows → Mac keys</text></g>
-  <g filter="url(#sh)"><rect x="810" y="340" width="350" height="96" rx="22" fill="url(#g3)" opacity=".92"/></g>
-  <rect x="810" y="340" width="350" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
-<g transform="translate(832.0 364) scale(1.0)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="15"/><line x1="22" y1="2" x2="22" y2="10"/><line x1="22" y1="34" x2="22" y2="42"/><line x1="2" y1="22" x2="10" y2="22"/><line x1="34" y1="22" x2="42" y2="22"/><circle cx="22" cy="22" r="3" fill="#fff"/></g>
-  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="894" y="384" font-size="25" font-weight="700">Mouse Utilities</text><text x="894" y="412" font-size="17" opacity=".85">find · clicks · crosshairs</text></g>
-  <g filter="url(#sh)"><rect x="1180" y="340" width="350" height="96" rx="22" fill="url(#g4)" opacity=".92"/></g>
-  <rect x="1180" y="340" width="350" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
-<g transform="translate(1202.0 364) scale(1.0)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="26" height="22" rx="4" stroke-opacity=".55"/><rect x="16" y="6" width="28" height="22" rx="4" fill="#ffffff" fill-opacity=".18"/><path d="M30 34 v10 M26 34 h8"/></g>
-  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="1264" y="384" font-size="25" font-weight="700">Always On Top</text><text x="1264" y="412" font-size="17" opacity=".85">pin · live preview</text></g>
-  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff" opacity=".55"><text x="800" y="476" font-size="18" text-anchor="middle">Coming next: PowerRename · Workspaces</text></g>
+  <g filter="url(#sh)"><rect x="70" y="340" width="276" height="96" rx="22" fill="url(#g1)" opacity=".92"/></g>
+  <rect x="70" y="340" width="276" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g transform="translate(90.0 367.6) scale(0.85)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="40" height="28" rx="4"/><line x1="17" y1="8" x2="17" y2="36"/><line x1="31" y1="8" x2="31" y2="36"/><line x1="18" y1="42" x2="30" y2="42"/></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="138" y="384" font-size="21" font-weight="700">Zones</text><text x="138" y="412" font-size="15" opacity=".85">window zones</text></g>
+  <g filter="url(#sh)"><rect x="366" y="340" width="276" height="96" rx="22" fill="url(#g2)" opacity=".92"/></g>
+  <rect x="366" y="340" width="276" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g transform="translate(386.0 367.6) scale(0.85)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="42" height="26" rx="5"/><line x1="10" y1="20" x2="12" y2="20"/><line x1="18" y1="20" x2="20" y2="20"/><line x1="26" y1="20" x2="28" y2="20"/><line x1="34" y1="20" x2="38" y2="20"/><line x1="13" y1="30" x2="35" y2="30"/></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="434" y="384" font-size="21" font-weight="700">Keyboard Manager</text><text x="434" y="412" font-size="15" opacity=".85">Windows → Mac keys</text></g>
+  <g filter="url(#sh)"><rect x="662" y="340" width="276" height="96" rx="22" fill="url(#g3)" opacity=".92"/></g>
+  <rect x="662" y="340" width="276" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g transform="translate(682.0 367.6) scale(0.85)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="15"/><line x1="22" y1="2" x2="22" y2="10"/><line x1="22" y1="34" x2="22" y2="42"/><line x1="2" y1="22" x2="10" y2="22"/><line x1="34" y1="22" x2="42" y2="22"/><circle cx="22" cy="22" r="3" fill="#fff"/></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="730" y="384" font-size="21" font-weight="700">Mouse Utilities</text><text x="730" y="412" font-size="15" opacity=".85">find · clicks · crosshairs</text></g>
+  <g filter="url(#sh)"><rect x="958" y="340" width="276" height="96" rx="22" fill="url(#g4)" opacity=".92"/></g>
+  <rect x="958" y="340" width="276" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g transform="translate(978.0 367.6) scale(0.85)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="16" width="26" height="22" rx="4" stroke-opacity=".55"/><rect x="16" y="6" width="28" height="22" rx="4" fill="#ffffff" fill-opacity=".18"/><path d="M30 34 v10 M26 34 h8"/></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="1026" y="384" font-size="21" font-weight="700">Always On Top</text><text x="1026" y="412" font-size="15" opacity=".85">pin · live preview</text></g>
+  <g filter="url(#sh)"><rect x="1254" y="340" width="276" height="96" rx="22" fill="url(#g5)" opacity=".92"/></g>
+  <rect x="1254" y="340" width="276" height="96" rx="22" fill="none" stroke="#fff" stroke-opacity=".35"/>
+<g transform="translate(1274.0 367.6) scale(0.85)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 h20 l10 10 v26 h-30 z"/><line x1="14" y1="24" x2="32" y2="24"/><line x1="14" y1="32" x2="26" y2="32"/></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff"><text x="1322" y="384" font-size="21" font-weight="700">PowerRename</text><text x="1322" y="412" font-size="15" opacity=".85">bulk rename · regex</text></g>
+  <g font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" fill="#fff" opacity=".55"><text x="800" y="476" font-size="18" text-anchor="middle">Coming next: Workspaces</text></g>
 </svg>
