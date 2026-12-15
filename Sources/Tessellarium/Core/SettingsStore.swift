@@ -10,6 +10,7 @@ struct AppSettings: Codable {
     var keyboard = KeyboardSettings()
     var mouse = MouseSettings()
     var onTop = OnTopSettings()
+    var rename = RenameSettings()
 
     init() {}
 
@@ -23,6 +24,7 @@ struct AppSettings: Codable {
         keyboard = (try? c.decodeIfPresent(KeyboardSettings.self, forKey: .keyboard)) ?? KeyboardSettings()
         mouse = (try? c.decodeIfPresent(MouseSettings.self, forKey: .mouse)) ?? MouseSettings()
         onTop = (try? c.decodeIfPresent(OnTopSettings.self, forKey: .onTop)) ?? OnTopSettings()
+        rename = (try? c.decodeIfPresent(RenameSettings.self, forKey: .rename)) ?? RenameSettings()
     }
 }
 
