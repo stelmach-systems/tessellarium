@@ -77,7 +77,6 @@ final class KeyboardEngine: @unchecked Sendable {
             keyboardLog.error("Keyboard tap could not be created (trusted: \(AXIsProcessTrusted(), privacy: .public))")
             return false
         }
-        CGEvent.tapEnable(tap: tap, enable: false) // until its thread is ready to answer
         let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)!
         // No tap thread is running yet, so the remapper can start clean from here.
         core = RemapCore()
