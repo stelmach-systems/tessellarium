@@ -41,7 +41,7 @@ macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器�
 
 > 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
 
-现成的安装包将发布在 [Releases](https://github.com/stelmach-systems/tessellarium/releases)。在此之前,两分钟即可自行构建:
+从 [Releases](https://github.com/stelmach-systems/tessellarium/releases) 下载最新的 `Tessellarium-x.y.z.zip`,解压后把 **Tessellarium.app** 拖到“应用程序”。应用已签名但未经 Apple 公证,首次打开请右键点按并选择 **打开**(或前往 系统设置 → 隐私与安全性 → **仍要打开**)。想自己构建?只需两分钟:
 
 ```bash
 xcode-select --install

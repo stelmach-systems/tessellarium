@@ -41,7 +41,7 @@ macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니�
 
 > 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
 
-미리 빌드된 다운로드는 [Releases](https://github.com/stelmach-systems/tessellarium/releases)에 올라올 예정입니다. 그 전까지는 2분 만에 직접 빌드할 수 있습니다:
+[Releases](https://github.com/stelmach-systems/tessellarium/releases)에서 최신 `Tessellarium-x.y.z.zip`을 받아 압축을 풀고 **Tessellarium.app**을 응용 프로그램으로 드래그하세요. 서명은 되어 있지만 Apple 공증은 받지 않았으므로, 처음에는 마우스 오른쪽 버튼으로 클릭해 **열기**를 선택하세요(또는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**). 직접 빌드하려면 2분이면 됩니다:
 
 ```bash
 xcode-select --install

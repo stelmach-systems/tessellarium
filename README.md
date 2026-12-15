@@ -41,7 +41,7 @@ macOS can put a window on the left or right half of the screen. On a big or ultr
 
 > Requirements: macOS 14 Sonoma or newer (Apple silicon or Intel).
 
-Ready-made downloads will appear under [Releases](https://github.com/stelmach-systems/tessellarium/releases). Until then, build it in two minutes:
+Download the latest `Tessellarium-x.y.z.zip` from [Releases](https://github.com/stelmach-systems/tessellarium/releases), unzip it and drag **Tessellarium.app** into Applications. The app is signed but not notarized by Apple, so the first time right-click it and choose **Open** (or go to System Settings → Privacy & Security → **Open Anyway**). Prefer to build it yourself? It takes two minutes:
 
 ```bash
 xcode-select --install

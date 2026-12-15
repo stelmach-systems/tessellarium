@@ -41,7 +41,7 @@ O macOS consegue colocar uma janela na metade esquerda ou direita da tela. Em um
 
 > Requisitos: macOS 14 Sonoma ou mais recente (Apple silicon ou Intel).
 
-Downloads prontos vão aparecer em [Releases](https://github.com/stelmach-systems/tessellarium/releases). Até lá, compile em dois minutos:
+Baixe o `Tessellarium-x.y.z.zip` mais recente em [Releases](https://github.com/stelmach-systems/tessellarium/releases), descompacte e arraste **Tessellarium.app** para Aplicativos. O app é assinado, mas não notarizado pela Apple: na primeira vez clique com o botão direito e escolha **Abrir** (ou Ajustes do Sistema → Privacidade e Segurança → **Abrir Mesmo Assim**). Prefere compilar? Leva dois minutos:
 
 ```bash
 xcode-select --install

@@ -41,7 +41,7 @@ macOS はウインドウを画面の左半分か右半分に置くことがで�
 
 > 動作環境: macOS 14 Sonoma 以降(Apple シリコンまたは Intel)。
 
-ビルド済みのダウンロードは [Releases](https://github.com/stelmach-systems/tessellarium/releases) で公開予定です。それまでは 2 分でビルドできます:
+[Releases](https://github.com/stelmach-systems/tessellarium/releases) から最新の `Tessellarium-x.y.z.zip` をダウンロードして展開し、**Tessellarium.app** をアプリケーションフォルダにドラッグします。署名済みですが Apple の公証は受けていないため、初回は右クリックして **開く** を選んでください(または システム設定 → プライバシーとセキュリティ → **このまま開く**)。自分でビルドする場合は 2 分です:
 
 ```bash
 xcode-select --install

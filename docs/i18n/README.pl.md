@@ -41,7 +41,7 @@ macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub 
 
 > Wymagania: macOS 14 Sonoma lub nowszy (Apple silicon albo Intel).
 
-Gotowe pliki do pobrania pojawią się w [Releases](https://github.com/stelmach-systems/tessellarium/releases). Do tego czasu zbudujesz aplikację w dwie minuty:
+Pobierz najnowszy plik `Tessellarium-x.y.z.zip` z [Releases](https://github.com/stelmach-systems/tessellarium/releases), rozpakuj go i przeciągnij **Tessellarium.app** do Aplikacji. Aplikacja jest podpisana, ale nie notaryzowana przez Apple, więc za pierwszym razem kliknij ją prawym przyciskiem i wybierz **Otwórz** (albo Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**). Wolisz zbudować ją sam? To dwie minuty:
 
 ```bash
 xcode-select --install

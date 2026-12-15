@@ -41,7 +41,7 @@ macOS вміє ставити вікно на ліву або праву пол�
 
 > Вимоги: macOS 14 Sonoma або новіша (Apple silicon чи Intel).
 
-Готові завантаження з'являться в [Releases](https://github.com/stelmach-systems/tessellarium/releases). А поки що зберіть застосунок за дві хвилини:
+Завантажте найновіший `Tessellarium-x.y.z.zip` з [Releases](https://github.com/stelmach-systems/tessellarium/releases), розпакуйте й перетягніть **Tessellarium.app** у Програми. Застосунок підписаний, але не нотаризований Apple, тож першого разу клацніть правою кнопкою й виберіть **Відкрити** (або Системні параметри → Приватність і безпека → **Усе одно відкрити**). Хочете зібрати самі? Це дві хвилини:
 
 ```bash
 xcode-select --install

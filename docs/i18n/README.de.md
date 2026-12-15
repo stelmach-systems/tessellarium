@@ -41,7 +41,7 @@ macOS kann ein Fenster auf die linke oder rechte Bildschirmhälfte legen. Auf ei
 
 > Voraussetzungen: macOS 14 Sonoma oder neuer (Apple Silicon oder Intel).
 
-Fertige Downloads erscheinen unter [Releases](https://github.com/stelmach-systems/tessellarium/releases). Bis dahin baust du die App in zwei Minuten:
+Lade die neueste `Tessellarium-x.y.z.zip` unter [Releases](https://github.com/stelmach-systems/tessellarium/releases) herunter, entpacke sie und ziehe **Tessellarium.app** in den Programme-Ordner. Die App ist signiert, aber nicht von Apple notarisiert: Klicke sie beim ersten Mal mit der rechten Maustaste an und wähle **Öffnen** (oder Systemeinstellungen → Datenschutz & Sicherheit → **Dennoch öffnen**). Lieber selbst bauen? Das dauert zwei Minuten:
 
 ```bash
 xcode-select --install
