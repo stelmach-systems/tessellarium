@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**PowerToys 风格的免费 macOS 工具。Zones 可把任何显示器(尤其是 49 英寸带鱼屏)划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。Keyboard Manager 可重新映射按键,把 Windows 快捷键带到 Mac 上。**
+**PowerToys 风格的免费 macOS 工具。Zones 可把任何显示器(尤其是 49 英寸带鱼屏)划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。Keyboard Manager 把 Windows 快捷键带到 Mac 上,Mouse Utilities 帮你找到指针并显示点击。**
 
 免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
 
@@ -12,7 +12,7 @@
 
 [面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
 
-**1.1.0 新功能：** ⌨️ Keyboard Manager，重新映射按键和快捷键，自带 **Windows → Mac** 模板。[发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [更新日志](../../CHANGELOG.md)
+**1.2.0 新功能：** 🖱️ Mouse Utilities:查找鼠标、点击高亮和十字准线。Windows → Mac 模板中 Ctrl + 任意字母现在都相当于 Cmd,快捷键可以用 Mac 或 Windows 的按键名称显示。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [更新日志](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器或带鱼屏上这远远不够:你需要三个、四个甚至五个区域,中间一个宽的,两侧几个窄的。Tessellarium 让你只需画一次这些区域(**区域/Zones**),之后就能瞬间把窗口放进去。
 
-Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones** 负责排列窗口,**Keyboard Manager**(1.1 新增)改变按键和快捷键的作用,例如让 Ctrl+C 像在 Windows 上一样复制。更多模块正在路上。
+Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones** 负责排列窗口,**Keyboard Manager** 改变按键和快捷键的作用(例如让 Ctrl+C 像在 Windows 上一样复制),**Mouse Utilities**(1.2 新增)帮你找到指针并显示点击。更多模块正在路上。
 
 <img src="../../docs/assets/how-it-works.svg" alt="拖动窗口时按住 Shift:出现玻璃质感的区域,窗口吸附到高亮区域" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones**
 - 🎨 **自定义布局。** 列、行、网格、宽大的专注区,或完全自由的画布。可以移动和调整区域大小,边缘会相互吸附。
 - 🖥️ **每台显示器一个布局。** 带鱼屏用三列,笔记本屏幕用左右两半。在菜单栏一键切换。
 - ⌨️ **Keyboard Manager。** 重新映射任意按键或快捷键,可全局生效,也可只在指定应用中生效。现成模板:**Windows → Mac**(Ctrl+C/V/X/Z、Home/End、Ctrl+方向键、Alt+Tab、Alt+F4、Win 键打开 Spotlight)、Ctrl ↔ ⌘ 互换、在 Mac 上使用 PC 键盘,以及面向开发者的文本导航。终端和虚拟机保持 Mac 键位。
+- 🖱️ **Mouse Utilities。** 在大屏幕上找到指针(按两次 Ctrl),每次点击显示彩色圆环,并绘制穿过指针的十字准线。适合演示和录屏。
 - 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
 - 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
 - 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
@@ -54,7 +55,7 @@ Keyboard Manager 可以在所有应用或仅在你选择的应用中改变按键
 
 | 模板 | 作用 |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W 相当于 ⌘;Home/End 和 Ctrl+Home/End 与 PC 一致;Ctrl+←/→ 按单词跳转;Ctrl+Backspace 删除一个单词;Alt+Tab 切换应用;Alt+F4 关闭窗口;单按 Win 键打开 Spotlight;Print Screen 和 Win+Shift+S 截图。终端和虚拟机保持 Mac 键位。 |
+| **Windows → Mac** | **Ctrl + 任意字母、数字或标点键**(带或不带 Shift)都相当于 ⌘ Cmd:Ctrl+C/V/X/Z、Ctrl+A/S/F、Ctrl+R 刷新、Ctrl+L 地址栏、Ctrl+T/W 标签页、Ctrl+Shift+T 重新打开标签页、Ctrl+Shift+N 隐私窗口等。两个例外:Ctrl+H 和 Ctrl+Q,因为 ⌘H 会隐藏、⌘Q 会退出应用。Ctrl+Y 重做。带 Ctrl + Option 的快捷键(如 Zones 的)保持不变。Home/End 和 Ctrl+Home/End 与 PC 一致;Ctrl+←/→ 按单词跳转;Ctrl+Backspace 删除一个单词;Alt+Tab 切换应用;Alt+F4 关闭窗口;单按 Win 键打开 Spotlight;Print Screen 和 Win+Shift+S 截图。终端和虚拟机保持 Mac 键位。之前添加的规则组会自动获得新的 Ctrl 规则。 |
 | **Swap ⌃ and ⌘** | Control 与 Command 在所有地方互换,包括点击。让 Ctrl 像在 PC 上一样工作的最简单方法。 |
 | **PC keyboard on a Mac** | 互换左侧 Alt 与 Win,让 ⌘ 像 Mac 键盘一样位于空格键旁。右 Alt(AltGr)保持不变,特殊字符照常输入。 |
 | **Developer: text navigation** | 只改 PC 风格的文本移动:Home/End、Ctrl+Home/End、Ctrl+方向键和 Ctrl+Backspace。⌘ 快捷键保持 Mac 习惯。 |
@@ -62,6 +63,18 @@ Keyboard Manager 可以在所有应用或仅在你选择的应用中改变按键
 - **自定义映射。** 点击 **Custom remap**,录制你按下的按键或快捷键,再录制要发送的那个,或直接禁用该键。修饰键单独轻按时也可以触发操作(单按 ⌘ 打开 Spotlight),还可以只交换键盘一侧的修饰键。
 - **按应用例外。** 每个规则组都有 *Off in* 和 *Only in* 应用列表。列表中靠上的组优先。
 - **注意事项。** 在密码框中 macOS 会开启安全输入并对所有应用隐藏键盘,因此映射会暂停。Caps Lock、fn/🌐 和 Touch ID 无法重新映射。规则匹配的是你实际按下的物理按键。
+
+### Mouse Utilities
+
+为大显示器、多显示器、演示和录屏准备的三个小工具。在 *Settings → Mouse Utilities* 中开启和调整;点击高亮和十字准线在菜单栏菜单中也有开关。
+
+| 工具 | 作用 | 如何启动 |
+|---|---|---|
+| 🔦 **Find my mouse** | 让屏幕变暗,只在指针周围留下一个明亮的圆。点击、按键或 3 秒不动后消失。圆的大小和变暗程度可调。 | 按两次 **Ctrl**、晃动鼠标,或按 **Ctrl + Option + Shift + F**(PC 键盘:Ctrl + Alt + Shift + F)。在设置中选择。 |
+| 🟡 **Click highlighter** | 每次点击显示彩色圆环:左键黄色,右键粉色。颜色和大小可调。 | **Ctrl + Option + Shift + H**(PC 键盘:Ctrl + Alt + Shift + H)开关。 |
+| ➕ **Crosshairs** | 横跨所有屏幕、在指针处相交的线。颜色、粗细、不透明度和指针周围的间隙可调。 | **Ctrl + Option + Shift + P**(PC 键盘:Ctrl + Alt + Shift + P)开关。 |
+
+Find my mouse 默认开启(按两次 Ctrl);点击高亮和十字准线默认关闭。这些效果不拦截点击,只在显示时存在,除辅助功能外不需要其他权限。
 
 ### 更新
 
@@ -96,6 +109,8 @@ scripts/build-app.sh --install --run
 
 使用 *PC keyboard on a Mac* 模板时,左侧 Alt 与 Win 互换,空格键旁的键就成了 ⌘。
 
+在应用中可以选择快捷键的写法:*Settings → General → Show keys as* → **Mac 名称**(Ctrl + Option + Shift + H,默认)、**Windows 名称**(Ctrl + Alt + Shift + H)或 **Mac 符号**(⌃⌥⇧H)。
+
 | 快捷键 | 作用 |
 |---|---|
 | ⇧ Shift + 拖动 | 显示区域并吸附窗口 |
@@ -105,6 +120,9 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | 把窗口放进第 1–9 个区域 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 铺满整个屏幕 |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | 打开布局编辑器 |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | 查找鼠标(Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | 开 / 关点击高亮 |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 开 / 关十字准线 |
 
 拖动用的按键可在 *设置 → Zones* 中修改。
 
@@ -114,7 +132,7 @@ scripts/build-app.sh --install --run
 
 ### 架构
 
-<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones 模块及未来的模块" width="100%">
+<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager 和 Mouse Utilities 模块及未来的模块" width="100%">
 
 Tessellarium 是用 **Swift 5.9、SwiftUI 和 AppKit** 编写的原生菜单栏应用,以 Swift Package 形式构建。它被设计为一套工具:每个工具都是一个接入公共核心(设置、权限、快捷键、UI 组件)的**模块**。
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Keyboard Manager 的工作原理**
 
 HID 层的主动 `CGEventTap` 运行在独立线程上,所以主线程繁忙时也不会拖慢输入。每个按键事件都经过 `RemapCore`,这是一个带单元测试的纯状态机:规则匹配实际按下的物理按键;被映射的按键通过 `CGEvent(keyboardEventSource:)` 重新生成,使其字符与新按键一致;修饰键交换只改写没有被任何规则处理的事件。规则按前台应用编译,因此按应用例外在输入时没有任何开销。在密码框中 macOS 会开启安全输入并对所有 tap 隐藏按键,所以映射会在那里暂停。
+
+**Mouse Utilities 的工作原理**
+
+`NSEvent` 监视器只在工具需要时观察鼠标和修饰键。带单元测试的纯逻辑 `MouseLogic` 识别双击 Ctrl 和晃动鼠标,并计算十字准线。每个效果都是每块屏幕一个、无边框且不拦截点击的 `NSPanel`(`ignoresMouseEvents`),只在可见时存在,空闲时不绘制任何内容。
 
 **Zones 的工作原理**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 71 个单元测试和性能测试 |
+| 测试 | 87 个单元测试和性能测试 |
 
 ### 隐私与安全
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 设置文件:`~/Library/Application Support/Tessellarium/settings.json`。
 - 辅助功能权限仅用于读取和设置窗口的位置与大小。
 - Keyboard Manager 需要 **输入监控** 权限才能看到按键。它只在按键经过时改写,从不保存、记录或发送你输入的内容。
+- Mouse Utilities 不需要额外权限。效果不拦截点击,只显示在你的屏幕上,不记录任何内容。
 
 ### 参与贡献
 
@@ -230,6 +255,15 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 
 **如何更新 Tessellarium?**  
 应用每天检查一次 GitHub,有新版本时会在菜单栏图标上显示圆点。点击 **Download**,然后替换“应用程序”文件夹中的应用。设置和布局都会保留。所有变更见 [更新日志](../../CHANGELOG.md)。
+
+**如何在大显示器或带鱼屏上找到鼠标指针?**  
+按两次 Ctrl。Mouse Utilities 会让屏幕变暗,并在指针周围显示一个明亮的圆。也可以晃动鼠标或按 Ctrl + Option + Shift + F(PC 键盘:Ctrl + Alt + Shift + F)。
+
+**在 Mac 上录屏或演示时如何高亮鼠标点击?**  
+用 Ctrl + Option + Shift + H 或在菜单中开启点击高亮。每次点击都会显示彩色圆环:左键黄色,右键粉色。
+
+**应用能用 Windows 按键名称显示快捷键吗?**  
+可以。在 *Settings → General → Show keys as* 中选择 Windows 名称(Ctrl、Alt、Win)、Mac 名称(Ctrl、Option、Cmd)或 Mac 符号(⌃ ⌥ ⌘)。
 
 ---
 

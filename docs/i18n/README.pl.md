@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Darmowe narzędzia w stylu PowerToys dla macOS. Zones dzieli dowolny monitor, zwłaszcza 49-calowy ultrawide, na Twój własny układ i ustawia okna jednym przeciągnięciem albo skrótem. Keyboard Manager przemapowuje klawisze i przenosi skróty z Windowsa na Maca.**
+**Darmowe narzędzia w stylu PowerToys dla macOS. Zones dzieli dowolny monitor, zwłaszcza 49-calowy ultrawide, na Twój własny układ i ustawia okna jednym przeciągnięciem albo skrótem. Keyboard Manager przenosi skróty z Windowsa na Maca, a Mouse Utilities pomaga znaleźć kursor i pokazać kliknięcia.**
 
 Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzenia
 
@@ -12,7 +12,7 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 [Dla każdego](#dla-każdego) · [Dla programistów](#dla-programistów) · [FAQ](#faq)
 
-**Nowość w 1.1.0:** ⌨️ Keyboard Manager, przemapowanie klawiszy i skrótów z gotowym szablonem **Windows → Mac**. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Lista zmian](../../CHANGELOG.md)
+**Nowość w 1.2.0:** 🖱️ Mouse Utilities: znajdź kursor, podświetlanie kliknięć i celownik. W szablonie Windows → Mac Ctrl + dowolna litera działa teraz jak Cmd, a skróty mogą być pokazywane nazwami klawiszy z Maca albo z Windowsa. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Lista zmian](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub ultraszerokim monitorze to za mało: chcesz trzech, czterech albo pięciu obszarów, szerokiego pośrodku i węższych po bokach. Tessellarium pozwala raz narysować takie obszary (**strefy**), a potem błyskawicznie wrzucać do nich okna.
 
-Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włączyć albo wyłączyć. **Zones** układa okna, a **Keyboard Manager** (nowość w 1.1) zmienia działanie klawiszy i skrótów, na przykład tak, żeby Ctrl+C kopiował jak w Windowsie. Kolejne moduły są w drodze.
+Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włączyć albo wyłączyć. **Zones** układa okna, **Keyboard Manager** zmienia działanie klawiszy i skrótów (na przykład tak, żeby Ctrl+C kopiował jak w Windowsie), a **Mouse Utilities** (nowość w 1.2) pomaga znaleźć kursor i pokazać kliknięcia. Kolejne moduły są w drodze.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Przytrzymaj Shift podczas przeciągania okna: pojawiają się szklane strefy, a okno wskakuje do podświetlonej" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włąc
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
 - ⌨️ **Keyboard Manager.** Przemapuj dowolny klawisz lub skrót, wszędzie albo tylko w wybranych aplikacjach. Gotowe szablony: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+strzałki, Alt+Tab, Alt+F4, klawisz Win otwierający Spotlight), zamiana Ctrl ↔ ⌘, klawiatura PC przy Macu oraz nawigacja w tekście dla programistów. Terminale i maszyny wirtualne zostają po macowemu.
+- 🖱️ **Mouse Utilities.** Znajdź kursor na dużym ekranie (dwa razy Ctrl), pokazuj kolorowy krąg przy każdym kliknięciu i rysuj celownik przez kursor. Przydaje się przy prezentacjach i nagrywaniu ekranu.
 - 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
 - 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
 - 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
@@ -54,7 +55,7 @@ Keyboard Manager zmienia działanie klawiszy i skrótów we wszystkich aplikacja
 
 | Szablon | Co robi |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W działają jak ⌘, Home/End i Ctrl+Home/End jak na PC, Ctrl+←/→ skacze o słowo, Ctrl+Backspace usuwa słowo, Alt+Tab przełącza aplikacje, Alt+F4 zamyka okno, sam klawisz Win otwiera Spotlight, Print Screen i Win+Shift+S robią zrzuty ekranu. Terminale i maszyny wirtualne zostają po macowemu. |
+| **Windows → Mac** | **Ctrl + dowolna litera, cyfra lub znak interpunkcyjny** działa jak ⌘ Cmd, z Shiftem i bez: Ctrl+C/V/X/Z, Ctrl+A/S/F, Ctrl+R odśwież, Ctrl+L pasek adresu, Ctrl+T/W karty, Ctrl+Shift+T przywróć kartę, Ctrl+Shift+N okno prywatne i tak dalej. Dwa wyjątki: Ctrl+H i Ctrl+Q, bo ⌘H ukrywa, a ⌘Q zamyka aplikację. Ctrl+Y ponawia. Skróty z Ctrl + Option (np. te od Zones) zostają bez zmian. Home/End i Ctrl+Home/End jak na PC, Ctrl+←/→ skacze o słowo, Ctrl+Backspace usuwa słowo, Alt+Tab przełącza aplikacje, Alt+F4 zamyka okno, sam klawisz Win otwiera Spotlight, Print Screen i Win+Shift+S robią zrzuty ekranu. Terminale i maszyny wirtualne zostają po macowemu. Zestawy dodane wcześniej dostają nową regułę Ctrl automatycznie. |
 | **Zamiana ⌃ i ⌘** | Control i Command zamieniają się miejscami wszędzie, także przy klikaniu. Najprostszy sposób, by Ctrl działał jak na PC. |
 | **Klawiatura PC przy Macu** | Lewe Alt i Win zamieniają się miejscami, więc ⌘ jest tuż przy spacji jak na klawiaturze Maca. Prawy Alt (AltGr) zostaje, więc ą, ę, ś piszesz jak dotąd. |
 | **Programista: nawigacja w tekście** | Tylko poruszanie się po tekście jak na PC: Home/End, Ctrl+Home/End, Ctrl+strzałki i Ctrl+Backspace. Skróty ⌘ zostają macowe. |
@@ -62,6 +63,18 @@ Keyboard Manager zmienia działanie klawiszy i skrótów we wszystkich aplikacja
 - **Własne przemapowania.** Kliknij **Własne przemapowanie**, nagraj klawisz lub skrót, który naciskasz, a potem ten, który ma zostać wysłany, albo wyłącz klawisz. Sam modyfikator może też coś robić po krótkim naciśnięciu (sam ⌘ otwiera Spotlight), a modyfikatory można zamienić tylko po jednej stronie klawiatury.
 - **Wyjątki dla aplikacji.** Każdy zestaw reguł ma listy *Nie działa w* i *Tylko w*. Zestawy wyżej na liście mają pierwszeństwo.
 - **Dobrze wiedzieć.** W polach haseł macOS włącza bezpieczne wprowadzanie i ukrywa klawiaturę przed wszystkimi aplikacjami, więc tam przemapowania nie działają. Klawiszy Caps Lock, fn/🌐 ani Touch ID nie da się przemapować. Reguły pasują do klawiszy, które naciskasz fizycznie.
+
+### Mouse Utilities
+
+Trzy małe pomocniki na duże i wielokrotne monitory, prezentacje i nagrania ekranu. Włączysz je i dostosujesz w *Ustawienia → Mouse Utilities*; podświetlanie i celownik mają też przełączniki w menu w pasku menu.
+
+| Narzędzie | Co robi | Jak włączyć |
+|---|---|---|
+| 🔦 **Znajdź kursor** | Przyciemnia ekran i zostawia jasny krąg wokół kursora. Znika po kliknięciu, naciśnięciu klawisza albo po 3 sekundach bez ruchu. Wielkość kręgu i przyciemnienie da się zmienić. | Naciśnij dwa razy **Ctrl**, potrząśnij myszą albo naciśnij **Ctrl + Option + Shift + F** (klawiatura PC: Ctrl + Alt + Shift + F). Wybierasz jedno w ustawieniach. |
+| 🟡 **Podświetlanie kliknięć** | Kolorowy krąg przy każdym kliknięciu: żółty dla lewego przycisku, różowy dla prawego. Kolory i rozmiar da się zmienić. | **Ctrl + Option + Shift + H** (klawiatura PC: Ctrl + Alt + Shift + H) włącza i wyłącza. |
+| ➕ **Celownik** | Linie przez wszystkie ekrany, przecinające się na kursorze. Kolor, grubość, krycie i odstęp wokół kursora da się zmienić. | **Ctrl + Option + Shift + P** (klawiatura PC: Ctrl + Alt + Shift + P) włącza i wyłącza. |
+
+„Znajdź kursor” działa od razu (dwa razy Ctrl), a podświetlanie i celownik są na start wyłączone. Efekty przepuszczają kliknięcia, istnieją tylko wtedy, gdy są widoczne, i nie potrzebują innych uprawnień niż Dostępność.
 
 ### Aktualizacje
 
@@ -96,6 +109,8 @@ Symbole to nazwy klawiszy Maca. Oto co znaczą i który to klawisz na klawiaturz
 
 Z szablonem *Klawiatura PC przy Macu* lewe Alt i Win zamieniają się miejscami, więc ⌘ to klawisz tuż przy spacji.
 
+W aplikacji wybierasz, jak zapisywać skróty: *Ustawienia → Ogólne → Jak pokazywać klawisze* → **nazwy Maca** (Ctrl + Option + Shift + H, domyślnie), **nazwy z Windowsa** (Ctrl + Alt + Shift + H) albo **symbole Maca** (⌃⌥⇧H).
+
 | Skrót | Działanie |
 |---|---|
 | ⇧ Shift + przeciągnij | Pokaż strefy i przyciągnij okno |
@@ -105,6 +120,9 @@ Z szablonem *Klawiatura PC przy Macu* lewe Alt i Win zamieniają się miejscami,
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Wrzuć okno do strefy 1–9 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Wypełnij cały ekran |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Otwórz edytor układów |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Znajdź kursor (Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Włącz / wyłącz podświetlanie kliknięć |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Włącz / wyłącz celownik |
 
 Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
@@ -114,7 +132,7 @@ Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
 ### Architektura
 
-<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduł Zones i kolejne moduły" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduły Zones, Keyboard Manager i Mouse Utilities oraz kolejne moduły" width="100%">
 
 Tessellarium to natywna aplikacja w pasku menu napisana w **Swift 5.9, SwiftUI i AppKit**, zbudowana jako pakiet Swift. Jest pomyślana jako zestaw narzędzi: każde narzędzie to **moduł** podłączany do wspólnego rdzenia (ustawienia, uprawnienia, skróty, zestaw UI).
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Jak działa Keyboard Manager**
 
 Aktywny `CGEventTap` na poziomie HID działa na własnym wątku, więc zajęty wątek główny nigdy nie spowalnia pisania. Każde zdarzenie klawisza przechodzi przez `RemapCore`, czystą maszynę stanów z testami jednostkowymi: reguły pasują do klawiszy naciskanych fizycznie, przemapowany klawisz jest tworzony od nowa przez `CGEvent(keyboardEventSource:)`, więc jego znaki pasują do nowego klawisza, a zamiany modyfikatorów zmieniają tylko zdarzenia, których nie przejęła żadna reguła. Reguły są kompilowane dla aplikacji na pierwszym planie, więc wyjątki dla aplikacji nic nie kosztują podczas pisania. W polach haseł macOS włącza secure input i ukrywa klawisze przed każdym tapem, więc tam przemapowanie się wstrzymuje.
+
+**Jak działa Mouse Utilities**
+
+Monitory `NSEvent` obserwują mysz i klawisze modyfikujące tylko wtedy, gdy narzędzie ich potrzebuje. Czysta, przetestowana jednostkowo `MouseLogic` wykrywa podwójne Ctrl i potrząśnięcie myszą oraz liczy linie celownika. Każdy efekt to bezramkowy, przepuszczający kliknięcia `NSPanel` (`ignoresMouseEvents`) na każdym ekranie, który istnieje tylko, gdy jest widoczny, więc w spoczynku nic się nie rysuje.
 
 **Jak działa Zones**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 71 testów jednostkowych i wydajnościowych |
+| Testy | 87 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Ustawienia: `~/Library/Application Support/Tessellarium/settings.json`.
 - Dostępność służy wyłącznie do odczytu i zmiany pozycji oraz rozmiaru okien.
 - Keyboard Manager potrzebuje **Monitorowania wprowadzania**, żeby widzieć naciśnięcia klawiszy. Zmienia je w locie i nigdy nie zapisuje, nie loguje ani nie wysyła tego, co piszesz.
+- Mouse Utilities nie potrzebuje dodatkowych uprawnień. Efekty przepuszczają kliknięcia, widać je tylko na Twoim ekranie i niczego nie nagrywają.
 
 ### Współtworzenie
 
@@ -230,6 +255,15 @@ Nie. Zmienia zdarzenia klawiszy w locie i nigdy ich nie zapisuje ani nie wysyła
 
 **Jak zaktualizować Tessellarium?**  
 Aplikacja raz dziennie sprawdza GitHub i pokazuje kropkę na ikonie w pasku menu, gdy wyjdzie nowa wersja. Kliknij **Pobierz** i podmień aplikację w folderze Aplikacje. Ustawienia i układy zostają. Wszystkie zmiany są w [historii zmian](../../CHANGELOG.md).
+
+**Jak znaleźć kursor myszy na dużym lub ultraszerokim monitorze?**  
+Naciśnij dwa razy Ctrl. Mouse Utilities przyciemni ekran i pokaże jasny krąg wokół kursora. Możesz też potrząsnąć myszą albo nacisnąć Ctrl + Option + Shift + F (na klawiaturze PC: Ctrl + Alt + Shift + F).
+
+**Jak podświetlać kliknięcia myszą podczas nagrywania ekranu lub prezentacji na Macu?**  
+Włącz podświetlanie kliknięć skrótem Ctrl + Option + Shift + H albo w menu. Każde kliknięcie pokaże kolorowy krąg: żółty dla lewego, różowy dla prawego.
+
+**Czy aplikacja może pokazywać skróty nazwami klawiszy z Windowsa?**  
+Tak. W *Ustawienia → Ogólne → Jak pokazywać klawisze* wybierz nazwy z Windowsa (Ctrl, Alt, Win), nazwy Maca (Ctrl, Option, Cmd) albo symbole Maca (⌃ ⌥ ⌘).
 
 ---
 

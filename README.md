@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Free PowerToys-style tools for macOS. Zones splits any monitor, especially a 49" ultrawide, into your own layout and snaps windows with one drag or shortcut. Keyboard Manager remaps keys and brings Windows shortcuts to the Mac.**
+**Free PowerToys-style tools for macOS. Zones splits any monitor, especially a 49" ultrawide, into your own layout and snaps windows with one drag or shortcut. Keyboard Manager brings Windows shortcuts to the Mac, and Mouse Utilities helps you find the pointer and show your clicks.**
 
 Free & open source · native Swift · menu bar app · no tracking
 
@@ -12,7 +12,7 @@ Free & open source · native Swift · menu bar app · no tracking
 
 [For everyone](#for-everyone) · [For developers](#for-developers) · [FAQ](#faq)
 
-**New in 1.1.0:** ⌨️ Keyboard Manager, key and shortcut remapping with a ready **Windows → Mac** template. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](CHANGELOG.md)
+**New in 1.2.0:** 🖱️ Mouse Utilities: find my mouse, click highlighter and crosshairs. Ctrl + any letter now works as Cmd in the Windows → Mac template, and shortcuts can be shown with Mac or Windows key names. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Free & open source · native Swift · menu bar app · no tracking
 
 macOS can put a window on the left or right half of the screen. On a big or ultrawide monitor that is not enough: you want three, four or five areas, a wide one in the middle and narrow ones on the sides. Tessellarium lets you draw those areas (**zones**) once and then drop windows into them instantly.
 
-Tessellarium is a suite: every tool is a module you can switch on or off. **Zones** arranges windows, and **Keyboard Manager** (new in 1.1) changes what keys and shortcuts do, for example so that Ctrl+C copies the way it does on Windows. More modules are on the way.
+Tessellarium is a suite: every tool is a module you can switch on or off. **Zones** arranges windows, **Keyboard Manager** changes what keys and shortcuts do (for example so that Ctrl+C copies the way it does on Windows), and **Mouse Utilities** (new in 1.2) helps you find the pointer and show your clicks. More modules are on the way.
 
 <img src="docs/assets/how-it-works.svg" alt="Hold Shift while dragging a window: glass zones appear and the window snaps into the highlighted zone" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium is a suite: every tool is a module you can switch on or off. **Zone
 - 🎨 **Design your own layouts.** Columns, rows, grids, a wide focus area or a completely free canvas. Move and resize zones; edges snap to each other.
 - 🖥️ **One layout per monitor.** The ultrawide gets three columns, the laptop screen two halves. Switch from the menu bar in one click.
 - ⌨️ **Keyboard Manager.** Remap any key or shortcut, everywhere or per app. Ready templates: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab, Alt+F4, Win key for Spotlight), Ctrl ↔ ⌘ swap, PC keyboard on a Mac and developer text navigation. Terminals and virtual machines keep the Mac layout.
+- 🖱️ **Mouse Utilities.** Find the pointer on a big screen (press Ctrl twice), show a coloured ring on every click and draw crosshairs through the pointer. Handy for presentations and screen recordings.
 - 🔒 **Private by design.** Collects nothing, needs no account, keeps settings in one local file.
 - 🌍 **English and Polish interface**, following your macOS language (can be changed in Settings).
 - 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
@@ -54,7 +55,7 @@ Keyboard Manager changes what keys and shortcuts do, in every app or only in the
 
 | Template | What it does |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W work like ⌘, Home/End and Ctrl+Home/End move as on a PC, Ctrl+←/→ jump by word, Ctrl+Backspace deletes a word, Alt+Tab switches apps, Alt+F4 closes the window, the Win key alone opens Spotlight, Print Screen and Win+Shift+S take screenshots. Terminals and virtual machines keep the Mac layout. |
+| **Windows → Mac** | **Ctrl + any letter, digit or punctuation key** works like ⌘ Cmd, with or without Shift: Ctrl+C/V/X/Z, Ctrl+A/S/F, Ctrl+R reload, Ctrl+L address bar, Ctrl+T/W tabs, Ctrl+Shift+T reopen a tab, Ctrl+Shift+N private window and so on. Two exceptions: Ctrl+H and Ctrl+Q, because ⌘H hides and ⌘Q quits an app. Ctrl+Y redoes. Shortcuts with Ctrl + Option (like the Zones ones) are left alone. Home/End and Ctrl+Home/End move as on a PC, Ctrl+←/→ jump by word, Ctrl+Backspace deletes a word, Alt+Tab switches apps, Alt+F4 closes the window, the Win key alone opens Spotlight, Print Screen and Win+Shift+S take screenshots. Terminals and virtual machines keep the Mac layout. Rule sets you added earlier get the new Ctrl rule automatically. |
 | **Swap ⌃ and ⌘** | Control and Command trade places everywhere, clicks included. The simplest way to make Ctrl work as on a PC. |
 | **PC keyboard on a Mac** | Left Alt and Win trade places, so ⌘ sits next to the space bar as on a Mac keyboard. Right Alt (AltGr) stays, so accented letters type as before. |
 | **Developer: text navigation** | Only PC-style text movement: Home/End, Ctrl+Home/End, Ctrl+arrows and Ctrl+Backspace. ⌘ shortcuts stay as on a Mac. |
@@ -62,6 +63,18 @@ Keyboard Manager changes what keys and shortcuts do, in every app or only in the
 - **Your own remaps.** Click **Custom remap**, record the key or shortcut you press, then the one it should send, or turn the key off. A modifier can also do something when tapped alone (⌘ alone opens Spotlight), and modifiers can be swapped on one side of the keyboard only.
 - **Per-app exceptions.** Every rule set has *Off in* and *Only in* app lists. Sets higher in the list win.
 - **Good to know.** In password fields macOS turns on secure input and hides the keyboard from every app, so remaps pause there. Caps Lock, fn/🌐 and Touch ID can't be remapped. Rules match the keys you physically press.
+
+### Mouse Utilities
+
+Three small helpers for big and multiple monitors, presentations and screen recordings. Turn them on and adjust them in *Settings → Mouse Utilities*; the highlighter and crosshairs also have switches in the menu bar menu.
+
+| Tool | What it does | How to start it |
+|---|---|---|
+| 🔦 **Find my mouse** | Dims the screen and leaves a bright circle around the pointer. It goes away on a click, a key press or after 3 seconds without movement. Circle size and dimming are adjustable. | Press **Ctrl** twice, shake the mouse, or press **Ctrl + Option + Shift + F** (PC keyboard: Ctrl + Alt + Shift + F). Choose one in settings. |
+| 🟡 **Click highlighter** | A coloured ring on every click: yellow for the left button, pink for the right. Colours and size are adjustable. | **Ctrl + Option + Shift + H** (PC keyboard: Ctrl + Alt + Shift + H) turns it on and off. |
+| ➕ **Crosshairs** | Lines across all screens that meet at the pointer. Colour, thickness, opacity and the gap around the pointer are adjustable. | **Ctrl + Option + Shift + P** (PC keyboard: Ctrl + Alt + Shift + P) turns it on and off. |
+
+Find my mouse is on from the start (press Ctrl twice); the highlighter and crosshairs start switched off. The effects let clicks pass through, exist only while they are shown and need no permission beyond Accessibility.
 
 ### Updates
 
@@ -96,6 +109,8 @@ The symbols are Mac key names. Here is what each one means and which key it is o
 
 With the *PC keyboard on a Mac* template, left Alt and Win swap places, so ⌘ becomes the key next to the space bar.
 
+Inside the app you choose how shortcuts are written: *Settings → General → Show keys as* → **Mac names** (Ctrl + Option + Shift + H, the default), **Windows names** (Ctrl + Alt + Shift + H) or **Mac symbols** (⌃⌥⇧H).
+
 | Shortcut | Action |
 |---|---|
 | ⇧ Shift + drag | Show zones and snap the window |
@@ -105,6 +120,9 @@ With the *PC keyboard on a Mac* template, left Alt and Win swap places, so ⌘ b
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Put the window into zone 1–9 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Fill the whole screen |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Open the layout editor |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Find my mouse (Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Turn the click highlighter on / off |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Turn the crosshairs on / off |
 
 The drag keys can be changed in *Settings → Zones*.
 
@@ -114,7 +132,7 @@ The drag keys can be changed in *Settings → Zones*.
 
 ### Architecture
 
-<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones and Keyboard Manager modules" width="100%">
+<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones, Keyboard Manager and Mouse Utilities modules" width="100%">
 
 Tessellarium is a native **Swift 5.9, SwiftUI + AppKit** menu bar app built as a Swift Package. It is designed as a suite: every tool is a **module** that plugs into a shared core (settings, permissions, hotkeys, UI kit).
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **How Keyboard Manager works**
 
 An active `CGEventTap` at the HID level runs on its own thread, so a busy main thread never slows typing. Each key event goes through `RemapCore`, a pure state machine with unit tests: rules match the keys you physically press, a remapped key is re-created with `CGEvent(keyboardEventSource:)` so its characters match the new key, and modifier swaps rewrite only the events no rule claimed. Rules are compiled per frontmost app, so per-app exceptions cost nothing while typing. In password fields macOS turns on secure input and hides keys from every tap, so remapping pauses there.
+
+**How Mouse Utilities works**
+
+`NSEvent` monitors watch the mouse and modifier keys only while a tool needs them. The pure, unit-tested `MouseLogic` spots a double Ctrl press and a mouse shake and computes the crosshair lines. Each effect is a borderless, click-through `NSPanel` (`ignoresMouseEvents`) per screen that exists only while it is visible, so nothing is drawn when the tools are idle.
 
 **How Zones works**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 71 unit and performance tests |
+| Tests | 87 unit and performance tests |
 
 ### Privacy & security
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Settings live in `~/Library/Application Support/Tessellarium/settings.json`.
 - Accessibility access is used only to read and set window position and size.
 - Keyboard Manager needs **Input Monitoring** to see key presses. It changes them as they pass and never stores, logs or sends what you type.
+- Mouse Utilities needs no extra permission. Its effects let clicks pass through, are shown only on your screen and record nothing.
 
 ### Contributing
 
@@ -230,6 +255,15 @@ No. It changes key events as they pass and never saves or sends them. macOS asks
 
 **How do I update Tessellarium?**  
 The app checks GitHub once a day and shows a dot on its menu bar icon when a new version is out. Click **Download**, then replace the app in Applications. Settings and layouts stay. All changes are listed in the [changelog](CHANGELOG.md).
+
+**How do I find my mouse pointer on a big or ultrawide monitor?**  
+Press Ctrl twice. Mouse Utilities dims the screen and shows a bright circle around the pointer. You can also shake the mouse or press Ctrl + Option + Shift + F (Ctrl + Alt + Shift + F on a PC keyboard).
+
+**How do I highlight mouse clicks for a screen recording or presentation on a Mac?**  
+Turn on the click highlighter with Ctrl + Option + Shift + H or in the menu. Every click shows a coloured ring: yellow for left, pink for right.
+
+**Can the app show shortcuts with Windows key names?**  
+Yes. In *Settings → General → Show keys as* choose Windows names (Ctrl, Alt, Win), Mac names (Ctrl, Option, Cmd) or Mac symbols (⌃ ⌥ ⌘).
 
 ---
 

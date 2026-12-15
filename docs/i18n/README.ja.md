@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**PowerToys スタイルの macOS 向け無料ツール。Zones は 49 インチのウルトラワイドをはじめどんなモニターも自分のレイアウトに分割し、ドラッグやショートカット一つでウインドウを配置します。Keyboard Manager はキーを割り当て直し、Windows のショートカットを Mac に持ち込みます。**
+**PowerToys スタイルの macOS 向け無料ツール。Zones は 49 インチのウルトラワイドをはじめどんなモニターも自分のレイアウトに分割し、ドラッグやショートカット一つでウインドウを配置します。Keyboard Manager は Windows のショートカットを Mac に持ち込み、Mouse Utilities はポインタを見つけたりクリックを見せたりします。**
 
 無料・オープンソース · ネイティブ Swift · メニューバーアプリ · トラッキングなし
 
@@ -12,7 +12,7 @@
 
 [すべての人へ](#すべての人へ) · [開発者向け](#開発者向け) · [FAQ](#faq)
 
-**1.1.0 の新機能:** ⌨️ Keyboard Manager — キーとショートカットのリマップ。すぐ使える **Windows → Mac** テンプレート付き。[リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [変更履歴](../../CHANGELOG.md)
+**1.2.0 の新機能:** 🖱️ Mouse Utilities: マウスを探す、クリックのハイライト、十字線。Windows → Mac テンプレートでは Ctrl + 任意の文字が Cmd として動くようになり、ショートカットを Mac または Windows のキー名で表示できます。 [リリースノート](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [変更履歴](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 macOS はウインドウを画面の左半分か右半分に置くことができます。しかし大型モニタやウルトラワイドではそれでは足りません。中央に広いエリア、両側に細いエリアなど、3〜5 個の領域が欲しくなります。Tessellarium なら、その領域(**ゾーン**)を一度描くだけで、あとはウインドウを瞬時に配置できます。
 
-Tessellarium はツールの集まりです。各ツールはオン・オフできるモジュールです。**Zones** はウインドウを並べ、**Keyboard Manager**(1.1 の新機能)はキーやショートカットの動作を変えます。たとえば Ctrl+C を Windows と同じようにコピーにできます。今後もモジュールを追加していきます。
+Tessellarium はツールの集まりです。各ツールはオン・オフできるモジュールです。**Zones** はウインドウを並べ、**Keyboard Manager** はキーやショートカットの動作を変え(たとえば Ctrl+C を Windows と同じコピーに)、**Mouse Utilities**(1.2 の新機能)はポインタを見つけたりクリックを見せたりします。今後もモジュールを追加していきます。
 
 <img src="../../docs/assets/how-it-works.svg" alt="Shift を押しながらウインドウをドラッグするとガラス風のゾーンが表示され、ハイライトされたゾーンにスナップします" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium はツールの集まりです。各ツールはオン・オフで�
 - 🎨 **自由なレイアウト。** 列、行、グリッド、広いフォーカスエリア、完全に自由なキャンバス。ゾーンの移動とサイズ変更ができ、端同士が吸着します。
 - 🖥️ **モニタごとに別レイアウト。** ウルトラワイドは 3 列、ノートの画面は 2 分割。メニューバーからワンクリックで切り替え。
 - ⌨️ **Keyboard Manager。** 任意のキーやショートカットを、全体またはアプリごとに割り当て直せます。テンプレート: **Windows → Mac**(Ctrl+C/V/X/Z、Home/End、Ctrl+矢印、Alt+Tab、Alt+F4、Win キーで Spotlight)、Ctrl ↔ ⌘ の入れ替え、Mac で PC キーボード、開発者向けテキスト移動。ターミナルと仮想マシンでは Mac の配列のままです。
+- 🖱️ **Mouse Utilities。** 大画面でポインタを見つける(Ctrl を 2 回)、クリックごとに色付きのリングを表示、ポインタを通る十字線を表示。プレゼンや画面収録に便利です。
 - 🔒 **プライバシー重視。** 何も収集せず、アカウントも不要で、設定はローカルのファイル 1 つに保存します。
 - 🌍 **英語とポーランド語のインターフェイス**。macOS の言語に合わせて切り替わります(設定で変更可能)。
 - 🔔 **アップデート通知**。1 日 1 回 GitHub Releases を確認し、新しいバージョンが出ると macOS の通知とメニュー内のバナーでお知らせします。自動でインストールされることはなく、設定でオフにできます。
@@ -54,7 +55,7 @@ Keyboard Manager は、すべてのアプリまたは選んだアプリだけで
 
 | テンプレート | 内容 |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W が ⌘ として動作、Home/End と Ctrl+Home/End は PC と同じ、Ctrl+←/→ で単語移動、Ctrl+Backspace で単語削除、Alt+Tab でアプリ切り替え、Alt+F4 でウインドウを閉じる、Win キー単独で Spotlight、Print Screen と Win+Shift+S でスクリーンショット。ターミナルと仮想マシンでは Mac の配列のままです。 |
+| **Windows → Mac** | **Ctrl + 任意の文字・数字・記号** が Shift の有無にかかわらず ⌘ Cmd として動作: Ctrl+C/V/X/Z、Ctrl+A/S/F、Ctrl+R 再読み込み、Ctrl+L アドレスバー、Ctrl+T/W タブ、Ctrl+Shift+T タブを再度開く、Ctrl+Shift+N プライベートウインドウなど。例外は Ctrl+H と Ctrl+Q です(⌘H はアプリを隠し、⌘Q は終了するため)。Ctrl+Y でやり直し。Ctrl + Option のショートカット(Zones など)はそのままです。Home/End と Ctrl+Home/End は PC と同じ、Ctrl+←/→ で単語移動、Ctrl+Backspace で単語削除、Alt+Tab でアプリ切り替え、Alt+F4 でウインドウを閉じる、Win キー単独で Spotlight、Print Screen と Win+Shift+S でスクリーンショット。ターミナルと仮想マシンでは Mac の配列のままです。以前に追加したセットにも新しい Ctrl ルールが自動で加わります。 |
 | **Swap ⌃ and ⌘** | Control と Command をクリック時も含めてどこでも入れ替えます。Ctrl を PC のように使う一番簡単な方法です。 |
 | **PC keyboard on a Mac** | 左の Alt と Win を入れ替え、Mac のキーボードと同じく ⌘ がスペースバーの隣に来ます。右 Alt(AltGr)はそのままなので、特殊文字はこれまでどおり入力できます。 |
 | **Developer: text navigation** | PC 風のテキスト移動だけ: Home/End、Ctrl+Home/End、Ctrl+矢印、Ctrl+Backspace。⌘ のショートカットは Mac のままです。 |
@@ -62,6 +63,18 @@ Keyboard Manager は、すべてのアプリまたは選んだアプリだけで
 - **独自の割り当て。** **Custom remap** をクリックし、押すキーまたはショートカットと、代わりに送るものを記録します。キーを無効にすることもできます。修飾キーを単独で押したときの動作(⌘ 単独で Spotlight)や、キーボードの片側だけで修飾キーを入れ替える設定もできます。
 - **アプリごとの例外。** 各ルールセットに *Off in* と *Only in* のアプリリストがあります。リストの上にあるセットが優先されます。
 - **知っておくと良いこと。** パスワード欄では macOS がセキュア入力を有効にし、すべてのアプリからキーボードを隠すため、割り当ては一時停止します。Caps Lock、fn/🌐、Touch ID は割り当て直せません。ルールは物理的に押したキーに対して適用されます。
+
+### Mouse Utilities
+
+大きなモニターや複数モニター、プレゼン、画面収録のための 3 つの小さな機能です。*Settings → Mouse Utilities* でオンにして調整できます。クリックのハイライトと十字線はメニューバーのメニューにもスイッチがあります。
+
+| ツール | 内容 | 使い方 |
+|---|---|---|
+| 🔦 **Find my mouse** | 画面を暗くし、ポインタの周りに明るい円を残します。クリック、キー入力、または 3 秒間動かさないと消えます。円の大きさと暗さは調整できます。 | **Ctrl** を 2 回押す、マウスを振る、または **Ctrl + Option + Shift + F**(PC キーボード: Ctrl + Alt + Shift + F)。設定で選びます。 |
+| 🟡 **Click highlighter** | クリックごとに色付きのリング: 左ボタンは黄色、右ボタンはピンク。色と大きさは調整できます。 | **Ctrl + Option + Shift + H**(PC キーボード: Ctrl + Alt + Shift + H)でオン・オフ。 |
+| ➕ **Crosshairs** | すべての画面を横切り、ポインタで交わる線。色、太さ、不透明度、ポインタ周りの隙間を調整できます。 | **Ctrl + Option + Shift + P**(PC キーボード: Ctrl + Alt + Shift + P)でオン・オフ。 |
+
+Find my mouse は最初から有効です(Ctrl を 2 回)。ハイライトと十字線は最初はオフです。エフェクトはクリックを通し、表示中だけ存在し、アクセシビリティ以外の権限は不要です。
 
 ### アップデート
 
@@ -96,6 +109,8 @@ scripts/build-app.sh --install --run
 
 *PC keyboard on a Mac* テンプレートを使うと左の Alt と Win が入れ替わり、スペースバー隣のキーが ⌘ になります。
 
+アプリ内ではショートカットの表記を選べます: *Settings → General → Show keys as* → **Mac の名前**(Ctrl + Option + Shift + H、既定)、**Windows の名前**(Ctrl + Alt + Shift + H)、**Mac の記号**(⌃⌥⇧H)。
+
 | ショートカット | 動作 |
 |---|---|
 | ⇧ Shift + ドラッグ | ゾーンを表示してウインドウをスナップ |
@@ -105,6 +120,9 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | ゾーン 1〜9 に配置 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | 画面全体に広げる |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | レイアウトエディタを開く |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | マウスを探す(Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | クリックのハイライトをオン / オフ |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 十字線をオン / オフ |
 
 ドラッグ用のキーは *設定 → Zones* で変更できます。
 
@@ -114,7 +132,7 @@ scripts/build-app.sh --install --run
 
 ### アーキテクチャ
 
-<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones モジュールと今後のモジュール" width="100%">
+<img src="../../docs/assets/modules.svg" alt="アーキテクチャ: メニューバーアプリ、共有サービスを持つモジュールレジストリ、Zones・Keyboard Manager・Mouse Utilities モジュールと今後のモジュール" width="100%">
 
 Tessellarium は **Swift 5.9、SwiftUI と AppKit** で書かれたネイティブのメニューバーアプリで、Swift Package としてビルドされます。ツール群として設計されており、各ツールは共通コア(設定、権限、ショートカット、UI キット)に接続する **モジュール** です。
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Keyboard Manager の仕組み**
 
 HID レベルのアクティブな `CGEventTap` が専用スレッドで動くため、メインスレッドが混んでいても入力が遅くなりません。各キーイベントは `RemapCore` を通ります。これはユニットテスト付きの純粋なステートマシンです。ルールは物理的に押されたキーに一致し、割り当て直したキーは `CGEvent(keyboardEventSource:)` で作り直されるので文字も新しいキーに合います。修飾キーの入れ替えは、どのルールにも使われなかったイベントだけを書き換えます。ルールは最前面のアプリごとにコンパイルされるため、アプリごとの例外は入力時に負荷になりません。パスワード欄では macOS がセキュア入力を有効にしてすべての tap からキーを隠すため、そこでは割り当てが停止します。
+
+**Mouse Utilities の仕組み**
+
+`NSEvent` モニタは、ツールが必要とするときだけマウスと修飾キーを監視します。ユニットテスト付きの純粋なロジック `MouseLogic` が Ctrl の 2 回押しとマウスの振りを検出し、十字線の線を計算します。各エフェクトは画面ごとの枠なしでクリックを通す `NSPanel`(`ignoresMouseEvents`)で、表示中だけ存在するため、待機中は何も描画しません。
 
 **Zones の仕組み**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 1 イベントの処理全体 | 0.003〜0.03 ms |
 | ハイライト変更時のオーバーレイ再描画 | 約 1 ms |
 | アプリコードのリーク(`leaks --atExit`) | 0 |
-| テスト | ユニットテストとパフォーマンステスト 71 件 |
+| テスト | ユニットテストとパフォーマンステスト 87 件 |
 
 ### プライバシーとセキュリティ
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 設定ファイル: `~/Library/Application Support/Tessellarium/settings.json`。
 - アクセシビリティはウインドウの位置とサイズの読み書きにのみ使用します。
 - Keyboard Manager はキー入力を見るために **入力監視** を必要とします。キーはその場で書き換えるだけで、入力内容を保存・記録・送信することはありません。
+- Mouse Utilities に追加の権限は不要です。エフェクトはクリックを通し、あなたの画面にだけ表示され、何も記録しません。
 
 ### コントリビュート
 
@@ -230,6 +255,15 @@ Keyboard Manager で *Windows → Mac* テンプレートを追加します。Ct
 
 **Tessellarium をアップデートするには?**  
 アプリが 1 日 1 回 GitHub を確認し、新しいバージョンがあるとメニューバーのアイコンに点を表示します。**Download** をクリックし、アプリケーションフォルダのアプリを置き換えてください。設定とレイアウトは残ります。すべての変更は [変更履歴](../../CHANGELOG.md) にあります。
+
+**大きなモニターやウルトラワイドでマウスポインタを見つけるには?**  
+Ctrl を 2 回押します。Mouse Utilities が画面を暗くし、ポインタの周りに明るい円を表示します。マウスを振るか、Ctrl + Option + Shift + F(PC キーボード: Ctrl + Alt + Shift + F)でも使えます。
+
+**Mac で画面収録やプレゼンのときにマウスクリックをハイライトするには?**  
+Ctrl + Option + Shift + H またはメニューからクリックのハイライトをオンにします。クリックごとに色付きのリングが表示されます(左は黄色、右はピンク)。
+
+**ショートカットを Windows のキー名で表示できますか?**  
+はい。*Settings → General → Show keys as* で Windows の名前(Ctrl、Alt、Win)、Mac の名前(Ctrl、Option、Cmd)、Mac の記号(⌃ ⌥ ⌘)から選べます。
 
 ---
 

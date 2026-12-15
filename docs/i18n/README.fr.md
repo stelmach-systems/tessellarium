@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Des outils gratuits dans l'esprit de PowerToys pour macOS. Zones découpe n'importe quel écran, surtout un ultra-large de 49", selon votre propre disposition et y place les fenêtres d'un glissement ou d'un raccourci. Keyboard Manager réaffecte les touches et apporte les raccourcis Windows sur Mac.**
+**Des outils gratuits dans l'esprit de PowerToys pour macOS. Zones découpe n'importe quel écran, surtout un ultra-large de 49", selon votre propre disposition et y place les fenêtres d'un glissement ou d'un raccourci. Keyboard Manager apporte les raccourcis Windows sur Mac, et Mouse Utilities aide à retrouver le pointeur et à montrer vos clics.**
 
 Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
@@ -12,7 +12,7 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 [Pour tous](#pour-tous) · [Pour les développeurs](#pour-les-développeurs) · [FAQ](#faq)
 
-**Nouveau dans 1.1.0 :** ⌨️ Keyboard Manager, remappage des touches et des raccourcis avec un modèle **Windows → Mac** prêt à l'emploi. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Journal des modifications](../../CHANGELOG.md)
+**Nouveau dans 1.2.0 :** 🖱️ Mouse Utilities : retrouver la souris, surlignage des clics et réticule. Dans le modèle Windows → Mac, Ctrl + n'importe quelle lettre agit désormais comme Cmd, et les raccourcis peuvent s'afficher avec les noms de touches Mac ou Windows. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Journal des modifications](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur un grand écran ou un ultra-large, ce n'est pas assez : vous voulez trois, quatre ou cinq zones, une large au centre et des étroites sur les côtés. Tessellarium vous permet de dessiner ces zones une fois, puis d'y déposer vos fenêtres instantanément.
 
-Tessellarium est une collection : chaque outil est un module que vous activez ou désactivez. **Zones** range les fenêtres et **Keyboard Manager** (nouveau en 1.1) change ce que font les touches et les raccourcis, par exemple pour que Ctrl+C copie comme sous Windows. D'autres modules arrivent.
+Tessellarium est une collection : chaque outil est un module que vous activez ou désactivez. **Zones** range les fenêtres, **Keyboard Manager** change ce que font les touches et les raccourcis (par exemple pour que Ctrl+C copie comme sous Windows) et **Mouse Utilities** (nouveau en 1.2) aide à retrouver le pointeur et à montrer vos clics. D'autres modules arrivent.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Maintenez Maj en faisant glisser une fenêtre : des zones en verre apparaissent et la fenêtre s'ancre dans la zone en surbrillance" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium est une collection : chaque outil est un module que vous activez ou
 - 🎨 **Vos propres dispositions.** Colonnes, lignes, grilles, une large zone de concentration ou un canevas entièrement libre. Déplacez et redimensionnez les zones ; les bords s'aimantent entre eux.
 - 🖥️ **Une disposition par écran.** L'ultra-large a trois colonnes, l'écran du portable deux moitiés. Changez d'un clic depuis la barre des menus.
 - ⌨️ **Keyboard Manager.** Réaffectez n'importe quelle touche ou raccourci, partout ou seulement dans certaines apps. Modèles prêts : **Windows → Mac** (Ctrl+C/V/X/Z, Début/Fin, Ctrl+flèches, Alt+Tab, Alt+F4, touche Windows pour Spotlight), échange Ctrl ↔ ⌘, clavier PC sur Mac et navigation dans le texte pour développeurs. Les terminaux et les machines virtuelles gardent la disposition Mac.
+- 🖱️ **Mouse Utilities.** Retrouvez le pointeur sur un grand écran (Ctrl deux fois), affichez un anneau coloré à chaque clic et tracez un réticule passant par le pointeur. Pratique pour les présentations et les enregistrements d'écran.
 - 🔒 **Confidentiel.** Ne collecte rien, sans compte et garde les réglages dans un seul fichier local.
 - 🌍 **Interface en anglais et en polonais**, selon la langue de macOS (modifiable dans les Réglages).
 - 🔔 **Alertes de mise à jour.** Une fois par jour, l'app consulte les releases GitHub ; quand une nouvelle version sort, vous recevez une notification macOS et un bandeau dans le menu. Rien ne s'installe tout seul, et vous pouvez le désactiver dans les Réglages.
@@ -54,7 +55,7 @@ Keyboard Manager change ce que font les touches et les raccourcis, dans toutes l
 
 | Modèle | Ce qu'il fait |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W agissent comme ⌘, Début/Fin et Ctrl+Début/Fin comme sur PC, Ctrl+←/→ saute d'un mot, Ctrl+Retour arrière efface un mot, Alt+Tab change d'app, Alt+F4 ferme la fenêtre, la touche Windows seule ouvre Spotlight, Impr. écran et Win+Maj+S font des captures. Les terminaux et les machines virtuelles gardent la disposition Mac. |
+| **Windows → Mac** | **Ctrl + n'importe quelle lettre, chiffre ou ponctuation** agit comme ⌘ Cmd, avec ou sans Maj : Ctrl+C/V/X/Z, Ctrl+A/S/F, Ctrl+R recharger, Ctrl+L barre d'adresse, Ctrl+T/W onglets, Ctrl+Maj+T rouvrir un onglet, Ctrl+Maj+N fenêtre privée, etc. Deux exceptions : Ctrl+H et Ctrl+Q, car ⌘H masque et ⌘Q quitte une app. Ctrl+Y rétablit. Les raccourcis avec Ctrl + Option (comme ceux de Zones) ne sont pas modifiés. Début/Fin et Ctrl+Début/Fin comme sur PC, Ctrl+←/→ saute d'un mot, Ctrl+Retour arrière efface un mot, Alt+Tab change d'app, Alt+F4 ferme la fenêtre, la touche Windows seule ouvre Spotlight, Impr. écran et Win+Maj+S font des captures. Les terminaux et les machines virtuelles gardent la disposition Mac. Les groupes ajoutés auparavant reçoivent automatiquement la nouvelle règle Ctrl. |
 | **Swap ⌃ and ⌘** | Control et Command échangent leur place partout, clics compris. Le moyen le plus simple pour que Ctrl fonctionne comme sur PC. |
 | **PC keyboard on a Mac** | Alt et Windows de gauche échangent leur place, ⌘ se retrouve à côté de la barre d'espace comme sur un clavier Mac. Alt droit (AltGr) reste, vous tapez les caractères spéciaux comme avant. |
 | **Developer: text navigation** | Uniquement les déplacements dans le texte façon PC : Début/Fin, Ctrl+Début/Fin, Ctrl+flèches et Ctrl+Retour arrière. Les raccourcis ⌘ restent ceux du Mac. |
@@ -62,6 +63,18 @@ Keyboard Manager change ce que font les touches et les raccourcis, dans toutes l
 - **Vos propres réaffectations.** Cliquez sur **Custom remap**, enregistrez la touche ou le raccourci que vous tapez puis celui à envoyer, ou désactivez la touche. Un modificateur peut aussi agir quand on le tape seul (⌘ seul ouvre Spotlight), et les modificateurs peuvent être échangés d'un seul côté du clavier.
 - **Exceptions par app.** Chaque groupe de règles a des listes *Off in* et *Only in*. Les groupes placés plus haut l'emportent.
 - **Bon à savoir.** Dans les champs de mot de passe, macOS active la saisie sécurisée et cache le clavier à toutes les apps, les réaffectations s'y mettent donc en pause. Verr. Maj, fn/🌐 et Touch ID ne peuvent pas être réaffectés. Les règles portent sur les touches pressées physiquement.
+
+### Mouse Utilities
+
+Trois petits outils pour les grands écrans ou les configurations multi-écrans, les présentations et les enregistrements d'écran. Activez-les et réglez-les dans *Settings → Mouse Utilities* ; le surlignage et le réticule ont aussi des interrupteurs dans le menu de la barre des menus.
+
+| Outil | Ce qu'il fait | Comment le lancer |
+|---|---|---|
+| 🔦 **Find my mouse** | Assombrit l'écran en laissant un cercle lumineux autour du pointeur. Disparaît au clic, à la frappe d'une touche ou après 3 secondes sans mouvement. Taille du cercle et assombrissement réglables. | Appuyez deux fois sur **Ctrl**, secouez la souris ou appuyez sur **Ctrl + Option + Shift + F** (clavier PC : Ctrl + Alt + Maj + F). Au choix dans les réglages. |
+| 🟡 **Click highlighter** | Un anneau coloré à chaque clic : jaune pour le bouton gauche, rose pour le droit. Couleurs et taille réglables. | **Ctrl + Option + Shift + H** (clavier PC : Ctrl + Alt + Maj + H) l'active et le désactive. |
+| ➕ **Crosshairs** | Des lignes sur tous les écrans qui se croisent au pointeur. Couleur, épaisseur, opacité et écart autour du pointeur réglables. | **Ctrl + Option + Shift + P** (clavier PC : Ctrl + Alt + Maj + P) l'active et le désactive. |
+
+Find my mouse fonctionne dès le départ (Ctrl deux fois) ; le surlignage et le réticule démarrent désactivés. Les effets laissent passer les clics, n'existent que lorsqu'ils sont affichés et ne demandent aucune autorisation en plus de l'Accessibilité.
 
 ### Mises à jour
 
@@ -96,6 +109,8 @@ Les symboles sont des noms de touches Mac. Voici ce qu'ils signifient et la touc
 
 Avec le modèle *PC keyboard on a Mac*, Alt et Windows de gauche échangent leur place : ⌘ devient la touche à côté de la barre d'espace.
 
+Dans l'app, vous choisissez comment écrire les raccourcis : *Settings → General → Show keys as* → **noms Mac** (Ctrl + Option + Shift + H, par défaut), **noms Windows** (Ctrl + Alt + Shift + H) ou **symboles Mac** (⌃⌥⇧H).
+
 | Raccourci | Action |
 |---|---|
 | ⇧ Shift + glisser | Afficher les zones et ancrer la fenêtre |
@@ -105,6 +120,9 @@ Avec le modèle *PC keyboard on a Mac*, Alt et Windows de gauche échangent leur
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Placer la fenêtre dans la zone 1–9 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Remplir tout l'écran |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Ouvrir l'éditeur de dispositions |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Retrouver la souris (Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Activer / désactiver le surlignage des clics |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Activer / désactiver le réticule |
 
 Les touches de glissement se changent dans *Réglages → Zones*.
 
@@ -114,7 +132,7 @@ Les touches de glissement se changent dans *Réglages → Zones*.
 
 ### Architecture
 
-<img src="../../docs/assets/modules.svg" alt="Architecture : app de barre des menus, registre de modules avec services partagés, module Zones et modules à venir" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architecture : app de barre des menus, registre de modules avec services partagés, modules Zones, Keyboard Manager et Mouse Utilities, et modules à venir" width="100%">
 
 Tessellarium est une app native de barre des menus en **Swift 5.9, SwiftUI et AppKit**, construite comme un Swift Package. Elle est conçue comme une suite : chaque outil est un **module** branché sur un noyau commun (réglages, autorisations, raccourcis, kit d'interface).
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Fonctionnement de Keyboard Manager**
 
 Un `CGEventTap` actif au niveau HID tourne sur son propre thread, si bien qu'un thread principal occupé ne ralentit jamais la frappe. Chaque événement clavier passe par `RemapCore`, une machine à états pure couverte par des tests unitaires : les règles correspondent aux touches pressées physiquement, une touche réaffectée est recréée avec `CGEvent(keyboardEventSource:)` pour que ses caractères correspondent à la nouvelle touche, et les échanges de modificateurs ne réécrivent que les événements qu'aucune règle n'a pris. Les règles sont compilées pour l'app au premier plan, les exceptions par app ne coûtent donc rien pendant la frappe. Dans les champs de mot de passe, macOS active la saisie sécurisée et cache les touches à tout tap, la réaffectation y est donc suspendue.
+
+**Fonctionnement de Mouse Utilities**
+
+Des moniteurs `NSEvent` surveillent la souris et les touches de modification uniquement quand un outil en a besoin. `MouseLogic`, une logique pure couverte par des tests unitaires, détecte le double appui sur Ctrl et la secousse de la souris et calcule les lignes du réticule. Chaque effet est un `NSPanel` sans bordure qui laisse passer les clics (`ignoresMouseEvents`), un par écran, et n'existe que pendant qu'il est visible : au repos, rien n'est dessiné.
 
 **Fonctionnement de Zones**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Traitement complet d'un événement | 0,003–0,03 ms |
 | Redessin de la surcouche au changement de surbrillance | ≈ 1 ms |
 | Fuites dans le code de l'app (`leaks --atExit`) | 0 |
-| Tests | 71 tests unitaires et de performance |
+| Tests | 87 tests unitaires et de performance |
 
 ### Confidentialité et sécurité
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Réglages dans `~/Library/Application Support/Tessellarium/settings.json`.
 - L'Accessibilité sert uniquement à lire et régler la position et la taille des fenêtres.
 - Keyboard Manager a besoin de la **Surveillance de l'entrée** pour voir les frappes. Il les modifie au passage et n'enregistre, ne journalise ni n'envoie jamais ce que vous tapez.
+- Mouse Utilities ne demande aucune autorisation supplémentaire. Ses effets laissent passer les clics, ne s'affichent que sur votre écran et n'enregistrent rien.
 
 ### Contribuer
 
@@ -230,6 +255,15 @@ Non. Il modifie les événements clavier au passage et ne les enregistre ni ne l
 
 **Comment mettre à jour Tessellarium ?**  
 L'app interroge GitHub une fois par jour et affiche un point sur son icône de la barre des menus quand une nouvelle version sort. Cliquez sur **Download** puis remplacez l'app dans Applications. Réglages et dispositions sont conservés. Toutes les modifications figurent dans le [journal des modifications](../../CHANGELOG.md).
+
+**Comment retrouver le pointeur de la souris sur un grand écran ou un ultra-large ?**  
+Appuyez deux fois sur Ctrl. Mouse Utilities assombrit l'écran et affiche un cercle lumineux autour du pointeur. Vous pouvez aussi secouer la souris ou appuyer sur Ctrl + Option + Shift + F (clavier PC : Ctrl + Alt + Maj + F).
+
+**Comment mettre en évidence les clics de souris pour un enregistrement d'écran ou une présentation sur Mac ?**  
+Activez le surlignage des clics avec Ctrl + Option + Shift + H ou depuis le menu. Chaque clic affiche un anneau coloré : jaune pour le gauche, rose pour le droit.
+
+**L'app peut-elle afficher les raccourcis avec les noms de touches Windows ?**  
+Oui. Dans *Settings → General → Show keys as*, choisissez noms Windows (Ctrl, Alt, Win), noms Mac (Ctrl, Option, Cmd) ou symboles Mac (⌃ ⌥ ⌘).
 
 ---
 
