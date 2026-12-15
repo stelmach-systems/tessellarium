@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: macOS용 사용자 지정 창 영역" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: PowerToys 스타일의 무료 macOS 도구. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
-**PowerToys 스타일의 무료 macOS 도구. Zones는 49인치 울트라와이드를 비롯한 어떤 모니터든 나만의 레이아웃으로 나누고, 드래그나 단축키 한 번으로 창을 배치합니다. Keyboard Manager는 Windows 단축키를 Mac으로 가져오고, Mouse Utilities는 포인터를 찾고 클릭을 보여 줍니다.**
+**PowerToys 스타일의 무료 macOS 도구: 큰 모니터와 울트라와이드를 위한 창 영역, Mac에서 쓰는 Windows 단축키, 마우스 도우미, 항상 위에 있는 창.**
 
 무료 오픈 소스 · 네이티브 Swift · 메뉴 막대 앱 · 추적 없음
 
@@ -12,7 +12,7 @@
 
 [모두를 위해](#모두를-위해) · [개발자를 위해](#개발자를-위해) · [FAQ](#faq)
 
-**1.2.0 새 기능:** 🖱️ Mouse Utilities: 마우스 찾기, 클릭 강조, 십자선. Windows → Mac 템플릿에서 이제 Ctrl + 아무 글자나 Cmd처럼 동작하고, 단축키를 Mac 또는 Windows 키 이름으로 표시할 수 있습니다. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [변경 기록](../../CHANGELOG.md)
+**1.3.0 새 기능:** 📌 Always On Top: Ctrl + Option + T로 어떤 창이든 다른 창 위에 두고, Ctrl + Option + Shift + T로 전체 화면 앱을 포함한 모든 것 위에 라이브 미리 보기를 띄웁니다. [릴리스 노트](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [변경 기록](../../CHANGELOG.md)
 
 </div>
 
@@ -22,24 +22,51 @@
 
 ### Tessellarium란?
 
+Tessellarium은 **PowerToys 스타일의 도구를 Mac으로 가져오는** 무료 오픈 소스 메뉴 막대 앱입니다. 작은 기능마다 앱을 따로 설치하는 대신, 여러 도구(모듈)가 든 앱 하나에서 필요한 것만 켜면 됩니다. 창을 영역에 배치하고, Windows 단축키를 쓰고, 마우스 포인터를 찾고, 창을 항상 위에 둘 수 있습니다.
+
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 모듈: Zones, Keyboard Manager, Mouse Utilities, Always On Top. 다음은 PowerRename과 Workspaces" width="100%">
+
+| | 모듈 | 하는 일 | 사용해 보기 |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | 어떤 모니터든, 특히 울트라와이드를 나만의 영역으로 나누고 창을 배치합니다. | **Shift**를 누른 채 창 드래그 |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 키와 단축키를 다시 지정합니다. **Windows → Mac** 템플릿으로 Ctrl+C, Ctrl+V, Alt+Tab, Home/End가 PC처럼 동작합니다. | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 큰 화면에서 포인터를 찾고, 클릭을 강조하고, 십자선을 보여 줍니다. | **Ctrl** 두 번 누르기 |
+| 📌 | **[Always On Top](#always-on-top)** | 창을 다른 창 위에 두거나 PIP 라이브 미리 보기를 띄웁니다. | 창을 클릭하고 **Ctrl + Option + T** |
+| 🔜 | *곧 출시* | **PowerRename**(여러 파일 한꺼번에 이름 바꾸기)과 **Workspaces**(앱 묶음을 각자 자리에 열기). | — |
+
+### 앱 하나, 여러 도구
+
+- 🧰 **원하는 도구만.** 모든 모듈은 설정에서 켜고 끌 수 있고, 메뉴 막대 아이콘 하나에 모여 있습니다.
+- 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
+- 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
+- 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
+
+### 설치
+
+> 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
+
+[Releases](https://github.com/stelmach-systems/tessellarium/releases)에서 최신 `Tessellarium-x.y.z.zip`을 받아 압축을 풀고 **Tessellarium.app**을 응용 프로그램으로 드래그하세요. 서명은 되어 있지만 Apple 공증은 받지 않았으므로, 처음에는 마우스 오른쪽 버튼으로 클릭해 **열기**를 선택하세요(또는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**). 직접 빌드하려면 2분이면 됩니다:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+처음 실행할 때 **손쉬운 사용** 권한을 허용하세요: *시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용 → Tessellarium*. macOS는 다른 앱의 창을 움직이는 모든 앱에 이 권한을 요구합니다.
+
+### Zones
+
 macOS는 창을 화면의 왼쪽이나 오른쪽 절반에 놓을 수 있습니다. 하지만 큰 모니터나 울트라와이드에서는 부족합니다. 가운데에 넓은 영역, 양옆에 좁은 영역처럼 세 개, 네 개, 다섯 개의 영역이 필요하죠. Tessellarium로 이런 영역(**존**)을 한 번만 그려 두면 창을 즉시 넣을 수 있습니다.
 
-Tessellarium은 도구 모음입니다. 각 도구는 켜고 끌 수 있는 모듈입니다. **Zones**는 창을 배치하고, **Keyboard Manager**는 키와 단축키의 동작을 바꾸며(예: Ctrl+C가 Windows처럼 복사), **Mouse Utilities**(1.2 신규)는 포인터를 찾고 클릭을 보여 줍니다. 더 많은 모듈이 준비 중입니다.
-
 <img src="../../docs/assets/how-it-works.svg" alt="창을 드래그할 때 Shift를 누르면 유리 질감의 존이 나타나고 창이 강조된 존에 맞춰집니다" width="100%">
-
-### 주요 기능
 
 - 🪟 **드래그로 스냅.** **⇧ Shift**를 누른 채 제목 막대로 창을 드래그하세요. 존이 나타나고, 원하는 존 위에서 놓으면 창이 그 존을 채웁니다.
 - 🧩 **여러 존에 걸치기.** **⌘ Command**도 함께 누르고 여러 존을 지나가거나, 두 존 사이의 틈에 창을 놓으세요.
 - ⌨️ **키보드로 조작.** 마우스 없이 창을 이동하고, 늘리고, 화면을 채울 수 있습니다.
 - 🎨 **나만의 레이아웃.** 열, 행, 그리드, 넓은 집중 영역 또는 완전히 자유로운 캔버스. 존을 이동하고 크기를 조절하면 가장자리가 서로 붙습니다.
 - 🖥️ **모니터마다 다른 레이아웃.** 울트라와이드는 세 열, 노트북 화면은 두 칸. 메뉴 막대에서 한 번의 클릭으로 전환하세요.
-- ⌨️ **Keyboard Manager.** 모든 키와 단축키를 전체 또는 앱별로 다시 지정합니다. 준비된 템플릿: **Windows → Mac**(Ctrl+C/V/X/Z, Home/End, Ctrl+화살표, Alt+Tab, Alt+F4, Win 키로 Spotlight), Ctrl ↔ ⌘ 교체, Mac에서 PC 키보드, 개발자용 텍스트 이동. 터미널과 가상 머신에서는 Mac 배열이 유지됩니다.
-- 🖱️ **Mouse Utilities.** 큰 화면에서 포인터 찾기(Ctrl 두 번), 클릭할 때마다 색 링 표시, 포인터를 지나는 십자선 표시. 프레젠테이션과 화면 녹화에 유용합니다.
-- 🔒 **개인정보 보호.** 아무것도 수집하지 않고 계정도 필요 없으며, 설정은 로컬 파일 하나에 저장합니다.
-- 🌍 **영어 및 폴란드어 인터페이스**, macOS 언어를 따릅니다(설정에서 변경 가능).
-- 🔔 **업데이트 알림.** 하루에 한 번 GitHub Releases를 확인하고, 새 버전이 나오면 macOS 알림과 메뉴 배너로 알려 줍니다. 자동으로 설치되지 않으며 설정에서 끌 수 있습니다.
 
 <img src="../../docs/assets/layouts.svg" alt="기본 템플릿: 가운데 집중, 세 열, 가운데와 분할된 양옆, 네 열, 그리드" width="100%">
 
@@ -76,24 +103,23 @@ Keyboard Manager는 모든 앱 또는 선택한 앱에서만 키와 단축키의
 
 Find my mouse는 처음부터 켜져 있습니다(Ctrl 두 번). 클릭 강조와 십자선은 꺼진 상태로 시작합니다. 효과는 클릭을 통과시키고, 보이는 동안에만 존재하며, 손쉬운 사용 외의 권한은 필요 없습니다.
 
+### Always On Top
+
+다른 창에서 작업하는 동안 화상 통화, 채팅, 메모, 빌드 로그, 동영상 창을 계속 보이게 합니다. macOS에는 앱이 다른 앱의 창을 고정할 공개 방법이 없어서 Tessellarium은 두 가지 모드를 제공합니다.
+
+| 모드 | 하는 일 | 단축키 |
+|---|---|---|
+| 📌 **On top** | 실제 창은 그대로 사용할 수 있습니다. 다른 창이 앞으로 올 때마다 Tessellarium이 고정된 창을 다시 맨 위로 올립니다(아주 잠깐 가려질 수 있습니다). 색 테두리로 표시됩니다. | 창을 클릭한 뒤 **Ctrl + Option + T**(PC 키보드: Ctrl + Alt + T). 같은 단축키로 해제합니다. |
+| 🖼️ **Live preview** | 창의 보기 전용 라이브 복사본(PIP)을 전체 화면 앱을 포함한 모든 것 위에 띄웁니다. 오른쪽 위에 나타나며, 드래그로 이동, 비율을 유지한 크기 조절, 포인터를 올리면 닫기 버튼, 이중 클릭하면 원래 창으로 이동합니다. | 창을 클릭한 뒤 **Ctrl + Option + Shift + T**(PC 키보드: Ctrl + Alt + Shift + T). |
+
+- 여러 창을 고정할 수 있습니다. 메뉴 막대 메뉴에 해제 버튼과 함께 표시되고, 닫힌 창은 자동으로 사라집니다. 고정된 창에서 다른 단축키를 누르면 모드가 바뀝니다.
+- 마우스 버튼을 누르고 있는 동안에는 아무것도 올리지 않아 드래그와 선택이 끊기지 않습니다.
+- *Settings → Always On Top*: 테두리 켜기/끄기, 색(기본 보라색)과 두께, 미리 보기 불투명도, 단축키 켜기/끄기.
+- **Live preview**에는 **화면 기록** 권한이 필요하며 처음 사용할 때 요청됩니다: *시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹음 → Tessellarium*. **On top**은 손쉬운 사용 권한만 있으면 됩니다.
+
 ### 업데이트
 
 Tessellarium은 하루에 한 번 GitHub Releases에 익명으로 새 버전이 있는지 묻습니다. 새 버전이 있으면 메뉴 막대 아이콘에 점이 표시되고, 메뉴에 변경 사항과 **Download**, **Skip this version** 버튼이 나타나며, 버전마다 macOS 알림이 한 번 옵니다. 자동으로 내려받거나 설치하지 않습니다. **Download**를 누르면 릴리스 페이지가 열리고, 응용 프로그램 폴더의 앱을 직접 교체하면 됩니다. 설정과 레이아웃은 그대로 유지됩니다. 매일 확인과 알림을 끄거나 **Check now**로 직접 확인하려면 *Settings → General → Updates*로 가세요.
-
-### 설치
-
-> 요구 사항: macOS 14 Sonoma 이상(Apple 실리콘 또는 Intel).
-
-[Releases](https://github.com/stelmach-systems/tessellarium/releases)에서 최신 `Tessellarium-x.y.z.zip`을 받아 압축을 풀고 **Tessellarium.app**을 응용 프로그램으로 드래그하세요. 서명은 되어 있지만 Apple 공증은 받지 않았으므로, 처음에는 마우스 오른쪽 버튼으로 클릭해 **열기**를 선택하세요(또는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**). 직접 빌드하려면 2분이면 됩니다:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-처음 실행할 때 **손쉬운 사용** 권한을 허용하세요: *시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용 → Tessellarium*. macOS는 다른 앱의 창을 움직이는 모든 앱에 이 권한을 요구합니다.
 
 ### 키보드 단축키
 
@@ -123,6 +149,8 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | 마우스 찾기(Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | 클릭 강조 켜기 / 끄기 |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 십자선 켜기 / 끄기 |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 클릭한 창을 맨 위에 고정 / 해제(Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 모든 것 위에 창 라이브 미리 보기 |
 
 드래그 키는 *설정 → Zones*에서 바꿀 수 있습니다.
 
@@ -132,7 +160,7 @@ scripts/build-app.sh --install --run
 
 ### 아키텍처
 
-<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities 모듈과 향후 모듈" width="100%">
+<img src="../../docs/assets/modules.svg" alt="아키텍처: 메뉴 막대 앱, 공유 서비스를 갖춘 모듈 레지스트리, Zones, Keyboard Manager, Mouse Utilities, Always On Top 모듈과 향후 모듈" width="100%">
 
 Tessellarium는 **Swift 5.9, SwiftUI, AppKit**으로 만든 네이티브 메뉴 막대 앱이며 Swift Package로 빌드됩니다. 도구 모음으로 설계되어, 각 도구는 공통 코어(설정, 권한, 단축키, UI 키트)에 연결되는 **모듈**입니다.
 
@@ -147,8 +175,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Keyboard Manager의 동작 방식**
@@ -158,6 +188,10 @@ HID 수준의 활성 `CGEventTap`이 별도 스레드에서 실행되므로 메�
 **Mouse Utilities의 동작 방식**
 
 `NSEvent` 모니터는 도구가 필요로 할 때만 마우스와 보조 키를 지켜봅니다. 단위 테스트가 있는 순수 로직 `MouseLogic`이 Ctrl 두 번 누르기와 마우스 흔들기를 감지하고 십자선을 계산합니다. 각 효과는 화면마다 하나씩 있는 테두리 없는, 클릭을 통과시키는 `NSPanel`(`ignoresMouseEvents`)이며 보이는 동안에만 존재하므로 대기 중에는 아무것도 그리지 않습니다.
+
+**Always On Top의 동작 방식**
+
+macOS는 다른 앱 창의 레벨을 바꾸는 공개 API를 제공하지 않습니다. 그래서 **On top**은 다른 앱이 활성화되거나 다른 창이 앞으로 올 때마다 `AXRaise`로 실제 창을 다시 올리고, 1초마다 안전 확인을 하며, 마우스 버튼이 눌려 있는 동안에는 멈춥니다. 테두리는 창 바로 위에 놓인, 클릭을 통과시키는 `NSPanel`입니다. **Live preview**는 그 창 하나를 ScreenCaptureKit(`SCStream`, 30 fps)으로 전체 화면을 포함한 모든 Space에 나타나는 테두리 없는 플로팅 패널에 보냅니다. 고정은 `CGWindowID`로 구분하므로 닫힌 창은 자동으로 빠집니다.
 
 **Zones의 동작 방식**
 
@@ -214,6 +248,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 손쉬운 사용 권한은 창의 위치와 크기를 읽고 설정하는 데만 사용됩니다.
 - Keyboard Manager는 키 입력을 보기 위해 **입력 모니터링** 권한이 필요합니다. 키를 지나가는 순간에 바꿀 뿐이며, 입력한 내용을 저장하거나 기록하거나 전송하지 않습니다.
 - Mouse Utilities는 추가 권한이 필요 없습니다. 효과는 클릭을 통과시키고, 내 화면에만 보이며, 아무것도 기록하지 않습니다.
+- Always On Top: 라이브 미리 보기는 선택한 창 하나를 내 화면에 보여 주기 위해서만 화면 기록 권한을 사용합니다. 아무것도 저장하거나 전송하지 않습니다. **On top** 모드는 손쉬운 사용 권한만 필요합니다.
 
 ### 기여하기
 
@@ -264,6 +299,12 @@ Ctrl + Option + Shift + H나 메뉴에서 클릭 강조를 켜세요. 클릭할 
 
 **앱이 단축키를 Windows 키 이름으로 보여 줄 수 있나요?**  
 네. *Settings → General → Show keys as*에서 Windows 이름(Ctrl, Alt, Win), Mac 이름(Ctrl, Option, Cmd), Mac 기호(⌃ ⌥ ⌘) 중에서 고르세요.
+
+**Mac에서 창을 항상 위에 두려면?**  
+창을 클릭하고 Ctrl + Option + T(PC 키보드: Ctrl + Alt + T)를 누르세요. Always On Top은 무언가가 창을 가리면 다시 다른 창 위로 올리고 색 테두리로 표시합니다. 같은 단축키로 해제합니다.
+
+**macOS에서 아무 창이나 PIP로 볼 수 있나요?**  
+네. 창에서 Ctrl + Option + Shift + T를 누르면 라이브 미리 보기가 전체 화면 앱을 포함한 모든 것 위에 떠 있습니다. 보기 전용이며, 이중 클릭하면 원래 창으로 이동합니다. 화면 기록 권한이 필요합니다.
 
 ---
 

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium: własne strefy okien na macOS" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium: darmowe narzędzia w stylu PowerToys dla macOS. Zones, Keyboard Manager, Mouse Utilities, Always On Top" width="100%">
 
 # Tessellarium
 
-**Darmowe narzędzia w stylu PowerToys dla macOS. Zones dzieli dowolny monitor, zwłaszcza 49-calowy ultrawide, na Twój własny układ i ustawia okna jednym przeciągnięciem albo skrótem. Keyboard Manager przenosi skróty z Windowsa na Maca, a Mouse Utilities pomaga znaleźć kursor i pokazać kliknięcia.**
+**Darmowe narzędzia w stylu PowerToys dla macOS: strefy okien na duże i ultraszerokie monitory, skróty z Windowsa na Macu, pomocniki do myszy i okna zawsze na wierzchu.**
 
 Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzenia
 
@@ -12,7 +12,7 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 [Dla każdego](#dla-każdego) · [Dla programistów](#dla-programistów) · [FAQ](#faq)
 
-**Nowość w 1.2.0:** 🖱️ Mouse Utilities: znajdź kursor, podświetlanie kliknięć i celownik. W szablonie Windows → Mac Ctrl + dowolna litera działa teraz jak Cmd, a skróty mogą być pokazywane nazwami klawiszy z Maca albo z Windowsa. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Lista zmian](../../CHANGELOG.md)
+**Nowość w 1.3.0:** 📌 Always On Top: trzymaj dowolne okno nad innymi skrótem Ctrl + Option + T albo pokaż jego podgląd na żywo nad wszystkim, nawet nad aplikacjami na pełnym ekranie, skrótem Ctrl + Option + Shift + T. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [Lista zmian](../../CHANGELOG.md)
 
 </div>
 
@@ -22,24 +22,51 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 
 ### Czym jest Tessellarium?
 
+Tessellarium to darmowa aplikacja open source w pasku menu, która przenosi **narzędzia w stylu PowerToys na Maca**. Zamiast osobnej aplikacji do każdej drobnej rzeczy masz jedną z kilkoma narzędziami (modułami) i włączasz tylko te, których potrzebujesz: układasz okna w strefy, używasz skrótów z Windowsa, szybko znajdujesz kursor i trzymasz wybrane okno na wierzchu.
+
+<img src="../../docs/assets/suite.svg" alt="Moduły Tessellarium: Zones, Keyboard Manager, Mouse Utilities i Always On Top, a wkrótce PowerRename i Workspaces" width="100%">
+
+| | Moduł | Co robi | Wypróbuj |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | Dzieli dowolny monitor, zwłaszcza ultrawide, na Twoje własne strefy i ustawia w nich okna. | Przeciągnij okno z wciśniętym **Shift** |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | Przemapowuje klawisze i skróty. Szablon **Windows → Mac** sprawia, że Ctrl+C, Ctrl+V, Alt+Tab i Home/End działają jak na PC. | *Ustawienia → Keyboard Manager → Dodaj* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | Pomaga znaleźć kursor na dużym ekranie, podświetla kliknięcia, pokazuje celownik. | Naciśnij dwa razy **Ctrl** |
+| 📌 | **[Always On Top](#always-on-top)** | Trzyma okno nad innymi albo pokazuje jego podgląd na żywo w trybie obraz w obrazie. | Kliknij okno i naciśnij **Ctrl + Option + T** |
+| 🔜 | *Wkrótce* | **PowerRename** (zmiana nazw wielu plików naraz) i **Workspaces** (otwieranie zestawu aplikacji, każdej na swoim miejscu). | — |
+
+### Jedna aplikacja, wiele narzędzi
+
+- 🧰 **Wybierz narzędzia.** Każdy moduł włączysz lub wyłączysz w Ustawieniach, a wszystkie mieszkają pod jedną ikoną w pasku menu.
+- 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
+- 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
+- 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
+
+### Instalacja
+
+> Wymagania: macOS 14 Sonoma lub nowszy (Apple silicon albo Intel).
+
+Pobierz najnowszy plik `Tessellarium-x.y.z.zip` z [Releases](https://github.com/stelmach-systems/tessellarium/releases), rozpakuj go i przeciągnij **Tessellarium.app** do Aplikacji. Aplikacja jest podpisana, ale nie notaryzowana przez Apple, więc za pierwszym razem kliknij ją prawym przyciskiem i wybierz **Otwórz** (albo Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**). Wolisz zbudować ją sam? To dwie minuty:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe → Prywatność i ochrona → Dostępność → Tessellarium*. macOS wymaga tego od każdej aplikacji, która przesuwa okna innych programów.
+
+### Zones
+
 macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub ultraszerokim monitorze to za mało: chcesz trzech, czterech albo pięciu obszarów, szerokiego pośrodku i węższych po bokach. Tessellarium pozwala raz narysować takie obszary (**strefy**), a potem błyskawicznie wrzucać do nich okna.
 
-Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włączyć albo wyłączyć. **Zones** układa okna, **Keyboard Manager** zmienia działanie klawiszy i skrótów (na przykład tak, żeby Ctrl+C kopiował jak w Windowsie), a **Mouse Utilities** (nowość w 1.2) pomaga znaleźć kursor i pokazać kliknięcia. Kolejne moduły są w drodze.
-
 <img src="../../docs/assets/how-it-works.svg" alt="Przytrzymaj Shift podczas przeciągania okna: pojawiają się szklane strefy, a okno wskakuje do podświetlonej" width="100%">
-
-### Co potrafi
 
 - 🪟 **Przyciąganie przeciągnięciem.** Przytrzymaj **⇧ Shift** i przeciągnij okno za pasek tytułu. Pojawią się strefy; puść okno nad jedną z nich, a wypełni ją.
 - 🧩 **Kilka stref naraz.** Przytrzymaj dodatkowo **⌘ Command** i przejedź przez strefy albo upuść okno w przerwie między dwiema strefami.
 - ⌨️ **Klawiatura.** Przenoś, rozciągaj i powiększaj okna bez dotykania myszy.
 - 🎨 **Własne układy.** Kolumny, wiersze, siatki, szeroki obszar fokusu albo zupełnie wolny canvas. Przesuwaj strefy i zmieniaj ich rozmiar; krawędzie przyciągają się do siebie.
 - 🖥️ **Osobny układ dla każdego monitora.** Ultrawide dostaje trzy kolumny, ekran laptopa dwie połówki. Zmiana jednym kliknięciem w pasku menu.
-- ⌨️ **Keyboard Manager.** Przemapuj dowolny klawisz lub skrót, wszędzie albo tylko w wybranych aplikacjach. Gotowe szablony: **Windows → Mac** (Ctrl+C/V/X/Z, Home/End, Ctrl+strzałki, Alt+Tab, Alt+F4, klawisz Win otwierający Spotlight), zamiana Ctrl ↔ ⌘, klawiatura PC przy Macu oraz nawigacja w tekście dla programistów. Terminale i maszyny wirtualne zostają po macowemu.
-- 🖱️ **Mouse Utilities.** Znajdź kursor na dużym ekranie (dwa razy Ctrl), pokazuj kolorowy krąg przy każdym kliknięciu i rysuj celownik przez kursor. Przydaje się przy prezentacjach i nagrywaniu ekranu.
-- 🔒 **Prywatność.** Niczego nie zbiera, nie wymaga konta, ustawienia trzyma w jednym lokalnym pliku.
-- 🌍 **Interfejs po angielsku i po polsku**, zgodnie z językiem macOS (do zmiany w Ustawieniach).
-- 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
 
 <img src="../../docs/assets/layouts.svg" alt="Wbudowane szablony: fokus w centrum, trzy kolumny, centrum z bokami, cztery kolumny, siatka" width="100%">
 
@@ -76,24 +103,23 @@ Trzy małe pomocniki na duże i wielokrotne monitory, prezentacje i nagrania ekr
 
 „Znajdź kursor” działa od razu (dwa razy Ctrl), a podświetlanie i celownik są na start wyłączone. Efekty przepuszczają kliknięcia, istnieją tylko wtedy, gdy są widoczne, i nie potrzebują innych uprawnień niż Dostępność.
 
+### Always On Top
+
+Miej okno na widoku, gdy pracujesz w innych: rozmowę wideo, czat, notatki, log z budowania albo film. macOS nie daje aplikacjom publicznego sposobu na przypięcie cudzego okna, dlatego Tessellarium ma dwa tryby.
+
+| Tryb | Co robi | Skrót |
+|---|---|---|
+| 📌 **Na wierzchu** | Prawdziwe okno działa normalnie. Gdy inne okno wyjdzie na przód, Tessellarium wyciąga przypięte z powrotem na wierzch (na ułamek sekundy może zostać zasłonięte). Oznacza je kolorowa ramka. | Kliknij okno i naciśnij **Ctrl + Option + T** (klawiatura PC: Ctrl + Alt + T). Ten sam skrót odpina. |
+| 🖼️ **Podgląd na żywo** | Pływająca kopia okna na żywo, tylko do oglądania (obraz w obrazie), nad wszystkim, także nad aplikacjami na pełnym ekranie. Pojawia się w prawym górnym rogu; przeciągnij, żeby przesunąć, zmieniaj rozmiar z zachowaniem proporcji, przycisk zamknięcia po najechaniu, dwuklik przenosi do oryginału. | Kliknij okno i naciśnij **Ctrl + Option + Shift + T** (klawiatura PC: Ctrl + Alt + Shift + T). |
+
+- Możesz przypiąć kilka okien. Są na liście w menu w pasku menu z przyciskiem odpinania, a zamknięte okna znikają z niej same. Drugi skrót na przypiętym oknie zmienia jego tryb.
+- Gdy trzymasz wciśnięty przycisk myszy, nic nie jest wyciągane na wierzch, więc przeciąganie i zaznaczanie nigdy się nie przerywa.
+- *Ustawienia → Always On Top*: ramka włączona lub wyłączona, jej kolor (domyślnie fioletowy) i grubość, krycie podglądu, skróty włączone lub wyłączone.
+- **Podgląd na żywo** wymaga uprawnienia **Nagrywanie ekranu**, o które aplikacja zapyta przy pierwszym użyciu: *Ustawienia systemowe → Prywatność i ochrona → Nagrywanie ekranu i audio → Tessellarium*. Tryb **Na wierzchu** potrzebuje tylko Dostępności.
+
 ### Aktualizacje
 
 Raz dziennie Tessellarium anonimowo pyta GitHub Releases, czy jest nowsza wersja. Gdy jest, na ikonie w pasku menu pojawia się kropka, w menu widać, co się zmieniło, z przyciskami **Pobierz** i **Pomiń tę wersję**, a macOS pokazuje jedno powiadomienie na każdą wersję. Nic nie pobiera się ani nie instaluje samo: **Pobierz** otwiera stronę wydania, a Ty podmieniasz aplikację w folderze Aplikacje. Ustawienia i układy zostają. Codzienne sprawdzanie i powiadomienie wyłączysz, a ręcznie sprawdzisz przyciskiem **Sprawdź teraz**, w *Ustawienia → Ogólne → Aktualizacje*.
-
-### Instalacja
-
-> Wymagania: macOS 14 Sonoma lub nowszy (Apple silicon albo Intel).
-
-Pobierz najnowszy plik `Tessellarium-x.y.z.zip` z [Releases](https://github.com/stelmach-systems/tessellarium/releases), rozpakuj go i przeciągnij **Tessellarium.app** do Aplikacji. Aplikacja jest podpisana, ale nie notaryzowana przez Apple, więc za pierwszym razem kliknij ją prawym przyciskiem i wybierz **Otwórz** (albo Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**). Wolisz zbudować ją sam? To dwie minuty:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe → Prywatność i ochrona → Dostępność → Tessellarium*. macOS wymaga tego od każdej aplikacji, która przesuwa okna innych programów.
 
 ### Skróty klawiszowe
 
@@ -123,6 +149,8 @@ W aplikacji wybierasz, jak zapisywać skróty: *Ustawienia → Ogólne → Jak p
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Znajdź kursor (Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Włącz / wyłącz podświetlanie kliknięć |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Włącz / wyłącz celownik |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | Przypnij / odepnij kliknięte okno na wierzchu (Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | Podgląd okna na żywo nad wszystkim |
 
 Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
@@ -132,7 +160,7 @@ Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
 ### Architektura
 
-<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduły Zones, Keyboard Manager i Mouse Utilities oraz kolejne moduły" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architektura: aplikacja w pasku menu, rejestr modułów ze wspólnymi usługami, moduły Zones, Keyboard Manager, Mouse Utilities i Always On Top oraz kolejne moduły" width="100%">
 
 Tessellarium to natywna aplikacja w pasku menu napisana w **Swift 5.9, SwiftUI i AppKit**, zbudowana jako pakiet Swift. Jest pomyślana jako zestaw narzędzi: każde narzędzie to **moduł** podłączany do wspólnego rdzenia (ustawienia, uprawnienia, skróty, zestaw UI).
 
@@ -147,8 +175,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Jak działa Keyboard Manager**
@@ -158,6 +188,10 @@ Aktywny `CGEventTap` na poziomie HID działa na własnym wątku, więc zajęty w
 **Jak działa Mouse Utilities**
 
 Monitory `NSEvent` obserwują mysz i klawisze modyfikujące tylko wtedy, gdy narzędzie ich potrzebuje. Czysta, przetestowana jednostkowo `MouseLogic` wykrywa podwójne Ctrl i potrząśnięcie myszą oraz liczy linie celownika. Każdy efekt to bezramkowy, przepuszczający kliknięcia `NSPanel` (`ignoresMouseEvents`) na każdym ekranie, który istnieje tylko, gdy jest widoczny, więc w spoczynku nic się nie rysuje.
+
+**Jak działa Always On Top**
+
+macOS nie daje aplikacjom publicznego API do zmiany poziomu cudzego okna. Dlatego tryb **Na wierzchu** ponownie podnosi prawdziwe okno przez `AXRaise`, gdy aktywuje się inna aplikacja albo inne okno wyjdzie na przód, do tego sprawdza co sekundę i wstrzymuje się, gdy wciśnięty jest przycisk myszy. Ramka to przepuszczający kliknięcia `NSPanel` trzymany tuż nad oknem. **Podgląd na żywo** przesyła jedno okno przez ScreenCaptureKit (`SCStream`, 30 kl./s) do bezramkowego, pływającego panelu widocznego na każdym biurku, także pełnoekranowym. Przypięcia są dopasowywane po `CGWindowID`, więc zamknięte okna znikają automatycznie.
 
 **Jak działa Zones**
 
@@ -205,7 +239,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 87 testów jednostkowych i wydajnościowych |
+| Testy | 93 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 
@@ -214,6 +248,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Dostępność służy wyłącznie do odczytu i zmiany pozycji oraz rozmiaru okien.
 - Keyboard Manager potrzebuje **Monitorowania wprowadzania**, żeby widzieć naciśnięcia klawiszy. Zmienia je w locie i nigdy nie zapisuje, nie loguje ani nie wysyła tego, co piszesz.
 - Mouse Utilities nie potrzebuje dodatkowych uprawnień. Efekty przepuszczają kliknięcia, widać je tylko na Twoim ekranie i niczego nie nagrywają.
+- Always On Top: podgląd na żywo używa Nagrywania ekranu tylko po to, żeby pokazać jedno wybrane okno na Twoim ekranie. Nic nie jest zapisywane ani wysyłane. Tryb **Na wierzchu** potrzebuje tylko Dostępności.
 
 ### Współtworzenie
 
@@ -264,6 +299,12 @@ Włącz podświetlanie kliknięć skrótem Ctrl + Option + Shift + H albo w menu
 
 **Czy aplikacja może pokazywać skróty nazwami klawiszy z Windowsa?**  
 Tak. W *Ustawienia → Ogólne → Jak pokazywać klawisze* wybierz nazwy z Windowsa (Ctrl, Alt, Win), nazwy Maca (Ctrl, Option, Cmd) albo symbole Maca (⌃ ⌥ ⌘).
+
+**Jak trzymać okno zawsze na wierzchu na Macu?**  
+Kliknij okno i naciśnij Ctrl + Option + T (na klawiaturze PC: Ctrl + Alt + T). Always On Top wyciąga je z powrotem nad inne okna, gdy coś je zasłoni, i oznacza kolorową ramką. Ten sam skrót odpina.
+
+**Czy na macOS da się zrobić obraz w obrazie z dowolnego okna?**  
+Tak. Naciśnij Ctrl + Option + Shift + T na oknie, a jego podgląd na żywo zawiśnie nad wszystkim, nawet nad aplikacjami na pełnym ekranie. Służy tylko do oglądania; dwuklik przenosi do oryginału. Wymaga uprawnienia Nagrywanie ekranu.
 
 ---
 

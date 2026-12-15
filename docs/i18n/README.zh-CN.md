@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="../../docs/assets/banner.svg" alt="Tessellarium:macOS 自定义窗口区域" width="100%">
+<img src="../../docs/assets/banner.svg" alt="Tessellarium:PowerToys 风格的免费 macOS 工具。Zones、Keyboard Manager、Mouse Utilities、Always On Top" width="100%">
 
 # Tessellarium
 
-**PowerToys 风格的免费 macOS 工具。Zones 可把任何显示器(尤其是 49 英寸带鱼屏)划分成你自己的布局,一次拖动或一个快捷键就能把窗口放进去。Keyboard Manager 把 Windows 快捷键带到 Mac 上,Mouse Utilities 帮你找到指针并显示点击。**
+**PowerToys 风格的免费 macOS 工具:适合大显示器和带鱼屏的窗口分区、在 Mac 上使用 Windows 快捷键、鼠标小工具以及始终置顶的窗口。**
 
 免费开源 · 原生 Swift · 菜单栏应用 · 无追踪
 
@@ -12,7 +12,7 @@
 
 [面向所有人](#面向所有人) · [面向开发者](#面向开发者) · [FAQ](#faq)
 
-**1.2.0 新功能：** 🖱️ Mouse Utilities:查找鼠标、点击高亮和十字准线。Windows → Mac 模板中 Ctrl + 任意字母现在都相当于 Cmd,快捷键可以用 Mac 或 Windows 的按键名称显示。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [更新日志](../../CHANGELOG.md)
+**1.3.0 新功能：** 📌 Always On Top:用 Ctrl + Option + T 让任意窗口保持在其他窗口之上,或用 Ctrl + Option + Shift + T 让它的实时预览浮在一切之上,包括全屏应用。 [发布说明](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.3.0) · [更新日志](../../CHANGELOG.md)
 
 </div>
 
@@ -22,24 +22,51 @@
 
 ### Tessellarium 是什么?
 
+Tessellarium 是一款免费开源的菜单栏应用,把 **PowerToys 风格的工具带到 Mac 上**。不必为每个小需求各装一个应用,一个应用就包含多个工具(模块),只开启你需要的:把窗口排进分区、使用 Windows 快捷键、找到鼠标指针、让窗口保持置顶。
+
+<img src="../../docs/assets/suite.svg" alt="Tessellarium 模块:Zones、Keyboard Manager、Mouse Utilities 和 Always On Top,接下来是 PowerRename 和 Workspaces" width="100%">
+
+| | 模块 | 作用 | 试一试 |
+|---|---|---|---|
+| 🪟 | **[Zones](#zones)** | 把任何显示器(尤其是带鱼屏)分成你自己的分区,并把窗口放进去。 | 按住 **Shift** 拖动窗口 |
+| ⌨️ | **[Keyboard Manager](#keyboard-manager)** | 重新映射按键和快捷键。**Windows → Mac** 模板让 Ctrl+C、Ctrl+V、Alt+Tab 和 Home/End 像在 PC 上一样工作。 | *Settings → Keyboard Manager → Add* |
+| 🖱️ | **[Mouse Utilities](#mouse-utilities)** | 在大屏幕上找到指针、高亮点击、显示十字准线。 | 按两次 **Ctrl** |
+| 📌 | **[Always On Top](#always-on-top)** | 让窗口保持在其他窗口之上,或浮动显示它的画中画实时预览。 | 点击窗口,然后按 **Ctrl + Option + T** |
+| 🔜 | *即将推出* | **PowerRename**(批量重命名文件)和 **Workspaces**(一次打开一组应用,各就各位)。 | — |
+
+### 一个应用,多种工具
+
+- 🧰 **按需选择工具。** 每个模块都可以在设置中开关,全部集中在一个菜单栏图标下。
+- 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
+- 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
+- 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
+
+### 安装
+
+> 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
+
+从 [Releases](https://github.com/stelmach-systems/tessellarium/releases) 下载最新的 `Tessellarium-x.y.z.zip`,解压后把 **Tessellarium.app** 拖到“应用程序”。应用已签名但未经 Apple 公证,首次打开请右键点按并选择 **打开**(或前往 系统设置 → 隐私与安全性 → **仍要打开**)。想自己构建?只需两分钟:
+
+```bash
+xcode-select --install
+git clone https://github.com/stelmach-systems/tessellarium.git
+cd tessellarium
+scripts/build-app.sh --install --run
+```
+
+首次启动时请允许**辅助功能**权限:*系统设置 → 隐私与安全性 → 辅助功能 → Tessellarium*。macOS 要求所有移动其他应用窗口的应用获得此权限。
+
+### Zones
+
 macOS 可以把窗口放到屏幕的左半边或右半边。但在大显示器或带鱼屏上这远远不够:你需要三个、四个甚至五个区域,中间一个宽的,两侧几个窄的。Tessellarium 让你只需画一次这些区域(**区域/Zones**),之后就能瞬间把窗口放进去。
 
-Tessellarium 是一套工具:每个工具都是可以开关的模块。**Zones** 负责排列窗口,**Keyboard Manager** 改变按键和快捷键的作用(例如让 Ctrl+C 像在 Windows 上一样复制),**Mouse Utilities**(1.2 新增)帮你找到指针并显示点击。更多模块正在路上。
-
 <img src="../../docs/assets/how-it-works.svg" alt="拖动窗口时按住 Shift:出现玻璃质感的区域,窗口吸附到高亮区域" width="100%">
-
-### 功能
 
 - 🪟 **拖动吸附。** 按住 **⇧ Shift** 拖动窗口标题栏,区域随即出现;在某个区域上松开,窗口就会填满它。
 - 🧩 **跨越多个区域。** 再按住 **⌘ Command** 划过多个区域,或者把窗口放到两个区域之间的空隙。
 - ⌨️ **键盘操作。** 不碰鼠标即可移动、拉伸和最大化窗口。
 - 🎨 **自定义布局。** 列、行、网格、宽大的专注区,或完全自由的画布。可以移动和调整区域大小,边缘会相互吸附。
 - 🖥️ **每台显示器一个布局。** 带鱼屏用三列,笔记本屏幕用左右两半。在菜单栏一键切换。
-- ⌨️ **Keyboard Manager。** 重新映射任意按键或快捷键,可全局生效,也可只在指定应用中生效。现成模板:**Windows → Mac**(Ctrl+C/V/X/Z、Home/End、Ctrl+方向键、Alt+Tab、Alt+F4、Win 键打开 Spotlight)、Ctrl ↔ ⌘ 互换、在 Mac 上使用 PC 键盘,以及面向开发者的文本导航。终端和虚拟机保持 Mac 键位。
-- 🖱️ **Mouse Utilities。** 在大屏幕上找到指针(按两次 Ctrl),每次点击显示彩色圆环,并绘制穿过指针的十字准线。适合演示和录屏。
-- 🔒 **注重隐私。** 不收集任何数据,无需账户,设置保存在一个本地文件中。
-- 🌍 **英文和波兰文界面**,跟随 macOS 语言(可在设置中更改)。
-- 🔔 **更新提醒**。应用每天检查一次 GitHub Releases,有新版本时会发送 macOS 通知并在菜单中显示横幅。不会自动安装任何内容,可在设置中关闭。
 
 <img src="../../docs/assets/layouts.svg" alt="内置模板:居中专注、三列、中间加分割两侧、四列、网格" width="100%">
 
@@ -76,24 +103,23 @@ Keyboard Manager 可以在所有应用或仅在你选择的应用中改变按键
 
 Find my mouse 默认开启(按两次 Ctrl);点击高亮和十字准线默认关闭。这些效果不拦截点击,只在显示时存在,除辅助功能外不需要其他权限。
 
+### Always On Top
+
+在其他窗口里工作时,让视频通话、聊天、笔记、构建日志或视频的窗口一直可见。macOS 没有提供让应用固定其他应用窗口的公开方法,所以 Tessellarium 提供两种模式。
+
+| 模式 | 作用 | 快捷键 |
+|---|---|---|
+| 📌 **On top** | 真实窗口可以正常使用。每当其他窗口来到前面,Tessellarium 就把固定的窗口重新提到最上层(可能会被遮住一瞬间)。彩色边框标出它。 | 点击窗口,然后按 **Ctrl + Option + T**(PC 键盘:Ctrl + Alt + T)。同一快捷键取消固定。 |
+| 🖼️ **Live preview** | 窗口的浮动实时副本,仅供观看(画中画),位于一切之上,包括全屏应用。出现在右上角;拖动即可移动,按固定比例调整大小,悬停时显示关闭按钮,双击跳转到原窗口。 | 点击窗口,然后按 **Ctrl + Option + Shift + T**(PC 键盘:Ctrl + Alt + Shift + T)。 |
+
+- 可以固定多个窗口。它们会列在菜单栏菜单中并带有取消固定按钮,关闭的窗口会自动移除。对已固定的窗口按另一个快捷键可切换模式。
+- 按住鼠标按键时不会提升任何窗口,所以拖动和选择不会被打断。
+- *Settings → Always On Top*:边框开关、颜色(默认紫色)和粗细、预览不透明度、快捷键开关。
+- **Live preview** 需要 **录屏** 权限,首次使用时会请求:*系统设置 → 隐私与安全性 → 录屏与系统录音 → Tessellarium*。**On top** 只需要辅助功能权限。
+
 ### 更新
 
 Tessellarium 每天匿名向 GitHub Releases 查询一次是否有新版本。有新版本时,菜单栏图标上会出现一个圆点,菜单中显示更新内容以及 **Download** 和 **Skip this version** 按钮,每个版本会收到一次 macOS 通知。不会自动下载或安装:**Download** 会打开发布页面,由你替换“应用程序”文件夹中的应用。设置和布局都会保留。可在 *Settings → General → Updates* 中关闭每日检查或通知,或点击 **Check now** 手动检查。
-
-### 安装
-
-> 系统要求:macOS 14 Sonoma 或更高版本(Apple 芯片或 Intel)。
-
-从 [Releases](https://github.com/stelmach-systems/tessellarium/releases) 下载最新的 `Tessellarium-x.y.z.zip`,解压后把 **Tessellarium.app** 拖到“应用程序”。应用已签名但未经 Apple 公证,首次打开请右键点按并选择 **打开**(或前往 系统设置 → 隐私与安全性 → **仍要打开**)。想自己构建?只需两分钟:
-
-```bash
-xcode-select --install
-git clone https://github.com/stelmach-systems/tessellarium.git
-cd tessellarium
-scripts/build-app.sh --install --run
-```
-
-首次启动时请允许**辅助功能**权限:*系统设置 → 隐私与安全性 → 辅助功能 → Tessellarium*。macOS 要求所有移动其他应用窗口的应用获得此权限。
 
 ### 键盘快捷键
 
@@ -123,6 +149,8 @@ scripts/build-app.sh --install --run
 | ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | 查找鼠标(Mouse Utilities) |
 | ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | 开 / 关点击高亮 |
 | ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | 开 / 关十字准线 |
+| ⌃ ⌥ T<br><sub>Control + Option + T · PC: Ctrl + Alt + T</sub> | 将点击的窗口置顶 / 取消置顶(Always On Top) |
+| ⌃ ⌥ ⇧ T<br><sub>Control + Option + Shift + T · PC: Ctrl + Alt + Shift + T</sub> | 窗口实时预览,位于一切之上 |
 
 拖动用的按键可在 *设置 → Zones* 中修改。
 
@@ -132,7 +160,7 @@ scripts/build-app.sh --install --run
 
 ### 架构
 
-<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager 和 Mouse Utilities 模块及未来的模块" width="100%">
+<img src="../../docs/assets/modules.svg" alt="架构:菜单栏应用、带共享服务的模块注册表、Zones、Keyboard Manager、Mouse Utilities 和 Always On Top 模块及未来的模块" width="100%">
 
 Tessellarium 是用 **Swift 5.9、SwiftUI 和 AppKit** 编写的原生菜单栏应用,以 Swift Package 形式构建。它被设计为一套工具:每个工具都是一个接入公共核心(设置、权限、快捷键、UI 组件)的**模块**。
 
@@ -147,8 +175,10 @@ Sources/Tessellarium
 │                   overlay, layout editor, settings
 ├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
 │                   KeyboardEngine (HID CGEventTap on its own thread), settings
-└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
-                    click-through overlays, settings
+├── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+│                   click-through overlays, settings
+└── Modules/OnTop/  pin list (pure), AXRaise keeper, border panel,
+                    LivePreview (ScreenCaptureKit), settings
 ```
 
 **Keyboard Manager 的工作原理**
@@ -158,6 +188,10 @@ HID 层的主动 `CGEventTap` 运行在独立线程上,所以主线程繁忙时�
 **Mouse Utilities 的工作原理**
 
 `NSEvent` 监视器只在工具需要时观察鼠标和修饰键。带单元测试的纯逻辑 `MouseLogic` 识别双击 Ctrl 和晃动鼠标,并计算十字准线。每个效果都是每块屏幕一个、无边框且不拦截点击的 `NSPanel`(`ignoresMouseEvents`),只在可见时存在,空闲时不绘制任何内容。
+
+**Always On Top 的工作原理**
+
+macOS 没有提供修改其他应用窗口层级的公开 API。因此 **On top** 会在其他应用激活或其他窗口来到前面时用 `AXRaise` 重新提升真实窗口,另外每秒做一次安全检查,并在按住鼠标按键时暂停。边框是一个紧贴在窗口上方、不拦截点击的 `NSPanel`。**Live preview** 通过 ScreenCaptureKit(`SCStream`,30 fps)把这个窗口实时传到一个无边框浮动面板中,该面板出现在每个空间,包括全屏空间。固定按 `CGWindowID` 识别,所以关闭的窗口会自动移除。
 
 **Zones 的工作原理**
 
@@ -205,7 +239,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | 单个事件的完整处理 | 0.003–0.03 ms |
 | 高亮变化时的覆盖层重绘 | 约 1 ms |
 | 应用代码内存泄漏(`leaks --atExit`) | 0 |
-| 测试 | 87 个单元测试和性能测试 |
+| 测试 | 93 个单元测试和性能测试 |
 
 ### 隐私与安全
 
@@ -214,6 +248,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - 辅助功能权限仅用于读取和设置窗口的位置与大小。
 - Keyboard Manager 需要 **输入监控** 权限才能看到按键。它只在按键经过时改写,从不保存、记录或发送你输入的内容。
 - Mouse Utilities 不需要额外权限。效果不拦截点击,只显示在你的屏幕上,不记录任何内容。
+- Always On Top:实时预览只为在你的屏幕上显示你选的那个窗口而使用录屏权限,不保存也不发送任何内容。**On top** 模式只需要辅助功能权限。
 
 ### 参与贡献
 
@@ -264,6 +299,12 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 
 **应用能用 Windows 按键名称显示快捷键吗?**  
 可以。在 *Settings → General → Show keys as* 中选择 Windows 名称(Ctrl、Alt、Win)、Mac 名称(Ctrl、Option、Cmd)或 Mac 符号(⌃ ⌥ ⌘)。
+
+**如何在 Mac 上让窗口始终置顶?**  
+点击窗口并按 Ctrl + Option + T(PC 键盘:Ctrl + Alt + T)。每当有东西遮住它,Always On Top 都会把它提回其他窗口之上,并用彩色边框标出。按同一快捷键取消置顶。
+
+**macOS 上能让任意窗口画中画吗?**  
+可以。在窗口上按 Ctrl + Option + Shift + T,它的实时预览就会浮在一切之上,包括全屏应用。预览仅供观看;双击可跳转到原窗口。需要录屏权限。
 
 ---
 
