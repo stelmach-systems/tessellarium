@@ -4,13 +4,15 @@
 
 # Tessellarium
 
-**Custom window zones for macOS. Split any monitor, especially a 49" ultrawide, into your own layout and snap windows into it with one drag or one shortcut.**
+**Free PowerToys-style tools for macOS. Zones splits any monitor, especially a 49" ultrawide, into your own layout and snaps windows with one drag or shortcut. Keyboard Manager remaps keys and brings Windows shortcuts to the Mac.**
 
 Free & open source · native Swift · menu bar app · no tracking
 
 **English** · [Polski](docs/i18n/README.pl.md) · [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Italiano](docs/i18n/README.it.md) · [Français](docs/i18n/README.fr.md) · [Português](docs/i18n/README.pt-BR.md) · [Українська](docs/i18n/README.uk.md) · [日本語](docs/i18n/README.ja.md) · [简体中文](docs/i18n/README.zh-CN.md) · [한국어](docs/i18n/README.ko.md)
 
 [For everyone](#for-everyone) · [For developers](#for-developers) · [FAQ](#faq)
+
+**New in 1.1.0:** ⌨️ Keyboard Manager, key and shortcut remapping with a ready **Windows → Mac** template. [Release notes](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -21,6 +23,8 @@ Free & open source · native Swift · menu bar app · no tracking
 ### What is Tessellarium?
 
 macOS can put a window on the left or right half of the screen. On a big or ultrawide monitor that is not enough: you want three, four or five areas, a wide one in the middle and narrow ones on the sides. Tessellarium lets you draw those areas (**zones**) once and then drop windows into them instantly.
+
+Tessellarium is a suite: every tool is a module you can switch on or off. **Zones** arranges windows, and **Keyboard Manager** (new in 1.1) changes what keys and shortcuts do, for example so that Ctrl+C copies the way it does on Windows. More modules are on the way.
 
 <img src="docs/assets/how-it-works.svg" alt="Hold Shift while dragging a window: glass zones appear and the window snaps into the highlighted zone" width="100%">
 
@@ -37,6 +41,31 @@ macOS can put a window on the left or right half of the screen. On a big or ultr
 - 🔔 **Update notifications.** Once a day the app checks GitHub Releases; when a new version is out you get a macOS notification and a banner in the menu. Nothing installs by itself, and you can turn it off in Settings.
 
 <img src="docs/assets/layouts.svg" alt="Built-in layout templates: focus center, three columns, center with split sides, four columns, grid" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager changes what keys and shortcuts do, in every app or only in the ones you choose. It is made for people who switch between Windows and a Mac every day, or who use a PC keyboard with a Mac.
+
+**Get started in three steps**
+
+1. Open *Settings → Keyboard Manager* and click **Add** next to a template, for example **Windows → Mac**.
+2. Allow **Input Monitoring**: *System Settings → Privacy & Security → Input Monitoring → Tessellarium*. The module retries by itself as soon as access is granted.
+3. Done. Ctrl+C copies, Home jumps to the start of the line, Alt+Tab switches apps.
+
+| Template | What it does |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W work like ⌘, Home/End and Ctrl+Home/End move as on a PC, Ctrl+←/→ jump by word, Ctrl+Backspace deletes a word, Alt+Tab switches apps, Alt+F4 closes the window, the Win key alone opens Spotlight, Print Screen and Win+Shift+S take screenshots. Terminals and virtual machines keep the Mac layout. |
+| **Swap ⌃ and ⌘** | Control and Command trade places everywhere, clicks included. The simplest way to make Ctrl work as on a PC. |
+| **PC keyboard on a Mac** | Left Alt and Win trade places, so ⌘ sits next to the space bar as on a Mac keyboard. Right Alt (AltGr) stays, so accented letters type as before. |
+| **Developer: text navigation** | Only PC-style text movement: Home/End, Ctrl+Home/End, Ctrl+arrows and Ctrl+Backspace. ⌘ shortcuts stay as on a Mac. |
+
+- **Your own remaps.** Click **Custom remap**, record the key or shortcut you press, then the one it should send, or turn the key off. A modifier can also do something when tapped alone (⌘ alone opens Spotlight), and modifiers can be swapped on one side of the keyboard only.
+- **Per-app exceptions.** Every rule set has *Off in* and *Only in* app lists. Sets higher in the list win.
+- **Good to know.** In password fields macOS turns on secure input and hides the keyboard from every app, so remaps pause there. Caps Lock, fn/🌐 and Touch ID can't be remapped. Rules match the keys you physically press.
+
+### Updates
+
+Once a day Tessellarium asks GitHub Releases, anonymously, whether a newer version exists. When one does, a dot appears on the menu bar icon, the menu shows what changed with **Download** and **Skip this version**, and you get one macOS notification per version. Nothing downloads or installs by itself: **Download** opens the release page, and you replace the app in Applications. Your settings and layouts stay. Turn the daily check or the notification off, or click **Check now**, in *Settings → General → Updates*.
 
 ### Install
 
@@ -55,15 +84,27 @@ On first launch, allow **Accessibility** access: *System Settings → Privacy & 
 
 ### Keyboard shortcuts
 
+The symbols are Mac key names. Here is what each one means and which key it is on a Windows (PC) keyboard:
+
+| Symbol | Mac key | PC keyboard |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+With the *PC keyboard on a Mac* template, left Alt and Win swap places, so ⌘ becomes the key next to the space bar.
+
 | Shortcut | Action |
 |---|---|
-| ⇧ + drag | Show zones and snap the window |
-| ⇧ ⌘ + drag | Span several zones |
-| ⌃ ⌥ ← / → | Move the window to the previous / next zone (continues onto the next monitor) |
-| ⌃ ⌥ ⇧ ← / → | Stretch the window over the neighbouring zone |
-| ⌃ ⌥ 1 … 9 | Put the window into zone 1–9 |
-| ⌃ ⌥ ↩ | Fill the whole screen |
-| ⌃ ⌥ E | Open the layout editor |
+| ⇧ Shift + drag | Show zones and snap the window |
+| ⇧ ⌘ + drag<br><sub>Shift + Command + drag · PC: Shift + Win + drag</sub> | Span several zones |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Move the window to the previous / next zone (continues onto the next monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Stretch the window over the neighbouring zone |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Put the window into zone 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Fill the whole screen |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Open the layout editor |
 
 The drag keys can be changed in *Settings → Zones*.
 
@@ -73,7 +114,7 @@ The drag keys can be changed in *Settings → Zones*.
 
 ### Architecture
 
-<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones module and future modules" width="100%">
+<img src="docs/assets/modules.svg" alt="Architecture: menu bar app, module registry with shared services, Zones and Keyboard Manager modules" width="100%">
 
 Tessellarium is a native **Swift 5.9, SwiftUI + AppKit** menu bar app built as a Swift Package. It is designed as a suite: every tool is a **module** that plugs into a shared core (settings, permissions, hotkeys, UI kit).
 
@@ -140,13 +181,14 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Whole drag handler per event | 0.003–0.03 ms |
 | Overlay redraw when the highlight changes | ≈ 1 ms |
 | Leaks in app code (`leaks --atExit`) | 0 |
-| Tests | 40 unit and performance tests |
+| Tests | 71 unit and performance tests |
 
 ### Privacy & security
 
 - No analytics, no telemetry. The only network call is an optional, anonymous daily check of GitHub Releases for a new version (switch it off in Settings).
 - Settings live in `~/Library/Application Support/Tessellarium/settings.json`.
 - Accessibility access is used only to read and set window position and size.
+- Keyboard Manager needs **Input Monitoring** to see key presses. It changes them as they pass and never stores, logs or sends what you type.
 
 ### Contributing
 
@@ -157,7 +199,7 @@ Issues and pull requests are welcome. Please run `swift test` before opening a p
 ## FAQ
 
 **How do I snap windows into custom zones on a Mac?**  
-Install Tessellarium, allow Accessibility access, then hold ⇧ Shift while dragging a window. Pick or design a layout in the layout editor (⌃⌥E).
+Install Tessellarium, allow Accessibility access, then hold ⇧ Shift while dragging a window. Pick or design a layout in the layout editor (⌃⌥E = Control+Option+E).
 
 **Is there a FancyZones alternative for macOS?**  
 Yes. Tessellarium brings the same idea, custom zone layouts with drag-to-snap and multi-zone spanning, to the Mac as a native, free and open-source app.
@@ -169,10 +211,25 @@ Pick the *Focus center* or *3 / 4 columns* template, or draw your own layout, an
 Those are great tools built mostly around preset positions such as halves and thirds. Tessellarium is built around your own zone layouts per monitor, with a visual editor and drag-and-drop snapping, which matters most on large and ultrawide screens.
 
 **Does it work with several monitors?**  
-Yes. Each display has its own layout, and ⌃⌥←/→ moves a window to the next monitor after the last zone.
+Yes. Each display has its own layout, and ⌃⌥←/→ (Control+Option+←/→) moves a window to the next monitor after the last zone.
 
 **Does it collect any data?**  
 No. The only thing it sends is an anonymous daily request to GitHub asking for the latest version number, and you can turn that off.
+
+**How do I use Windows keyboard shortcuts on a Mac?**  
+Add the *Windows → Mac* template in Keyboard Manager. Ctrl+C/V/X/Z, Home/End, Ctrl+arrows, Alt+Tab and Alt+F4 then work as on Windows, while terminals and virtual machines keep the Mac layout.
+
+**Is there a simpler, free alternative to Karabiner-Elements?**  
+For everyday remapping, yes. Keyboard Manager gives you ready templates, a recorder for your own remaps and per-app exceptions in a normal settings window, with no config files and no system driver. Karabiner-Elements remains the tool for very complex rules.
+
+**Can I use a PC keyboard with a Mac?**  
+Yes. The *PC keyboard on a Mac* template swaps the left Alt and Win keys so ⌘ sits next to the space bar, and right Alt (AltGr) keeps typing accented letters.
+
+**Does Keyboard Manager record what I type?**  
+No. It changes key events as they pass and never saves or sends them. macOS asks for Input Monitoring because every remapping app has to see key presses.
+
+**How do I update Tessellarium?**  
+The app checks GitHub once a day and shows a dot on its menu bar icon when a new version is out. Click **Download**, then replace the app in Applications. Settings and layouts stay. All changes are listed in the [changelog](CHANGELOG.md).
 
 ---
 

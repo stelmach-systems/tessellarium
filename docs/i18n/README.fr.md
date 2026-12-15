@@ -4,13 +4,15 @@
 
 # Tessellarium
 
-**Zones de fenêtres personnalisées pour macOS. Découpez n'importe quel écran, surtout un ultra-large de 49", selon votre propre disposition et placez-y les fenêtres d'un glissement ou d'un raccourci.**
+**Des outils gratuits dans l'esprit de PowerToys pour macOS. Zones découpe n'importe quel écran, surtout un ultra-large de 49", selon votre propre disposition et y place les fenêtres d'un glissement ou d'un raccourci. Keyboard Manager réaffecte les touches et apporte les raccourcis Windows sur Mac.**
 
 Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 
 [English](../../README.md) · [Polski](README.pl.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · **Français** · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
 [Pour tous](#pour-tous) · [Pour les développeurs](#pour-les-développeurs) · [FAQ](#faq)
+
+**Nouveau dans 1.1.0 :** ⌨️ Keyboard Manager, remappage des touches et des raccourcis avec un modèle **Windows → Mac** prêt à l'emploi. [Notes de version](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Journal des modifications](../../CHANGELOG.md)
 
 </div>
 
@@ -21,6 +23,8 @@ Gratuit et open source · Swift natif · app de barre des menus · aucun pistage
 ### Qu'est-ce que Tessellarium ?
 
 macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur un grand écran ou un ultra-large, ce n'est pas assez : vous voulez trois, quatre ou cinq zones, une large au centre et des étroites sur les côtés. Tessellarium vous permet de dessiner ces zones une fois, puis d'y déposer vos fenêtres instantanément.
+
+Tessellarium est une collection : chaque outil est un module que vous activez ou désactivez. **Zones** range les fenêtres et **Keyboard Manager** (nouveau en 1.1) change ce que font les touches et les raccourcis, par exemple pour que Ctrl+C copie comme sous Windows. D'autres modules arrivent.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Maintenez Maj en faisant glisser une fenêtre : des zones en verre apparaissent et la fenêtre s'ancre dans la zone en surbrillance" width="100%">
 
@@ -37,6 +41,31 @@ macOS sait placer une fenêtre sur la moitié gauche ou droite de l'écran. Sur 
 - 🔔 **Alertes de mise à jour.** Une fois par jour, l'app consulte les releases GitHub ; quand une nouvelle version sort, vous recevez une notification macOS et un bandeau dans le menu. Rien ne s'installe tout seul, et vous pouvez le désactiver dans les Réglages.
 
 <img src="../../docs/assets/layouts.svg" alt="Modèles intégrés : centre élargi, trois colonnes, centre avec côtés divisés, quatre colonnes, grille" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager change ce que font les touches et les raccourcis, dans toutes les apps ou seulement dans celles que vous choisissez. Il s'adresse à celles et ceux qui passent chaque jour de Windows au Mac, ou qui branchent un clavier PC sur un Mac.
+
+**Démarrer en trois étapes**
+
+1. Ouvrez *Settings → Keyboard Manager* et cliquez sur **Add** à côté d'un modèle, par exemple **Windows → Mac**.
+2. Autorisez la **Surveillance de l'entrée** : *Réglages Système → Confidentialité et sécurité → Surveillance de l'entrée → Tessellarium*. Le module réessaie tout seul dès que l'accès est accordé.
+3. C'est prêt. Ctrl+C copie, Début va en début de ligne, Alt+Tab change d'app.
+
+| Modèle | Ce qu'il fait |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W agissent comme ⌘, Début/Fin et Ctrl+Début/Fin comme sur PC, Ctrl+←/→ saute d'un mot, Ctrl+Retour arrière efface un mot, Alt+Tab change d'app, Alt+F4 ferme la fenêtre, la touche Windows seule ouvre Spotlight, Impr. écran et Win+Maj+S font des captures. Les terminaux et les machines virtuelles gardent la disposition Mac. |
+| **Swap ⌃ and ⌘** | Control et Command échangent leur place partout, clics compris. Le moyen le plus simple pour que Ctrl fonctionne comme sur PC. |
+| **PC keyboard on a Mac** | Alt et Windows de gauche échangent leur place, ⌘ se retrouve à côté de la barre d'espace comme sur un clavier Mac. Alt droit (AltGr) reste, vous tapez les caractères spéciaux comme avant. |
+| **Developer: text navigation** | Uniquement les déplacements dans le texte façon PC : Début/Fin, Ctrl+Début/Fin, Ctrl+flèches et Ctrl+Retour arrière. Les raccourcis ⌘ restent ceux du Mac. |
+
+- **Vos propres réaffectations.** Cliquez sur **Custom remap**, enregistrez la touche ou le raccourci que vous tapez puis celui à envoyer, ou désactivez la touche. Un modificateur peut aussi agir quand on le tape seul (⌘ seul ouvre Spotlight), et les modificateurs peuvent être échangés d'un seul côté du clavier.
+- **Exceptions par app.** Chaque groupe de règles a des listes *Off in* et *Only in*. Les groupes placés plus haut l'emportent.
+- **Bon à savoir.** Dans les champs de mot de passe, macOS active la saisie sécurisée et cache le clavier à toutes les apps, les réaffectations s'y mettent donc en pause. Verr. Maj, fn/🌐 et Touch ID ne peuvent pas être réaffectés. Les règles portent sur les touches pressées physiquement.
+
+### Mises à jour
+
+Une fois par jour, Tessellarium demande anonymement à GitHub Releases s'il existe une version plus récente. Si c'est le cas, un point apparaît sur l'icône de la barre des menus, le menu affiche les nouveautés avec **Download** et **Skip this version**, et vous recevez une notification macOS par version. Rien ne se télécharge ni ne s'installe tout seul : **Download** ouvre la page de la version et vous remplacez l'app dans Applications. Réglages et dispositions sont conservés. Désactivez la vérification quotidienne ou la notification, ou cliquez sur **Check now**, dans *Settings → General → Updates*.
 
 ### Installation
 
@@ -55,15 +84,27 @@ Au premier lancement, autorisez l'**Accessibilité** : *Réglages Système → C
 
 ### Raccourcis clavier
 
+Les symboles sont des noms de touches Mac. Voici ce qu'ils signifient et la touche correspondante sur un clavier Windows (PC) :
+
+| Symbole | Touche Mac | Clavier PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Avec le modèle *PC keyboard on a Mac*, Alt et Windows de gauche échangent leur place : ⌘ devient la touche à côté de la barre d'espace.
+
 | Raccourci | Action |
 |---|---|
-| ⇧ + glisser | Afficher les zones et ancrer la fenêtre |
-| ⇧ ⌘ + glisser | Couvrir plusieurs zones |
-| ⌃ ⌥ ← / → | Déplacer la fenêtre vers la zone précédente / suivante (puis vers l'écran suivant) |
-| ⌃ ⌥ ⇧ ← / → | Étirer la fenêtre sur la zone voisine |
-| ⌃ ⌥ 1 … 9 | Placer la fenêtre dans la zone 1–9 |
-| ⌃ ⌥ ↩ | Remplir tout l'écran |
-| ⌃ ⌥ E | Ouvrir l'éditeur de dispositions |
+| ⇧ Shift + glisser | Afficher les zones et ancrer la fenêtre |
+| ⇧ ⌘ + glisser<br><sub>Shift + Command + glisser · PC: Shift + Win + glisser</sub> | Couvrir plusieurs zones |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Déplacer la fenêtre vers la zone précédente / suivante (puis vers l'écran suivant) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Étirer la fenêtre sur la zone voisine |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Placer la fenêtre dans la zone 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Remplir tout l'écran |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Ouvrir l'éditeur de dispositions |
 
 Les touches de glissement se changent dans *Réglages → Zones*.
 
@@ -84,9 +125,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Fonctionnement de Keyboard Manager**
+
+Un `CGEventTap` actif au niveau HID tourne sur son propre thread, si bien qu'un thread principal occupé ne ralentit jamais la frappe. Chaque événement clavier passe par `RemapCore`, une machine à états pure couverte par des tests unitaires : les règles correspondent aux touches pressées physiquement, une touche réaffectée est recréée avec `CGEvent(keyboardEventSource:)` pour que ses caractères correspondent à la nouvelle touche, et les échanges de modificateurs ne réécrivent que les événements qu'aucune règle n'a pris. Les règles sont compilées pour l'app au premier plan, les exceptions par app ne coûtent donc rien pendant la frappe. Dans les champs de mot de passe, macOS active la saisie sécurisée et cache les touches à tout tap, la réaffectation y est donc suspendue.
 
 **Fonctionnement de Zones**
 
@@ -134,13 +181,14 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Traitement complet d'un événement | 0,003–0,03 ms |
 | Redessin de la surcouche au changement de surbrillance | ≈ 1 ms |
 | Fuites dans le code de l'app (`leaks --atExit`) | 0 |
-| Tests | 40 tests unitaires et de performance |
+| Tests | 71 tests unitaires et de performance |
 
 ### Confidentialité et sécurité
 
 - Aucune analyse, aucune télémétrie. Seule connexion : une vérification quotidienne, anonyme et facultative des releases GitHub (désactivable dans les Réglages).
 - Réglages dans `~/Library/Application Support/Tessellarium/settings.json`.
 - L'Accessibilité sert uniquement à lire et régler la position et la taille des fenêtres.
+- Keyboard Manager a besoin de la **Surveillance de l'entrée** pour voir les frappes. Il les modifie au passage et n'enregistre, ne journalise ni n'envoie jamais ce que vous tapez.
 
 ### Contribuer
 
@@ -151,7 +199,7 @@ Les issues et pull requests sont les bienvenues. Lancez `swift test` avant d'ouv
 ## FAQ
 
 **Comment ancrer des fenêtres dans des zones personnalisées sur Mac ?**  
-Installez Tessellarium, autorisez l'Accessibilité, puis maintenez ⇧ Maj en faisant glisser une fenêtre. Choisissez ou créez une disposition dans l'éditeur (⌃⌥E).
+Installez Tessellarium, autorisez l'Accessibilité, puis maintenez ⇧ Maj en faisant glisser une fenêtre. Choisissez ou créez une disposition dans l'éditeur (⌃⌥E = Control+Option+E).
 
 **Existe-t-il une alternative à FancyZones pour macOS ?**  
 Oui. Tessellarium apporte la même idée, des dispositions de zones personnalisées avec ancrage au glisser et zones combinées, sur Mac sous forme d'app native, gratuite et open source.
@@ -163,10 +211,25 @@ Choisissez le modèle *Centre élargi* ou *3 / 4 colonnes*, ou dessinez votre pr
 Ce sont d'excellents outils, surtout bâtis autour de positions prédéfinies comme les moitiés et les tiers. Tessellarium est bâti autour de vos propres dispositions de zones par écran, avec un éditeur visuel et l'ancrage par glisser-déposer, ce qui compte le plus sur les grands écrans et les ultra-larges.
 
 **Fonctionne-t-il avec plusieurs écrans ?**  
-Oui. Chaque écran a sa disposition, et ⌃⌥←/→ envoie la fenêtre sur l'écran suivant après la dernière zone.
+Oui. Chaque écran a sa disposition, et ⌃⌥←/→ (Control+Option+←/→) envoie la fenêtre sur l'écran suivant après la dernière zone.
 
 **Collecte-t-il des données ?**  
 Non. Il envoie seulement une requête quotidienne anonyme à GitHub pour connaître la dernière version, et vous pouvez la désactiver.
+
+**Comment utiliser les raccourcis clavier de Windows sur un Mac ?**  
+Ajoutez le modèle *Windows → Mac* dans Keyboard Manager. Ctrl+C/V/X/Z, Début/Fin, Ctrl+flèches, Alt+Tab et Alt+F4 fonctionnent alors comme sous Windows, tandis que les terminaux et les machines virtuelles gardent la disposition Mac.
+
+**Existe-t-il une alternative plus simple et gratuite à Karabiner-Elements ?**  
+Pour les réaffectations du quotidien, oui. Keyboard Manager propose des modèles prêts, l'enregistrement de vos propres réaffectations et des exceptions par app dans une fenêtre de réglages classique, sans fichier de configuration ni pilote système. Pour des règles très complexes, Karabiner-Elements reste l'outil adapté.
+
+**Puis-je utiliser un clavier PC avec un Mac ?**  
+Oui. Le modèle *PC keyboard on a Mac* échange Alt et Windows de gauche pour que ⌘ soit à côté de la barre d'espace, et Alt droit (AltGr) continue de taper les caractères spéciaux.
+
+**Keyboard Manager enregistre-t-il ce que je tape ?**  
+Non. Il modifie les événements clavier au passage et ne les enregistre ni ne les envoie jamais. macOS demande la Surveillance de l'entrée parce que toute app de réaffectation doit voir les frappes.
+
+**Comment mettre à jour Tessellarium ?**  
+L'app interroge GitHub une fois par jour et affiche un point sur son icône de la barre des menus quand une nouvelle version sort. Cliquez sur **Download** puis remplacez l'app dans Applications. Réglages et dispositions sont conservés. Toutes les modifications figurent dans le [journal des modifications](../../CHANGELOG.md).
 
 ---
 

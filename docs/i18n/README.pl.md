@@ -4,13 +4,15 @@
 
 # Tessellarium
 
-**Własne strefy okien na macOS. Podziel dowolny monitor, zwłaszcza 49-calowy ultrawide, na swój układ i wrzucaj do niego okna jednym przeciągnięciem albo skrótem.**
+**Darmowe narzędzia w stylu PowerToys dla macOS. Zones dzieli dowolny monitor, zwłaszcza 49-calowy ultrawide, na Twój własny układ i ustawia okna jednym przeciągnięciem albo skrótem. Keyboard Manager przemapowuje klawisze i przenosi skróty z Windowsa na Maca.**
 
 Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzenia
 
 [English](../../README.md) · **Polski** · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Українська](README.uk.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
 
 [Dla każdego](#dla-każdego) · [Dla programistów](#dla-programistów) · [FAQ](#faq)
+
+**Nowość w 1.1.0:** ⌨️ Keyboard Manager, przemapowanie klawiszy i skrótów z gotowym szablonem **Windows → Mac**. [Informacje o wydaniu](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Lista zmian](../../CHANGELOG.md)
 
 </div>
 
@@ -21,6 +23,8 @@ Darmowa i open source · natywny Swift · aplikacja w pasku menu · bez śledzen
 ### Czym jest Tessellarium?
 
 macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub ultraszerokim monitorze to za mało: chcesz trzech, czterech albo pięciu obszarów, szerokiego pośrodku i węższych po bokach. Tessellarium pozwala raz narysować takie obszary (**strefy**), a potem błyskawicznie wrzucać do nich okna.
+
+Tessellarium to zestaw narzędzi: każde z nich to moduł, który możesz włączyć albo wyłączyć. **Zones** układa okna, a **Keyboard Manager** (nowość w 1.1) zmienia działanie klawiszy i skrótów, na przykład tak, żeby Ctrl+C kopiował jak w Windowsie. Kolejne moduły są w drodze.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Przytrzymaj Shift podczas przeciągania okna: pojawiają się szklane strefy, a okno wskakuje do podświetlonej" width="100%">
 
@@ -37,6 +41,31 @@ macOS potrafi ustawić okno na lewej albo prawej połowie ekranu. Na dużym lub 
 - 🔔 **Powiadomienia o nowych wersjach.** Raz dziennie aplikacja sprawdza wydania na GitHubie; gdy pojawi się nowa wersja, dostajesz powiadomienie macOS i baner w menu. Nic nie instaluje się samo, a w Ustawieniach można to wyłączyć.
 
 <img src="../../docs/assets/layouts.svg" alt="Wbudowane szablony: fokus w centrum, trzy kolumny, centrum z bokami, cztery kolumny, siatka" width="100%">
+
+### Keyboard Manager
+
+Keyboard Manager zmienia działanie klawiszy i skrótów we wszystkich aplikacjach albo tylko w wybranych. Jest dla osób, które na co dzień przesiadają się między Windowsem a Makiem, albo podłączają do Maca klawiaturę od PC.
+
+**Start w trzech krokach**
+
+1. Otwórz *Ustawienia → Keyboard Manager* i kliknij **Dodaj** przy szablonie, na przykład **Windows → Mac**.
+2. Zezwól na **Monitorowanie wprowadzania**: *Ustawienia systemowe → Prywatność i ochrona → Monitorowanie wprowadzania → Tessellarium*. Moduł sam spróbuje ponownie, gdy tylko dostanie dostęp.
+3. Gotowe. Ctrl+C kopiuje, Home skacze na początek linii, Alt+Tab przełącza aplikacje.
+
+| Szablon | Co robi |
+|---|---|
+| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W działają jak ⌘, Home/End i Ctrl+Home/End jak na PC, Ctrl+←/→ skacze o słowo, Ctrl+Backspace usuwa słowo, Alt+Tab przełącza aplikacje, Alt+F4 zamyka okno, sam klawisz Win otwiera Spotlight, Print Screen i Win+Shift+S robią zrzuty ekranu. Terminale i maszyny wirtualne zostają po macowemu. |
+| **Zamiana ⌃ i ⌘** | Control i Command zamieniają się miejscami wszędzie, także przy klikaniu. Najprostszy sposób, by Ctrl działał jak na PC. |
+| **Klawiatura PC przy Macu** | Lewe Alt i Win zamieniają się miejscami, więc ⌘ jest tuż przy spacji jak na klawiaturze Maca. Prawy Alt (AltGr) zostaje, więc ą, ę, ś piszesz jak dotąd. |
+| **Programista: nawigacja w tekście** | Tylko poruszanie się po tekście jak na PC: Home/End, Ctrl+Home/End, Ctrl+strzałki i Ctrl+Backspace. Skróty ⌘ zostają macowe. |
+
+- **Własne przemapowania.** Kliknij **Własne przemapowanie**, nagraj klawisz lub skrót, który naciskasz, a potem ten, który ma zostać wysłany, albo wyłącz klawisz. Sam modyfikator może też coś robić po krótkim naciśnięciu (sam ⌘ otwiera Spotlight), a modyfikatory można zamienić tylko po jednej stronie klawiatury.
+- **Wyjątki dla aplikacji.** Każdy zestaw reguł ma listy *Nie działa w* i *Tylko w*. Zestawy wyżej na liście mają pierwszeństwo.
+- **Dobrze wiedzieć.** W polach haseł macOS włącza bezpieczne wprowadzanie i ukrywa klawiaturę przed wszystkimi aplikacjami, więc tam przemapowania nie działają. Klawiszy Caps Lock, fn/🌐 ani Touch ID nie da się przemapować. Reguły pasują do klawiszy, które naciskasz fizycznie.
+
+### Aktualizacje
+
+Raz dziennie Tessellarium anonimowo pyta GitHub Releases, czy jest nowsza wersja. Gdy jest, na ikonie w pasku menu pojawia się kropka, w menu widać, co się zmieniło, z przyciskami **Pobierz** i **Pomiń tę wersję**, a macOS pokazuje jedno powiadomienie na każdą wersję. Nic nie pobiera się ani nie instaluje samo: **Pobierz** otwiera stronę wydania, a Ty podmieniasz aplikację w folderze Aplikacje. Ustawienia i układy zostają. Codzienne sprawdzanie i powiadomienie wyłączysz, a ręcznie sprawdzisz przyciskiem **Sprawdź teraz**, w *Ustawienia → Ogólne → Aktualizacje*.
 
 ### Instalacja
 
@@ -55,15 +84,27 @@ Przy pierwszym uruchomieniu zezwól na **Dostępność**: *Ustawienia systemowe 
 
 ### Skróty klawiszowe
 
+Symbole to nazwy klawiszy Maca. Oto co znaczą i który to klawisz na klawiaturze od Windowsa (PC):
+
+| Symbol | Klawisz Maca | Klawiatura PC |
+|---|---|---|
+| ⌘ | Command | Win ⊞ |
+| ⌥ | Option | Alt |
+| ⌃ | Control | Ctrl |
+| ⇧ | Shift | Shift |
+| ↩ | Return | Enter |
+
+Z szablonem *Klawiatura PC przy Macu* lewe Alt i Win zamieniają się miejscami, więc ⌘ to klawisz tuż przy spacji.
+
 | Skrót | Działanie |
 |---|---|
-| ⇧ + przeciągnij | Pokaż strefy i przyciągnij okno |
-| ⇧ ⌘ + przeciągnij | Rozciągnij okno na kilka stref |
-| ⌃ ⌥ ← / → | Przenieś okno do poprzedniej / następnej strefy (dalej na kolejny monitor) |
-| ⌃ ⌥ ⇧ ← / → | Rozciągnij okno na sąsiednią strefę |
-| ⌃ ⌥ 1 … 9 | Wrzuć okno do strefy 1–9 |
-| ⌃ ⌥ ↩ | Wypełnij cały ekran |
-| ⌃ ⌥ E | Otwórz edytor układów |
+| ⇧ Shift + przeciągnij | Pokaż strefy i przyciągnij okno |
+| ⇧ ⌘ + przeciągnij<br><sub>Shift + Command + przeciągnij · PC: Shift + Win + przeciągnij</sub> | Rozciągnij okno na kilka stref |
+| ⌃ ⌥ ← / →<br><sub>Control + Option + ← / → · PC: Ctrl + Alt + ← / →</sub> | Przenieś okno do poprzedniej / następnej strefy (dalej na kolejny monitor) |
+| ⌃ ⌥ ⇧ ← / →<br><sub>Control + Option + Shift + ← / → · PC: Ctrl + Alt + Shift + ← / →</sub> | Rozciągnij okno na sąsiednią strefę |
+| ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Wrzuć okno do strefy 1–9 |
+| ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Wypełnij cały ekran |
+| ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Otwórz edytor układów |
 
 Klawisze przeciągania zmienisz w *Ustawienia → Zones*.
 
@@ -84,9 +125,15 @@ Sources/Tessellarium
 │                   Permissions, HotKeyCenter (Carbon), AX (Accessibility API),
 │                   ScreenGeometry, UpdateChecker (GitHub Releases), Benchmark
 ├── UI/             glass design kit, menu bar popover, settings
-└── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
-                    overlay, layout editor, settings
+├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
+│                   overlay, layout editor, settings
+└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+                    KeyboardEngine (HID CGEventTap on its own thread), settings
 ```
+
+**Jak działa Keyboard Manager**
+
+Aktywny `CGEventTap` na poziomie HID działa na własnym wątku, więc zajęty wątek główny nigdy nie spowalnia pisania. Każde zdarzenie klawisza przechodzi przez `RemapCore`, czystą maszynę stanów z testami jednostkowymi: reguły pasują do klawiszy naciskanych fizycznie, przemapowany klawisz jest tworzony od nowa przez `CGEvent(keyboardEventSource:)`, więc jego znaki pasują do nowego klawisza, a zamiany modyfikatorów zmieniają tylko zdarzenia, których nie przejęła żadna reguła. Reguły są kompilowane dla aplikacji na pierwszym planie, więc wyjątki dla aplikacji nic nie kosztują podczas pisania. W polach haseł macOS włącza secure input i ukrywa klawisze przed każdym tapem, więc tam przemapowanie się wstrzymuje.
 
 **Jak działa Zones**
 
@@ -134,13 +181,14 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Cała obsługa zdarzenia przeciągania | 0,003–0,03 ms |
 | Przerysowanie nakładki przy zmianie podświetlenia | ≈ 1 ms |
 | Wycieki w kodzie aplikacji (`leaks --atExit`) | 0 |
-| Testy | 40 testów jednostkowych i wydajnościowych |
+| Testy | 71 testów jednostkowych i wydajnościowych |
 
 ### Prywatność i bezpieczeństwo
 
 - Brak analityki i telemetrii. Jedyne połączenie sieciowe to opcjonalne, anonimowe codzienne sprawdzenie wydań na GitHubie (do wyłączenia w Ustawieniach).
 - Ustawienia: `~/Library/Application Support/Tessellarium/settings.json`.
 - Dostępność służy wyłącznie do odczytu i zmiany pozycji oraz rozmiaru okien.
+- Keyboard Manager potrzebuje **Monitorowania wprowadzania**, żeby widzieć naciśnięcia klawiszy. Zmienia je w locie i nigdy nie zapisuje, nie loguje ani nie wysyła tego, co piszesz.
 
 ### Współtworzenie
 
@@ -151,7 +199,7 @@ Zgłoszenia i pull requesty są mile widziane. Przed wysłaniem pull requesta ur
 ## FAQ
 
 **Jak przyciągać okna do własnych stref na Macu?**  
-Zainstaluj Tessellarium, zezwól na Dostępność i przeciągnij okno z wciśniętym ⇧ Shift. Układ wybierzesz lub zaprojektujesz w edytorze (⌃⌥E).
+Zainstaluj Tessellarium, zezwól na Dostępność i przeciągnij okno z wciśniętym ⇧ Shift. Układ wybierzesz lub zaprojektujesz w edytorze (⌃⌥E = Control+Option+E).
 
 **Czy jest alternatywa dla FancyZones na macOS?**  
 Tak. Tessellarium przenosi ten sam pomysł, czyli własne układy stref z przyciąganiem i łączeniem stref, na Maca jako natywna, darmowa aplikacja open source.
@@ -163,10 +211,25 @@ Wybierz szablon *Fokus w centrum* albo *3 / 4 kolumny* lub narysuj własny ukła
 To świetne narzędzia, zbudowane głównie wokół gotowych pozycji, takich jak połówki i tercje. Tessellarium opiera się na Twoich własnych układach stref dla każdego monitora, z wizualnym edytorem i przyciąganiem metodą przeciągnij i upuść. To najbardziej przydaje się na dużych i ultraszerokich ekranach.
 
 **Czy działa z kilkoma monitorami?**  
-Tak. Każdy monitor ma własny układ, a ⌃⌥←/→ po ostatniej strefie przenosi okno na kolejny monitor.
+Tak. Każdy monitor ma własny układ, a ⌃⌥←/→ (Control+Option+←/→) po ostatniej strefie przenosi okno na kolejny monitor.
 
 **Czy zbiera jakieś dane?**  
 Nie. Jedyne, co wysyła, to anonimowe codzienne zapytanie do GitHuba o numer najnowszej wersji, i można je wyłączyć.
+
+**Jak używać skrótów z Windowsa na Macu?**  
+Dodaj szablon *Windows → Mac* w Keyboard Managerze. Ctrl+C/V/X/Z, Home/End, Ctrl+strzałki, Alt+Tab i Alt+F4 zaczną działać jak w Windowsie, a terminale i maszyny wirtualne zostaną po macowemu.
+
+**Czy jest prostsza, darmowa alternatywa dla Karabiner-Elements?**  
+Do codziennego przemapowania tak. Keyboard Manager daje gotowe szablony, nagrywanie własnych przemapowań i wyjątki dla aplikacji w zwykłym oknie ustawień, bez plików konfiguracyjnych i bez systemowego sterownika. Do bardzo złożonych reguł Karabiner-Elements nadal jest najlepszy.
+
+**Czy mogę używać klawiatury od PC z Makiem?**  
+Tak. Szablon *Klawiatura PC przy Macu* zamienia lewe Alt i Win, więc ⌘ jest przy spacji, a prawy Alt (AltGr) dalej pisze polskie litery.
+
+**Czy Keyboard Manager zapisuje to, co piszę?**  
+Nie. Zmienia zdarzenia klawiszy w locie i nigdy ich nie zapisuje ani nie wysyła. macOS prosi o Monitorowanie wprowadzania, bo każda aplikacja przemapowująca klawisze musi widzieć ich naciśnięcia.
+
+**Jak zaktualizować Tessellarium?**  
+Aplikacja raz dziennie sprawdza GitHub i pokazuje kropkę na ikonie w pasku menu, gdy wyjdzie nowa wersja. Kliknij **Pobierz** i podmień aplikację w folderze Aplikacje. Ustawienia i układy zostają. Wszystkie zmiany są w [historii zmian](../../CHANGELOG.md).
 
 ---
 
