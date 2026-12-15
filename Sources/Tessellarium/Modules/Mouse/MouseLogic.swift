@@ -121,9 +121,9 @@ enum FindMouseActivation: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .doubleControl: return L("Dwa razy ⌃ Control", "Press ⌃ Control twice")
+        case .doubleControl: return L("Dwa razy Ctrl", "Press Ctrl twice")
         case .shake: return L("Potrząśnij myszą", "Shake the mouse")
-        case .shortcutOnly: return L("Tylko skrót ⌃⌥⇧F", "Only the ⌃⌥⇧F shortcut")
+        case .shortcutOnly: return KeyLabels.format(L("Tylko skrót ⌃⌥⇧F", "Only the ⌃⌥⇧F shortcut"))
         }
     }
 }

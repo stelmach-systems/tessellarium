@@ -113,6 +113,17 @@ struct GeneralSettingsView: View {
                     .labelsHidden()
                     .frame(width: 160)
                 }
+                SettingRow(title: L("Jak pokazywać klawisze", "Show keys as"),
+                           subtitle: L("⌃ = Ctrl, ⌥ = Option (Alt), ⇧ = Shift, ⌘ = Cmd (Win na klawiaturze PC)",
+                                       "⌃ = Ctrl, ⌥ = Option (Alt), ⇧ = Shift, ⌘ = Cmd (Win on a PC keyboard)")) {
+                    Picker("", selection: $store.settings.keyLabels) {
+                        ForEach(KeyLabelStyle.allCases) { style in
+                            Text(style.title).tag(style)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(width: 260)
+                }
                 SettingRow(title: L("Uruchamiaj przy logowaniu", "Open at login"),
                            subtitle: L("Działa, gdy Tessellarium jest w folderze Aplikacje.", "Works when Tessellarium is in the Applications folder.")) {
                     Toggle("", isOn: $launchAtLogin)

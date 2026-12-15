@@ -169,8 +169,8 @@ struct KeyboardSettingsView: View {
                        "• In password fields macOS hides the keyboard from other apps, so remapping pauses there."))
                 Text(L("• Klawisza Caps Lock, fn/🌐 ani Touch ID nie da się tu przemapować.",
                        "• Caps Lock, fn/🌐 and Touch ID can't be remapped here."))
-                Text(L("• ⌃← i ⌃→ normalnie przełączają biurka. Szablon zamienia je na skok o słowo.",
-                       "• ⌃← and ⌃→ normally switch Spaces. The templates turn them into word jumps."))
+                Text(KeyLabels.format(L("• ⌃← i ⌃→ normalnie przełączają biurka. Szablon zamienia je na skok o słowo.",
+                       "• ⌃← and ⌃→ normally switch Spaces. The templates turn them into word jumps.")))
                 Text(L("• Reguły pasują do klawiszy, które naciskasz fizycznie. Zestawy wyżej na liście mają pierwszeństwo.",
                        "• Rules match the keys you physically press. Sets higher in the list win."))
             }
@@ -548,7 +548,7 @@ struct RuleEditorView: View {
                     comboRow(title: L("Wyślij", "Send"), combo: to, which: .to)
                     Menu(L("Gotowe akcje", "Presets")) {
                         ForEach(KeyTemplates.commonActions) { action in
-                            Button("\(action.title)   \(action.combo.display)") {
+                            Button("\(action.title)   \(KeyLabels.format(action.combo.display))") {
                                 recording = nil
                                 module.cancelRecording()
                                 to = action.combo
@@ -573,7 +573,7 @@ struct RuleEditorView: View {
                 comboRow(title: L("Wyślij", "Send"), combo: to, which: .to)
                 Menu(L("Gotowe akcje", "Presets")) {
                     ForEach(KeyTemplates.commonActions) { action in
-                        Button("\(action.title)   \(action.combo.display)") { to = action.combo }
+                        Button("\(action.title)   \(KeyLabels.format(action.combo.display))") { to = action.combo }
                     }
                 }
                 .fixedSize()
@@ -601,8 +601,8 @@ struct RuleEditorView: View {
             Picker(L("Strona klawiatury", "Keyboard side"), selection: $side) {
                 ForEach(ModifierSide.allCases) { Text($0.title).tag($0) }
             }
-            Text(L("Wskazówka: zamiana tylko lewych ⌥ i ⌘ zostawia prawy Alt do polskich liter.",
-                   "Tip: swapping only the left ⌥ and ⌘ keeps right Alt free for accented letters."))
+            Text(KeyLabels.format(L("Wskazówka: zamiana tylko lewych ⌥ i ⌘ zostawia prawy Alt do polskich liter.",
+                   "Tip: swapping only the left ⌥ and ⌘ keeps right Alt free for accented letters.")))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -624,7 +624,7 @@ struct RuleEditorView: View {
                     }
                 }
             } label: {
-                Text(recording == which ? L("Naciśnij klawisze…", "Press keys…") : (combo?.display ?? L("Nagraj", "Record")))
+                Text(recording == which ? L("Naciśnij klawisze…", "Press keys…") : (combo.map { KeyLabels.format($0.display) } ?? L("Nagraj", "Record")))
                     .frame(minWidth: 140)
             }
             .buttonStyle(GlassButtonStyle(prominent: recording == which))

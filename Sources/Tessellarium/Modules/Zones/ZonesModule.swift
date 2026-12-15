@@ -9,7 +9,7 @@ final class ZonesModule: TessellariumModule {
     let id = "zones"
     let name = "Zones"
     let symbol = "rectangle.split.3x1.fill"
-    var summary: String { L("Strefy okien: przeciągnij okno z ⇧ albo użyj skrótów ⌃⌥", "Window zones: drag a window with ⇧ or use ⌃⌥ shortcuts") }
+    var summary: String { KeyLabels.format(L("Strefy okien: przeciągnij okno z ⇧ albo użyj skrótów ⌃⌥", "Window zones: drag a window with ⇧ or use ⌃⌥ shortcuts")) }
     let enabledByDefault = true
 
     private let store: SettingsStore

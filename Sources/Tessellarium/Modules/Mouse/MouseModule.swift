@@ -235,7 +235,7 @@ struct MouseMenuSection: View {
         HStack(spacing: 8) {
             Text(title)
             Spacer()
-            Text(keys).font(.caption2).foregroundStyle(.secondary)
+            Text(KeyLabels.format(keys)).font(.caption2).foregroundStyle(.secondary)
             Toggle("", isOn: isOn)
                 .toggleStyle(.switch)
                 .labelsHidden()
@@ -329,8 +329,8 @@ struct MouseSettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(text: L("Skróty", "Shortcuts"))
                 SettingRow(title: L("Skróty klawiszowe", "Keyboard shortcuts"),
-                           subtitle: L("⌃⌥⇧F znajdź kursor · ⌃⌥⇧H podświetlanie · ⌃⌥⇧P celownik",
-                                       "⌃⌥⇧F find pointer · ⌃⌥⇧H highlighter · ⌃⌥⇧P crosshairs")) {
+                           subtitle: KeyLabels.format(L("⌃⌥⇧F znajdź kursor · ⌃⌥⇧H podświetlanie · ⌃⌥⇧P celownik",
+                                       "⌃⌥⇧F find pointer · ⌃⌥⇧H highlighter · ⌃⌥⇧P crosshairs"))) {
                     Toggle("", isOn: s.hotkeysEnabled).toggleStyle(.switch).labelsHidden()
                 }
             }

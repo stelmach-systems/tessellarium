@@ -154,7 +154,7 @@ enum RemapModifierKey: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .control: return "⌃ Control"
+        case .control: return "⌃ Control (Ctrl)"
         case .option: return "⌥ Option (Alt)"
         case .shift: return "⇧ Shift"
         case .command: return "⌘ Command (Win)"
@@ -205,7 +205,7 @@ struct LocalizedText: Codable, Hashable {
         self.en = both
     }
 
-    var text: String { L(pl, en) }
+    var text: String { KeyLabels.format(L(pl, en)) }
 }
 
 // MARK: - Rules
