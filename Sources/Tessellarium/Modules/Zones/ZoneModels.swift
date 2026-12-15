@@ -21,13 +21,56 @@ struct ZoneLayout: Codable, Identifiable, Hashable {
     var zones: [Zone]
     /// Gap in points between zones and around the screen edge.
     var spacing: Double = 10
+    /// Pinned to the menu bar popover.
+    var favorite = false
 
     static let empty = ZoneLayout(name: "—", zones: [])
+
+    init(id: UUID = UUID(), name: String, kind: LayoutKind = .canvas, zones: [Zone], spacing: Double = 10, favorite: Bool = false) {
+        self.id = id
+        self.name = name
+        self.kind = kind
+        self.zones = zones
+        self.spacing = spacing
+        self.favorite = favorite
+    }
+
+    /// Tolerant: files written before a field existed still load.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = (try? c.decodeIfPresent(UUID.self, forKey: .id)) ?? UUID()
+        name = (try? c.decodeIfPresent(String.self, forKey: .name)) ?? "—"
+        kind = (try? c.decodeIfPresent(LayoutKind.self, forKey: .kind)) ?? .canvas
+        zones = try c.decode([Zone].self, forKey: .zones)
+        spacing = (try? c.decodeIfPresent(Double.self, forKey: .spacing)) ?? 10
+        favorite = (try? c.decodeIfPresent(Bool.self, forKey: .favorite)) ?? false
+    }
+
+    /// Layouts shown in the menu: favourites in your order, otherwise the first few.
+    /// The active layout is always included so you can see what is selected.
+    static func menuSelection(from layouts: [ZoneLayout], active: UUID?, fallbackCount: Int = 8) -> [ZoneLayout] {
+        let favorites = layouts.filter(\.favorite)
+        var shown = favorites.isEmpty ? Array(layouts.prefix(fallbackCount)) : favorites
+        if let active, !shown.contains(where: { $0.id == active }),
+           let current = layouts.first(where: { $0.id == active }) {
+            shown.append(current)
+        }
+        return shown
+    }
+
+    /// Moves `moving` to the position of `target` (before it when moving up, after it when moving down).
+    static func move(_ moving: UUID, onto target: UUID, in layouts: inout [ZoneLayout]) {
+        guard moving != target,
+              let from = layouts.firstIndex(where: { $0.id == moving }),
+              let to = layouts.firstIndex(where: { $0.id == target }) else { return }
+        let item = layouts.remove(at: from)
+        layouts.insert(item, at: to)
+    }
 
     func duplicated() -> ZoneLayout {
         var copy = self
         copy.id = UUID()
-        copy.name = name + " (kopia)"
+        copy.name = name + L(" (kopia)", " (copy)")
         copy.zones = zones.map { zone in
             var z = zone
             z.id = UUID()

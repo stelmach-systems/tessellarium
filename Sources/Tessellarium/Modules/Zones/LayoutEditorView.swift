@@ -7,6 +7,9 @@ struct LayoutEditorView: View {
     @State private var selectedZoneID: UUID?
     @State private var previewScreenID = ""
     @State private var showTemplates = false
+    @State private var search = ""
+    @State private var onlyFavorites = false
+    @State private var dropTargetID: UUID?
 
     private var layouts: [ZoneLayout] { store.settings.zones.layouts }
 
@@ -66,9 +69,29 @@ struct LayoutEditorView: View {
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .padding(.top, 34)
 
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField(L("Szukaj", "Search"), text: $search)
+                    .textFieldStyle(.plain)
+                Button {
+                    onlyFavorites.toggle()
+                } label: {
+                    Image(systemName: onlyFavorites ? "star.fill" : "star")
+                        .foregroundStyle(onlyFavorites ? Color.yellow : Color.secondary)
+                }
+                .buttonStyle(.plain)
+                .help(L("Pokaż tylko ulubione", "Show favourites only"))
+            }
+            .padding(8)
+            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(0.06)))
+
+            Text(L("★ = widoczny w menu. Przeciągnij, żeby zmienić kolejność.", "★ = shown in the menu. Drag to reorder."))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+
             ScrollView {
                 LazyVStack(spacing: 10) {
-                    ForEach(layouts) { layout in
+                    ForEach(visibleLayouts) { layout in
                         layoutRow(layout)
                     }
                 }
@@ -105,20 +128,33 @@ struct LayoutEditorView: View {
         .padding(16)
     }
 
+    private var visibleLayouts: [ZoneLayout] {
+        let query = search.trimmingCharacters(in: .whitespaces)
+        return layouts.filter { layout in
+            (!onlyFavorites || layout.favorite)
+                && (query.isEmpty || layout.name.localizedCaseInsensitiveContains(query))
+        }
+    }
+
     private func layoutRow(_ layout: ZoneLayout) -> some View {
         let selected = layout.id == selectedLayoutID
         let usedOn = NSScreen.screens.filter {
             store.settings.zones.layout(forScreenID: $0.stableID, ultrawide: $0.isUltrawide).id == layout.id
         }
-        return Button {
-            selectedLayoutID = layout.id
-            selectedZoneID = nil
-        } label: {
-            VStack(alignment: .leading, spacing: 8) {
+        let isDropTarget = dropTargetID == layout.id
+        return VStack(alignment: .leading, spacing: 8) {
                 LayoutThumbnail(zones: layout.zones, aspect: previewAspect, highlighted: selected)
                     .frame(height: 46)
                     .frame(maxWidth: .infinity)
                 HStack {
+                    Button {
+                        toggleFavorite(layout.id)
+                    } label: {
+                        Image(systemName: layout.favorite ? "star.fill" : "star")
+                            .foregroundStyle(layout.favorite ? Color.yellow : Color.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .help(layout.favorite ? L("Usuń z menu", "Remove from menu") : L("Pokaż w menu", "Show in menu"))
                     Text(layout.name)
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                         .lineLimit(1)
@@ -143,11 +179,55 @@ struct LayoutEditorView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(selected ? Color.accentColor.opacity(0.6) : Color.white.opacity(0.12), lineWidth: 1)
+                    .strokeBorder(isDropTarget ? Color.accentColor : (selected ? Color.accentColor.opacity(0.6) : Color.white.opacity(0.12)),
+                                  lineWidth: isDropTarget ? 2 : 1)
             )
             .contentShape(Rectangle())
+            .onTapGesture {
+                selectedLayoutID = layout.id
+                selectedZoneID = nil
+            }
+            .draggable(layout.id.uuidString)
+            .dropDestination(for: String.self) { items, _ in
+                guard let raw = items.first, let moving = UUID(uuidString: raw) else { return false }
+                ZoneLayout.move(moving, onto: layout.id, in: &store.settings.zones.layouts)
+                return true
+            } isTargeted: { targeted in
+                dropTargetID = targeted ? layout.id : (dropTargetID == layout.id ? nil : dropTargetID)
+            }
+            .contextMenu {
+                Button(layout.favorite ? L("Usuń z menu", "Remove from menu") : L("Pokaż w menu (★)", "Show in menu (★)")) {
+                    toggleFavorite(layout.id)
+                }
+                Divider()
+                Button(L("Przenieś na początek", "Move to top")) { move(layout.id, to: .top) }
+                Button(L("Przenieś wyżej", "Move up")) { move(layout.id, to: .up) }
+                Button(L("Przenieś niżej", "Move down")) { move(layout.id, to: .down) }
+                Button(L("Przenieś na koniec", "Move to bottom")) { move(layout.id, to: .bottom) }
+            }
+    }
+
+    private enum MoveTarget { case top, up, down, bottom }
+
+    private func move(_ id: UUID, to target: MoveTarget) {
+        var list = store.settings.zones.layouts
+        guard let index = list.firstIndex(where: { $0.id == id }) else { return }
+        let item = list.remove(at: index)
+        let destination: Int
+        switch target {
+        case .top: destination = 0
+        case .up: destination = max(0, index - 1)
+        case .down: destination = min(list.count, index + 1)
+        case .bottom: destination = list.count
         }
-        .buttonStyle(.plain)
+        list.insert(item, at: destination)
+        store.settings.zones.layouts = list
+    }
+
+    private func toggleFavorite(_ id: UUID) {
+        if let index = store.settings.zones.layouts.firstIndex(where: { $0.id == id }) {
+            store.settings.zones.layouts[index].favorite.toggle()
+        }
     }
 
     // MARK: Actions

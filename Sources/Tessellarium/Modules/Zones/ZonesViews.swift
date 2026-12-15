@@ -53,30 +53,58 @@ struct ZonesMenuSection: View {
                     }
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
 
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    let shown = ZoneLayout.menuSelection(from: store.settings.zones.layouts, active: active.id)
+                    // Wraps into rows, so nothing is ever cut off at the edge.
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: screen.aspectRatio > 2 ? 104 : 64, maximum: 140), spacing: 8)],
+                              alignment: .leading, spacing: 8) {
+                        ForEach(shown) { layout in
+                            let isActive = layout.id == active.id
+                            Button {
+                                module.assign(layout, to: screen)
+                            } label: {
+                                LayoutThumbnail(zones: layout.zones, aspect: screen.aspectRatio, highlighted: isActive)
+                                    .frame(height: 30)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(5)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                            .fill(isActive ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.05))
+                                    )
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                            .strokeBorder(isActive ? Color.accentColor.opacity(0.6) : Color.clear, lineWidth: 1)
+                                    )
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .help(layout.name)
+                        }
+                    }
+
+                    if store.settings.zones.layouts.count > shown.count {
+                        Menu {
                             ForEach(store.settings.zones.layouts) { layout in
-                                let isActive = layout.id == active.id
                                 Button {
                                     module.assign(layout, to: screen)
                                 } label: {
-                                    LayoutThumbnail(zones: layout.zones, aspect: screen.aspectRatio, highlighted: isActive)
-                                        .frame(height: 30)
-                                        .padding(5)
-                                        .background(
-                                            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                                .fill(isActive ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.05))
-                                        )
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                                .strokeBorder(isActive ? Color.accentColor.opacity(0.6) : Color.clear, lineWidth: 1)
-                                        )
+                                    if layout.id == active.id {
+                                        Label(layout.name, systemImage: "checkmark")
+                                    } else {
+                                        Text((layout.favorite ? "★ " : "") + layout.name)
+                                    }
                                 }
-                                .buttonStyle(.plain)
-                                .help(layout.name)
                             }
+                            Divider()
+                            Button(L("Ulubione i kolejność ustawisz w edytorze układów…", "Set favourites and order in the layout editor…")) {
+                                AppActions.openEditor()
+                            }
+                        } label: {
+                            Text(L("Wszystkie układy (\(store.settings.zones.layouts.count))",
+                                   "All layouts (\(store.settings.zones.layouts.count))"))
+                                .font(.caption)
                         }
-                        .padding(.vertical, 2)
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
                     }
                 }
             }
