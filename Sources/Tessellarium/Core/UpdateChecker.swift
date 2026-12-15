@@ -1,6 +1,6 @@
 import AppKit
 import Foundation
-import UserNotifications
+@preconcurrency import UserNotifications
 
 /// Update preferences, stored with the rest of the settings.
 struct UpdateSettings: Codable, Equatable {
