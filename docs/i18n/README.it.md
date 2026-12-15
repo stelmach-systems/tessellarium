@@ -4,7 +4,7 @@
 
 # Tessellarium
 
-**Strumenti gratuiti in stile PowerToys per macOS. Zones divide qualsiasi monitor, soprattutto un ultrawide da 49", nel tuo layout e aggancia le finestre con un trascinamento o una scorciatoia. Keyboard Manager rimappa i tasti e porta le scorciatoie di Windows sul Mac.**
+**Strumenti gratuiti in stile PowerToys per macOS. Zones divide qualsiasi monitor, soprattutto un ultrawide da 49", nel tuo layout e aggancia le finestre con un trascinamento o una scorciatoia. Keyboard Manager porta le scorciatoie di Windows sul Mac e Mouse Utilities ti aiuta a trovare il puntatore e mostrare i clic.**
 
 Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tracciamento
 
@@ -12,7 +12,7 @@ Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tra
 
 [Per tutti](#per-tutti) · [Per sviluppatori](#per-sviluppatori) · [FAQ](#faq)
 
-**Novità in 1.1.0:** ⌨️ Keyboard Manager, rimappatura di tasti e scorciatoie con il modello **Windows → Mac** pronto all'uso. [Note di rilascio](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.1.0) · [Changelog](../../CHANGELOG.md)
+**Novità in 1.2.0:** 🖱️ Mouse Utilities: trova il mouse, evidenziazione dei clic e mirino. Nel modello Windows → Mac Ctrl + qualsiasi lettera ora funziona come Cmd, e le scorciatoie si possono mostrare con i nomi dei tasti Mac o Windows. [Note di rilascio](https://github.com/stelmach-systems/tessellarium/releases/tag/v1.2.0) · [Changelog](../../CHANGELOG.md)
 
 </div>
 
@@ -24,7 +24,7 @@ Gratuito e open source · Swift nativo · app nella barra dei menu · nessun tra
 
 macOS sa mettere una finestra nella metà sinistra o destra dello schermo. Su un monitor grande o ultrawide non basta: vuoi tre, quattro o cinque aree, una larga al centro e altre strette ai lati. Con Tessellarium disegni queste aree (**zone**) una volta e poi ci rilasci le finestre all'istante.
 
-Tessellarium è una raccolta: ogni strumento è un modulo che puoi attivare o disattivare. **Zones** dispone le finestre e **Keyboard Manager** (nuovo nella 1.1) cambia ciò che fanno tasti e scorciatoie, per esempio perché Ctrl+C copi come su Windows. Altri moduli sono in arrivo.
+Tessellarium è una raccolta: ogni strumento è un modulo che puoi attivare o disattivare. **Zones** dispone le finestre, **Keyboard Manager** cambia ciò che fanno tasti e scorciatoie (per esempio perché Ctrl+C copi come su Windows) e **Mouse Utilities** (nuovo nella 1.2) ti aiuta a trovare il puntatore e mostrare i clic. Altri moduli sono in arrivo.
 
 <img src="../../docs/assets/how-it-works.svg" alt="Tieni premuto Shift mentre trascini una finestra: appaiono zone in vetro e la finestra si aggancia a quella evidenziata" width="100%">
 
@@ -36,6 +36,7 @@ Tessellarium è una raccolta: ogni strumento è un modulo che puoi attivare o di
 - 🎨 **Layout tutti tuoi.** Colonne, righe, griglie, un'ampia area di focus o una tela completamente libera. Sposta e ridimensiona le zone; i bordi si agganciano tra loro.
 - 🖥️ **Un layout per monitor.** L'ultrawide ha tre colonne, lo schermo del portatile due metà. Cambi con un clic dalla barra dei menu.
 - ⌨️ **Keyboard Manager.** Rimappa qualsiasi tasto o scorciatoia, ovunque o solo in app scelte. Modelli pronti: **Windows → Mac** (Ctrl+C/V/X/Z, Home/Fine, Ctrl+frecce, Alt+Tab, Alt+F4, tasto Win per Spotlight), scambio Ctrl ↔ ⌘, tastiera PC su Mac e navigazione nel testo per sviluppatori. Terminali e macchine virtuali mantengono il layout Mac.
+- 🖱️ **Mouse Utilities.** Trova il puntatore su uno schermo grande (premi Ctrl due volte), mostra un anello colorato a ogni clic e disegna un mirino sul puntatore. Utile per presentazioni e registrazioni dello schermo.
 - 🔒 **Privato.** Non raccoglie nulla, non serve un account e salva le impostazioni in un unico file locale.
 - 🌍 **Interfaccia in inglese e polacco**, in base alla lingua di macOS (modificabile nelle Impostazioni).
 - 🔔 **Avvisi di aggiornamento.** Una volta al giorno l'app controlla le release su GitHub; quando esce una nuova versione ricevi una notifica di macOS e un avviso nel menu. Non installa nulla da sola e puoi disattivarlo nelle Impostazioni.
@@ -54,7 +55,7 @@ Keyboard Manager cambia ciò che fanno tasti e scorciatoie, in tutte le app o so
 
 | Modello | Cosa fa |
 |---|---|
-| **Windows → Mac** | Ctrl+C / V / X / Z / Y / A / S / F / N / O / P / T / W funzionano come ⌘, Home/Fine e Ctrl+Home/Fine come su PC, Ctrl+←/→ salta di parola, Ctrl+Backspace cancella una parola, Alt+Tab cambia app, Alt+F4 chiude la finestra, il tasto Win da solo apre Spotlight, Stamp e Win+Shift+S fanno screenshot. Terminali e macchine virtuali mantengono il layout Mac. |
+| **Windows → Mac** | **Ctrl + qualsiasi lettera, cifra o segno di punteggiatura** funziona come ⌘ Cmd, con o senza Maiusc: Ctrl+C/V/X/Z, Ctrl+A/S/F, Ctrl+R ricarica, Ctrl+L barra degli indirizzi, Ctrl+T/W schede, Ctrl+Maiusc+T riapri scheda, Ctrl+Maiusc+N finestra privata e così via. Due eccezioni: Ctrl+H e Ctrl+Q, perché ⌘H nasconde e ⌘Q chiude un'app. Ctrl+Y ripete. Le scorciatoie con Ctrl + Option (come quelle di Zones) restano invariate. Home/Fine e Ctrl+Home/Fine come su PC, Ctrl+←/→ salta di parola, Ctrl+Backspace cancella una parola, Alt+Tab cambia app, Alt+F4 chiude la finestra, il tasto Win da solo apre Spotlight, Stamp e Win+Shift+S fanno screenshot. Terminali e macchine virtuali mantengono il layout Mac. I gruppi aggiunti prima ricevono la nuova regola Ctrl automaticamente. |
 | **Swap ⌃ and ⌘** | Control e Command si scambiano di posto ovunque, anche nei clic. Il modo più semplice per far funzionare Ctrl come su PC. |
 | **PC keyboard on a Mac** | Alt e Win di sinistra si scambiano, così ⌘ sta accanto alla barra spaziatrice come su una tastiera Mac. Alt destro (AltGr) resta, quindi le lettere accentate si digitano come prima. |
 | **Developer: text navigation** | Solo il movimento nel testo come su PC: Home/Fine, Ctrl+Home/Fine, Ctrl+frecce e Ctrl+Backspace. Le scorciatoie con ⌘ restano da Mac. |
@@ -62,6 +63,18 @@ Keyboard Manager cambia ciò che fanno tasti e scorciatoie, in tutte le app o so
 - **Rimappature tue.** Fai clic su **Custom remap**, registra il tasto o la scorciatoia che premi e poi quella da inviare, oppure disattiva il tasto. Un modificatore può anche fare qualcosa se premuto da solo (⌘ da solo apre Spotlight), e i modificatori si possono scambiare su un solo lato della tastiera.
 - **Eccezioni per app.** Ogni gruppo di regole ha le liste *Off in* e *Only in*. I gruppi più in alto hanno la precedenza.
 - **Buono a sapersi.** Nei campi password macOS attiva l'input sicuro e nasconde la tastiera a tutte le app, quindi lì le rimappature si fermano. Bloc Maiusc, fn/🌐 e Touch ID non si possono rimappare. Le regole valgono per i tasti che premi fisicamente.
+
+### Mouse Utilities
+
+Tre piccoli aiuti per monitor grandi o multipli, presentazioni e registrazioni dello schermo. Attivali e regolali in *Settings → Mouse Utilities*; evidenziazione e mirino hanno anche interruttori nel menu della barra dei menu.
+
+| Strumento | Cosa fa | Come si avvia |
+|---|---|---|
+| 🔦 **Find my mouse** | Scurisce lo schermo e lascia un cerchio luminoso attorno al puntatore. Sparisce con un clic, un tasto o dopo 3 secondi senza movimento. Dimensione del cerchio e oscuramento regolabili. | Premi **Ctrl** due volte, scuoti il mouse o premi **Ctrl + Option + Shift + F** (tastiera PC: Ctrl + Alt + Maiusc + F). Si sceglie nelle impostazioni. |
+| 🟡 **Click highlighter** | Un anello colorato a ogni clic: giallo per il tasto sinistro, rosa per il destro. Colori e dimensione regolabili. | **Ctrl + Option + Shift + H** (tastiera PC: Ctrl + Alt + Maiusc + H) lo accende e lo spegne. |
+| ➕ **Crosshairs** | Linee su tutti gli schermi che si incrociano sul puntatore. Colore, spessore, opacità e spazio attorno al puntatore regolabili. | **Ctrl + Option + Shift + P** (tastiera PC: Ctrl + Alt + Maiusc + P) lo accende e lo spegne. |
+
+Find my mouse è attivo da subito (Ctrl due volte); evidenziazione e mirino partono spenti. Gli effetti lasciano passare i clic, esistono solo mentre sono visibili e non richiedono permessi oltre ad Accessibilità.
 
 ### Aggiornamenti
 
@@ -96,6 +109,8 @@ I simboli sono nomi di tasti del Mac. Ecco cosa significano e qual è il tasto s
 
 Con il modello *PC keyboard on a Mac* Alt e Win di sinistra si scambiano, quindi ⌘ diventa il tasto accanto alla barra spaziatrice.
 
+Nell'app scegli come scrivere le scorciatoie: *Settings → General → Show keys as* → **nomi Mac** (Ctrl + Option + Shift + H, predefinito), **nomi Windows** (Ctrl + Alt + Shift + H) o **simboli Mac** (⌃⌥⇧H).
+
 | Scorciatoia | Azione |
 |---|---|
 | ⇧ Shift + trascina | Mostra le zone e aggancia la finestra |
@@ -105,6 +120,9 @@ Con il modello *PC keyboard on a Mac* Alt e Win di sinistra si scambiano, quindi
 | ⌃ ⌥ 1 … 9<br><sub>Control + Option + 1 … 9 · PC: Ctrl + Alt + 1 … 9</sub> | Metti la finestra nella zona 1–9 |
 | ⌃ ⌥ ↩<br><sub>Control + Option + Return · PC: Ctrl + Alt + Enter</sub> | Riempi tutto lo schermo |
 | ⌃ ⌥ E<br><sub>Control + Option + E · PC: Ctrl + Alt + E</sub> | Apri l'editor dei layout |
+| ⌃ ⌥ ⇧ F<br><sub>Control + Option + Shift + F · PC: Ctrl + Alt + Shift + F</sub> | Trova il mouse (Mouse Utilities) |
+| ⌃ ⌥ ⇧ H<br><sub>Control + Option + Shift + H · PC: Ctrl + Alt + Shift + H</sub> | Attiva / disattiva l'evidenziazione dei clic |
+| ⌃ ⌥ ⇧ P<br><sub>Control + Option + Shift + P · PC: Ctrl + Alt + Shift + P</sub> | Attiva / disattiva il mirino |
 
 I tasti per il trascinamento si cambiano in *Impostazioni → Zones*.
 
@@ -114,7 +132,7 @@ I tasti per il trascinamento si cambiano in *Impostazioni → Zones*.
 
 ### Architettura
 
-<img src="../../docs/assets/modules.svg" alt="Architettura: app nella barra dei menu, registro dei moduli con servizi condivisi, modulo Zones e moduli futuri" width="100%">
+<img src="../../docs/assets/modules.svg" alt="Architettura: app nella barra dei menu, registro dei moduli con servizi condivisi, moduli Zones, Keyboard Manager e Mouse Utilities e moduli futuri" width="100%">
 
 Tessellarium è un'app nativa per la barra dei menu in **Swift 5.9, SwiftUI e AppKit**, costruita come Swift Package. È pensata come una suite: ogni strumento è un **modulo** che si collega a un nucleo comune (impostazioni, permessi, scorciatoie, kit UI).
 
@@ -127,13 +145,19 @@ Sources/Tessellarium
 ├── UI/             glass design kit, menu bar popover, settings
 ├── Modules/Zones/  models, templates, geometry, DragMonitor (CGEventTap),
 │                   overlay, layout editor, settings
-└── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
-                    KeyboardEngine (HID CGEventTap on its own thread), settings
+├── Modules/Keyboard/ rule models, templates, RemapCore (pure logic),
+│                   KeyboardEngine (HID CGEventTap on its own thread), settings
+└── Modules/Mouse/  MouseLogic (pure: double tap, shake, crosshair geometry),
+                    click-through overlays, settings
 ```
 
 **Come funziona Keyboard Manager**
 
 Un `CGEventTap` attivo a livello HID gira su un thread dedicato, così un thread principale impegnato non rallenta mai la digitazione. Ogni evento di tasto passa da `RemapCore`, una macchina a stati pura con test unitari: le regole corrispondono ai tasti premuti fisicamente, un tasto rimappato viene ricreato con `CGEvent(keyboardEventSource:)` in modo che i suoi caratteri corrispondano al nuovo tasto, e gli scambi di modificatori riscrivono solo gli eventi che nessuna regola ha preso. Le regole sono compilate per l'app in primo piano, quindi le eccezioni per app non costano nulla durante la digitazione. Nei campi password macOS attiva il secure input e nasconde i tasti a ogni tap, perciò lì la rimappatura si ferma.
+
+**Come funziona Mouse Utilities**
+
+I monitor `NSEvent` osservano mouse e tasti modificatori solo mentre uno strumento ne ha bisogno. `MouseLogic`, logica pura con test unitari, riconosce il doppio Ctrl e lo scuotimento del mouse e calcola le linee del mirino. Ogni effetto è un `NSPanel` senza bordi che lascia passare i clic (`ignoresMouseEvents`), uno per schermo, ed esiste solo mentre è visibile: a riposo non si disegna nulla.
 
 **Come funziona Zones**
 
@@ -181,7 +205,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 | Gestione completa di un evento | 0,003–0,03 ms |
 | Ridisegno della sovrapposizione al cambio di evidenziazione | ≈ 1 ms |
 | Leak nel codice dell'app (`leaks --atExit`) | 0 |
-| Test | 71 test unitari e di prestazioni |
+| Test | 87 test unitari e di prestazioni |
 
 ### Privacy e sicurezza
 
@@ -189,6 +213,7 @@ scripts/make-release.sh 0.2.0   # bump version, build, zip, GitHub Release
 - Impostazioni in `~/Library/Application Support/Tessellarium/settings.json`.
 - L'Accessibilità serve solo a leggere e impostare posizione e dimensione delle finestre.
 - Keyboard Manager richiede il **Monitoraggio dell'input** per vedere i tasti premuti. Li modifica al volo e non salva, registra né invia mai ciò che scrivi.
+- Mouse Utilities non richiede permessi aggiuntivi. Gli effetti lasciano passare i clic, si vedono solo sul tuo schermo e non registrano nulla.
 
 ### Contribuire
 
@@ -230,6 +255,15 @@ No. Modifica gli eventi della tastiera al volo e non li salva né li invia mai. 
 
 **Come aggiorno Tessellarium?**  
 L'app controlla GitHub una volta al giorno e mostra un punto sulla sua icona nella barra dei menu quando esce una nuova versione. Fai clic su **Download** e sostituisci l'app in Applicazioni. Impostazioni e layout restano. Tutte le modifiche sono nel [changelog](../../CHANGELOG.md).
+
+**Come trovo il puntatore del mouse su un monitor grande o ultrawide?**  
+Premi Ctrl due volte. Mouse Utilities scurisce lo schermo e mostra un cerchio luminoso attorno al puntatore. Puoi anche scuotere il mouse o premere Ctrl + Option + Shift + F (tastiera PC: Ctrl + Alt + Maiusc + F).
+
+**Come evidenzio i clic del mouse in una registrazione dello schermo o in una presentazione su Mac?**  
+Attiva l'evidenziazione dei clic con Ctrl + Option + Shift + H o dal menu. Ogni clic mostra un anello colorato: giallo per il sinistro, rosa per il destro.
+
+**L'app può mostrare le scorciatoie con i nomi dei tasti di Windows?**  
+Sì. In *Settings → General → Show keys as* scegli nomi Windows (Ctrl, Alt, Win), nomi Mac (Ctrl, Option, Cmd) o simboli Mac (⌃ ⌥ ⌘).
 
 ---
 
