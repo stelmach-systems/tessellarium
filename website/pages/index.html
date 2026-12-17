@@ -1,0 +1,45 @@
+<!--{"title": "{{name}}: free PowerToys for Mac (window zones, Windows shortcuts, PowerRename)", "description": "{{name}} is a free, open-source PowerToys alternative for macOS: FancyZones-style window zones for ultrawide monitors, Windows keyboard shortcuts on the Mac, find my mouse, always on top and bulk file renaming in one menu bar app.", "lang": "en", "alt": "pl/"}-->
+<section class="hero wrap">
+<h1>PowerToys for Mac, <span>free and open source</span></h1>
+<p class="lead"><strong>{{name}}</strong> brings the best PowerToys ideas to macOS in one native menu bar app: FancyZones-style window zones for big and ultrawide monitors, Windows shortcuts on the Mac, mouse helpers, windows that stay on top and PowerRename for bulk renaming.</p>
+<a class="btn primary" href="{{download_url}}">Download for Mac</a>
+<a class="btn" href="{{repo_url}}">View on GitHub</a>
+<img class="shot" src="{{base}}/assets/suite.svg" width="1600" height="700" alt="{{name}} modules: Zones, Keyboard Manager, Mouse Utilities, Always On Top and PowerRename">
+</section>
+
+<section class="wrap">
+<h2>Five tools, one app</h2>
+<p class="muted">Switch on only the modules you need. They share one menu bar icon, one settings window and one local settings file.</p>
+<div class="grid">
+<div class="card"><h3>🪟 Zones: FancyZones for Mac</h3><p>Split any monitor, especially a 34" or 49" ultrawide, into your own zones. Hold <kbd>Shift</kbd> while dragging a window and drop it into a zone.</p><a class="more" href="{{base}}/fancyzones-for-mac/">Window zones on macOS →</a></div>
+<div class="card"><h3>⌨️ Keyboard Manager</h3><p>Remap keys and shortcuts. The Windows → Mac template makes Ctrl+C, Ctrl+V, Alt+Tab, Home and End work as on a PC.</p><a class="more" href="{{base}}/windows-shortcuts-on-mac/">Windows shortcuts on a Mac →</a></div>
+<div class="card"><h3>🖱️ Mouse Utilities</h3><p>Find my mouse (press <kbd>Ctrl</kbd> twice), click highlighter and crosshairs for big screens, presentations and screen recordings.</p><a class="more" href="{{base}}/find-my-mouse-mac/">Find the pointer on a Mac →</a></div>
+<div class="card"><h3>📌 Always On Top</h3><p>Keep any window above the others, or float a live picture-in-picture preview of it, even over full-screen apps.</p><a class="more" href="{{base}}/always-on-top-mac/">Pin a window on top →</a></div>
+<div class="card"><h3>✏️ PowerRename</h3><p>Rename hundreds of files at once with search and replace, regular expressions and numbering, with a live preview and Undo.</p><a class="more" href="{{base}}/bulk-rename-files-mac/">Bulk rename files on a Mac →</a></div>
+<div class="card"><h3>🔜 Workspaces</h3><p>Coming next: open a set of apps with one click, each in its own place on its own monitor.</p></div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>Install in a minute</h2>
+<ol>
+<li>Download the latest <code>{{name}}-x.y.z.zip</code> from <a href="{{download_url}}">GitHub Releases</a> and drag the app into Applications.</li>
+<li>The app is signed but not yet notarized by Apple, so the first time right-click it and choose <strong>Open</strong>.</li>
+<li>Allow <strong>Accessibility</strong> in System Settings → Privacy &amp; Security. macOS asks this of every app that moves other apps' windows.</li>
+</ol>
+<p class="muted">Needs {{min_macos}} or newer, on Apple silicon or Intel. Prefer to build it yourself? <code>git clone {{repo_url}}.git</code> and run <code>scripts/build-app.sh --install --run</code>.</p>
+</section>
+
+<section class="wrap">
+<h2>Private by design</h2>
+<p class="muted">No account, no analytics, no telemetry. Keystrokes are never stored or sent. The only network request is an optional, anonymous daily check for a new version on GitHub, and nothing installs by itself.</p>
+</section>
+
+<section class="wrap">
+<h2>Questions</h2>
+<details class="faq"><summary>Is there a PowerToys for Mac?</summary><p>Microsoft PowerToys runs only on Windows. {{name}} is a free, independent, open-source app that brings several PowerToys ideas to macOS: window zones (like FancyZones), Keyboard Manager, Mouse Utilities, Always On Top and PowerRename.</p></details>
+<details class="faq"><summary>Is there a FancyZones alternative for macOS?</summary><p>Yes. The Zones module gives you custom zone layouts per monitor with a visual editor, drag-to-snap with Shift and spanning across several zones.</p></details>
+<details class="faq"><summary>How is it different from Rectangle, Magnet or Moom?</summary><p>Those apps are built mostly around preset positions such as halves and thirds. {{name}} is built around your own zone layouts per monitor, which matters most on large and ultrawide screens, and it adds keyboard, mouse, always-on-top and renaming tools in the same app.</p></details>
+<details class="faq"><summary>Is it free?</summary><p>Yes. It is open source under the MIT license, with no paid tier, no account and no ads.</p></details>
+<details class="faq"><summary>Is it safe to give it Accessibility access?</summary><p>Accessibility is how macOS lets an app move other apps' windows. The full source code is public on GitHub, the app collects nothing and the only network call is the optional update check.</p></details>
+</section>
