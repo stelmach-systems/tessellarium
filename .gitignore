@@ -4,3 +4,6 @@ build/
 *.xcodeproj
 DerivedData/
 .DS_Store
+
+# Website build output
+website/_site/
